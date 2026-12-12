@@ -1,0 +1,4658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A股行业与指数估值周报 · 2026-12-11</title>
+<style>
+  :root {
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e5eaf2;
+    --blue: #2563eb;
+    --purple: #7c3aed;
+    --gold: #d97706;
+    --teal: #0d9488;
+    --green-dark: #16a34a;
+    --green-light: #4ade80;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    padding: 18px 14px 28px;
+  }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Header Banner */
+  .hero {
+    background: linear-gradient(135deg, #fffdf7 0%, #f8fafc 55%, #eef6ff 100%);
+    border: 1px solid #e7dfd0;
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .hero-left { display: flex; align-items: center; gap: 16px; }
+  .logo-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fef3c7, #d97706);
+    border: 3px solid #f59e0b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    flex-shrink: 0;
+  }
+  .logo-badge span:first-child { font-size: 16px; letter-spacing: 0.5px; line-height: 1.1; }
+  .logo-badge span:last-child { font-size: 9px; opacity: 0.92; letter-spacing: 1px; }
+
+  .hero-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .hero-title { font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.3px; }
+  .hero-tag {
+    background: linear-gradient(90deg, #b45309, #d97706);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .hero-sub { color: #475569; font-size: 13px; margin-top: 3px; }
+  .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .hero-pill {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+
+  .hero-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .week-pill {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 10px;
+  }
+  .update-time { color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+
+  /* 4 Summary Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .summary-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 14px;
+    border-left: 4px solid var(--blue);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+  }
+  .summary-card.c-blue { border-left-color: var(--blue); }
+  .summary-card.c-purple { border-left-color: var(--purple); }
+  .summary-card.c-gold { border-left-color: var(--gold); }
+  .summary-card.c-teal { border-left-color: var(--teal); }
+  .sc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .sc-title { font-weight: 700; font-size: 13.5px; color: #0f172a; }
+  .sc-count { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .sc-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .sc-desc strong { color: #0f172a; }
+
+  /* Market Temperature Bar */
+  .temp-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 165px 1fr 185px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .temp-left {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .temp-left-title { font-size: 14px; font-weight: 700; }
+  .temp-left-sub { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+
+  .temp-mid {
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .dist-bar {
+    height: 22px;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    background: #e2e8f0;
+  }
+  .dist-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .dist-low { background: #16a34a; }
+  .dist-mid-low { background: #4ade80; color: #064e3b; }
+  .dist-mid-high { background: #d97706; }
+  .dist-high { background: #dc2626; }
+
+  .dist-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .dist-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  .temp-right {
+    background: #fffbeb;
+    border-left: 1px solid #fde68a;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .temp-right-label { font-size: 11px; color: #78350f; font-weight: 600; }
+  .temp-right-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: #b45309;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    margin: 2px 0;
+  }
+
+  /* Interactive Controls (hidden in export/print) */
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+  }
+  .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ctrl-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-right: 2px; }
+  .ctrl-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover { background: #f1f5f9; }
+  .ctrl-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  body.export-mode .controls { display: none !important; }
+  @media print { .controls { display: none !important; } }
+
+  /* Section Tables */
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+  }
+  .sec-header {
+    padding: 11px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-header.h-blue { background: linear-gradient(90deg, #eff6ff, #fff); border-left: 4px solid var(--blue); }
+  .sec-header.h-purple { background: linear-gradient(90deg, #f5f3ff, #fff); border-left: 4px solid var(--purple); }
+  .sec-header.h-gold { background: linear-gradient(90deg, #fffbeb, #fff); border-left: 4px solid var(--gold); }
+  .sec-header.h-teal { background: linear-gradient(90deg, #f0fdfa, #fff); border-left: 4px solid var(--teal); }
+
+  .sec-title-wrap { display: flex; align-items: center; gap: 8px; }
+  .sec-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ic-blue { background: var(--blue); }
+  .ic-purple { background: var(--purple); }
+  .ic-gold { background: var(--gold); }
+  .ic-teal { background: var(--teal); }
+
+  .sec-title { font-size: 14.5px; font-weight: 800; color: #0f172a; }
+  .sec-sub { font-size: 12px; color: var(--muted); }
+  .sec-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  table.val-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  table.val-table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+    white-space: nowrap;
+  }
+  table.val-table thead th:first-child { text-align: left; padding-left: 16px; }
+  table.val-table thead th:nth-child(2),
+  table.val-table thead th:nth-child(3),
+  table.val-table thead th:nth-child(4) { text-align: center; }
+  table.val-table thead th:last-child { padding-right: 16px; }
+
+  table.val-table tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+  }
+  table.val-table tbody tr:nth-child(even) { background: #fcfdff; }
+  table.val-table tbody tr:hover { background: #f1f5f9; }
+  table.val-table tbody tr:last-child { border-bottom: none; }
+
+  table.val-table td {
+    padding: 7.5px 10px;
+    vertical-align: middle;
+  }
+  table.val-table td.col-name { padding-left: 16px; text-align: left; min-width: 120px; }
+  table.val-table td.col-method { text-align: center; width: 68px; }
+  table.val-table td.col-gauge { text-align: center; width: 255px; }
+  table.val-table td.col-status { text-align: center; width: 84px; }
+  table.val-table td.col-num { text-align: right; white-space: nowrap; }
+  table.val-table td.col-weight { text-align: right; white-space: nowrap; min-width: 145px; }
+  table.val-table td:last-child { padding-right: 16px; }
+
+  .item-name { font-weight: 700; font-size: 13px; color: #0f172a; }
+  .item-code { font-size: 11px; color: #94a3b8; }
+
+  .num-main { font-weight: 700; font-size: 12.8px; color: #1e293b; }
+  .num-sub { font-size: 11px; color: #94a3b8; }
+
+  /* Method Badges */
+  .method-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: #fff;
+    min-width: 34px;
+    text-align: center;
+  }
+  .badge-pe { background: #3b82f6; }
+  .badge-pb { background: #8b5cf6; }
+  .badge-dy { background: #d97706; }
+  .badge-ey { background: #0d9488; }
+
+  /* Gauge Bar (Signature Reference Visual) */
+  .gauge-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+  }
+  .gauge-val {
+    width: 48px;
+    text-align: right;
+    font-weight: 800;
+    font-size: 13px;
+    color: #0f172a;
+  }
+  .gauge-track {
+    position: relative;
+    width: 128px;
+    height: 10px;
+    border-radius: 5px;
+    display: flex;
+    overflow: visible;
+    background: #e2e8f0;
+  }
+  .gauge-track .seg { height: 100%; }
+  .gauge-track .seg-1 { width: 20%; background: #86efac; border-radius: 5px 0 0 5px; }
+  .gauge-track .seg-2 { width: 20%; background: #bbf7d0; }
+  .gauge-track .seg-3 { width: 40%; background: #fde68a; }
+  .gauge-track .seg-4 { width: 20%; background: #fca5a5; border-radius: 0 5px 5px 0; }
+  .gauge-needle {
+    position: absolute;
+    top: -3px;
+    width: 3px;
+    height: 16px;
+    background: #1e293b;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 1.5px #fff;
+  }
+  .gauge-pct {
+    width: 44px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  /* Status Pills */
+  .status-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .status-low { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .status-mid_low { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+  .status-mid_high { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+  .status-high { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .status-unknown { background: #f1f5f9; color: #64748b; }
+
+  /* Deltas */
+  .delta-up { color: #dc2626; font-weight: 700; font-size: 11px; }
+  .delta-down { color: #16a34a; font-weight: 700; font-size: 11px; }
+  .delta-flat { color: #94a3b8; font-size: 11px; }
+  .chg-up { color: #dc2626 !important; }
+  .chg-down { color: #16a34a !important; }
+
+  /* Historical Weight Movers */
+  .movers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .mover-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+  }
+  .mover-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot-up { width: 8px; height: 8px; border-radius: 50%; background: #dc2626; }
+  .dot-down { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+  .mover-row {
+    display: grid;
+    grid-template-columns: 74px 1fr 56px 68px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .mover-row:last-child { margin-bottom: 0; }
+  .mover-name { font-size: 12px; font-weight: 600; color: #334155; }
+  .mover-track { height: 8px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+  .mover-fill { height: 100%; border-radius: 4px; }
+  .mover-bar-up { background: linear-gradient(90deg, #fca5a5, #dc2626); }
+  .mover-bar-down { background: linear-gradient(90deg, #86efac, #16a34a); }
+  .mover-val { text-align: right; font-size: 12px; }
+  .mover-now { text-align: right; font-size: 11px; color: var(--muted); }
+
+  /* Bottom Legend & Benchmark */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 12px;
+  }
+  .info-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .info-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+    padding-left: 8px;
+    border-left: 3px solid #334155;
+  }
+  .legend-row {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    color: #475569;
+  }
+  .legend-note {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  table.bench-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.bench-table th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    background: #f8fafc;
+  }
+  table.bench-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  table.bench-table tr.bench-highlight { background: #eff6ff; }
+
+  .footer {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* Friday Weekly Review Deck */
+  .review-deck {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+  }
+  .review-head {
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #fff7ed 0%, #ffffff 55%, #f8fafc 100%);
+    border-bottom: 1px solid var(--border);
+    border-left: 4px solid #ea580c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .review-head-left { display: flex; align-items: center; gap: 8px; }
+  .rev-badge {
+    background: #ea580c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .review-title { font-size: 14px; font-weight: 800; color: #0f172a; }
+  .review-kpi { display: flex; gap: 14px; font-size: 12px; color: #475569; font-variant-numeric: tabular-nums; }
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    gap: 0;
+  }
+  .review-col {
+    padding: 12px 15px;
+    border-right: 1px solid #f1f5f9;
+  }
+  .review-col:last-child { border-right: none; }
+  .review-sub {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot-blue { width: 8px; height: 8px; border-radius: 50%; background: #2563eb; display: inline-block; }
+  .rev-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 56px 64px;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rev-row:last-child { margin-bottom: 0; }
+  .rev-name { font-size: 12px; font-weight: 600; color: #1e293b; }
+  .rev-val { text-align: right; font-size: 12px; }
+  .rev-pill { text-align: right; }
+  .rev-pill .status-pill { font-size: 10px; padding: 1px 6px; }
+  .radar-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .radar-chip {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .radar-empty { font-size: 11.5px; color: var(--muted); }
+  .radar-meta { font-size: 11.3px; color: #475569; line-height: 1.5; margin-top: 4px; }
+  .radar-meta strong { color: #0f172a; }
+
+  /* Web Action Bar (Archive + Copy Prompt) */
+  .web-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .archive-select {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    cursor: pointer;
+  }
+  .ai-copy-btn {
+    border: 1px solid #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ai-copy-btn:hover { background: #2563eb; color: #fff; }
+  body.export-mode .web-actions { display: none !important; }
+  @media print { .web-actions { display: none !important; } }
+
+  /* Responsive Mobile Support */
+  @media (max-width: 860px) {
+    .cards-grid, .movers-grid, .bottom-grid, .review-grid, .temp-panel {
+      grid-template-columns: 1fr !important;
+    }
+    .review-col { border-right: none; border-bottom: 1px solid #f1f5f9; }
+    .hero { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .hero-right { align-items: flex-start; text-align: left; }
+    .section-card { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="logo-badge">
+        <span>A股</span>
+        <span>WEEKLY</span>
+      </div>
+      <div>
+        <div class="hero-title-row">
+          <h1 class="hero-title">A股行业与指数估值温度表</h1>
+          <span class="hero-tag">每周开源版</span>
+        </div>
+        <div class="hero-sub">申万31个一级行业近10年估值百分位 · 流通市值历史权重演化 · 宽基与红利策略全景</div>
+        <div class="hero-pills">
+          <span class="hero-pill">数据截面：2026-12-11</span>
+          <span class="hero-pill">历史跨度：2016-11-30 ~ 2026-12-11 (122期)</span>
+          <span class="hero-pill">零付费 API：申万宏源研究(AKShare) + 雪球蛋卷公开接口</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="week-pill">2026年 第50周 · 周五复盘</div>
+      <div class="update-time">生成于 2026-12-11 23:16:58</div>
+      <div class="web-actions">
+        <select class="archive-select" onchange="if(this.value) window.location.href=this.value" title="切换历史周报">
+          <option value="index.html" selected>最新：2026-12-11</option>
+        </select>
+        <button class="ai-copy-btn" onclick="copyAiPrompt(this)">一键复制本周复盘 Prompt (给 Gemini/WorkBuddy)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Summary Cards -->
+  <div class="cards-grid">
+    <div class="summary-card c-blue">
+      <div class="sc-head">
+        <span class="sc-title">PE估值 · 成长/消费行业</span>
+        <span class="sc-count">17 行业</span>
+      </div>
+      <div class="sc-desc">适用盈利驱动型行业（电子、医药、食品、军工等）；当前低估/偏低 <strong>9</strong> 个。</div>
+    </div>
+    <div class="summary-card c-purple">
+      <div class="sc-head">
+        <span class="sc-title">PB估值 · 金融/周期行业</span>
+        <span class="sc-count">14 行业</span>
+      </div>
+      <div class="sc-desc">适用重资产强周期行业（银行、非银、地产、煤炭等）；当前低估/偏低 <strong>11</strong> 个。</div>
+    </div>
+    <div class="summary-card c-gold">
+      <div class="sc-head">
+        <span class="sc-title">宽基与核心大盘指数</span>
+        <span class="sc-count">21 指数</span>
+      </div>
+      <div class="sc-desc">覆盖沪深300、中证500、创业板、科创50及港美股；低估/偏低 <strong>7</strong> 个。</div>
+    </div>
+    <div class="summary-card c-teal">
+      <div class="sc-head">
+        <span class="sc-title">红利与高股息策略</span>
+        <span class="sc-count">18 指数</span>
+      </div>
+      <div class="sc-desc">覆盖中证红利、红利低波、消费红利、基本面50等策略；平均股息率 <strong>3.80%</strong>。</div>
+    </div>
+  </div>
+
+  <!-- Full-Market Temperature Distribution Bar -->
+  <div class="temp-panel">
+    <div class="temp-left">
+      <div class="temp-left-title">全A 31行业估值分布</div>
+      <div class="temp-left-sub">按近10年主指标百分位</div>
+    </div>
+    <div class="temp-mid">
+      <div class="dist-bar">
+        <div class="dist-seg dist-low" style="width:32.3%">10</div>
+        <div class="dist-seg dist-mid-low" style="width:32.3%">10</div>
+        <div class="dist-seg dist-mid-high" style="width:29.0%">9</div>
+        <div class="dist-seg dist-high" style="width:6.5%">2</div>
+      </div>
+      <div class="dist-legend">
+        <span><i class="dot" style="background:#16a34a"></i>低估 (&lt;20%): <strong>10</strong></span>
+        <span><i class="dot" style="background:#4ade80"></i>合理偏低 (20-40%): <strong>10</strong></span>
+        <span><i class="dot" style="background:#d97706"></i>合理偏高 (40-80%): <strong>9</strong></span>
+        <span><i class="dot" style="background:#dc2626"></i>高估 (≥80%): <strong>2</strong></span>
+      </div>
+    </div>
+    <div class="temp-right">
+      <div class="temp-right-label">31行业估值中位百分位</div>
+      <div class="temp-right-val">32.0%</div>
+      <span class="status-pill status-mid_low">合理偏低</span>
+    </div>
+  </div>
+
+  <!-- Friday Weekly Review Deck -->
+  
+    <div class="review-deck">
+      <div class="review-head">
+        <div class="review-head-left">
+          <span class="rev-badge">周五复盘</span>
+          <span class="review-title">本周行业强弱 · 资金拥挤 · 低估共振雷达</span>
+        </div>
+        <div class="review-kpi">
+          <span>上涨 <strong class="delta-up">26</strong> / 下跌 <strong class="delta-down">5</strong></span>
+          <span>31行业等权周涨跌 <strong class="delta-up">+2.33%</strong></span>
+        </div>
+      </div>
+      <div class="review-grid">
+        <div class="review-col">
+          <div class="review-sub"><span class="dot-up"></span>本周领涨 Top 5 行业</div>
+          
+            <div class="rev-row">
+              <div class="rev-name">美容护理</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width:100.0%"></div></div>
+              <div class="rev-val delta-up">+8.84%</div>
+              <div class="rev-pill"><span class="status-pill status-low">低估</span></div>
+            </div>
+            
+
+            <div class="rev-row">
+              <div class="rev-name">社会服务</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width:96.8%"></div></div>
+              <div class="rev-val delta-up">+8.56%</div>
+              <div class="rev-pill"><span class="status-pill status-mid_low">合理偏低</span></div>
+            </div>
+            
+
+            <div class="rev-row">
+              <div class="rev-name">商贸零售</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width:65.3%"></div></div>
+              <div class="rev-val delta-up">+5.77%</div>
+              <div class="rev-pill"><span class="status-pill status-mid_high">合理偏高</span></div>
+            </div>
+            
+
+            <div class="rev-row">
+              <div class="rev-name">轻工制造</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width:58.1%"></div></div>
+              <div class="rev-val delta-up">+5.14%</div>
+              <div class="rev-pill"><span class="status-pill status-high">高估</span></div>
+            </div>
+            
+
+            <div class="rev-row">
+              <div class="rev-name">农林牧渔</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width:56.3%"></div></div>
+              <div class="rev-val delta-up">+4.98%</div>
+              <div class="rev-pill"><span class="status-pill status-mid_low">合理偏低</span></div>
+            </div>
+            
+        </div>
+        <div class="review-col">
+          <div class="review-sub"><span class="dot-down"></span>本周领跌 Top 5 行业</div>
+          
+            <div class="rev-row">
+              <div class="rev-name">通信</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width:44.8%"></div></div>
+              <div class="rev-val delta-down">-3.96%</div>
+              <div class="rev-pill"><span class="status-pill status-low">低估</span></div>
+            </div>
+            
+
+            <div class="rev-row">
+              <div class="rev-name">国防军工</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width:24.5%"></div></div>
+              <div class="rev-val delta-down">-2.17%</div>
+              <div class="rev-pill"><span class="status-pill status-low">低估</span></div>
+            </div>
+            
+
+            <div class="rev-row">
+              <div class="rev-name">电子</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width:24.1%"></div></div>
+              <div class="rev-val delta-down">-2.13%</div>
+              <div class="rev-pill"><span class="status-pill status-mid_low">合理偏低</span></div>
+            </div>
+            
+
+            <div class="rev-row">
+              <div class="rev-name">银行</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width:12.0%"></div></div>
+              <div class="rev-val delta-down">-1.06%</div>
+              <div class="rev-pill"><span class="status-pill status-mid_high">合理偏高</span></div>
+            </div>
+            
+
+            <div class="rev-row">
+              <div class="rev-name">计算机</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width:6.6%"></div></div>
+              <div class="rev-val delta-down">-0.58%</div>
+              <div class="rev-pill"><span class="status-pill status-mid_high">合理偏高</span></div>
+            </div>
+            
+        </div>
+        <div class="review-col review-radar">
+          <div class="review-sub"><span class="dot-blue"></span>估值&lt;20% 且 权重分位&lt;20%（双重冰点）</div>
+          <div class="radar-chips"><span class="radar-chip"><strong>建筑装饰</strong> 分位2.5% · 权分位5.7%</span><span class="radar-chip"><strong>交通运输</strong> 分位4.1% · 权分位13.9%</span><span class="radar-chip"><strong>非银金融</strong> 分位6.6% · 权分位8.2%</span><span class="radar-chip"><strong>美容护理</strong> 分位9.7% · 权分位14.5%</span><span class="radar-chip"><strong>钢铁</strong> 分位9.8% · 权分位4.1%</span><span class="radar-chip"><strong>环保</strong> 分位14.5% · 权分位6.5%</span><span class="radar-chip"><strong>房地产</strong> 分位17.2% · 权分位4.9%</span></div>
+          <div class="radar-meta"><strong>PE/PB 双低(&lt;20%)：</strong>非银金融、美容护理、电力设备</div>
+          <div class="radar-meta"><strong>成交拥挤 Top 5：</strong>电子 25.8% · 计算机 10.4% · 机械设备 7.7% · 通信 7.0% · 电力设备 5.3%</div>
+        </div>
+      </div>
+    </div>
+    
+
+  <!-- Interactive Controls (auto-hidden in PNG export) -->
+  <div class="controls">
+    <div class="ctrl-group">
+      <span class="ctrl-label">筛选状态：</span>
+      <button class="ctrl-btn active" onclick="filterStatus('all', this)">全部</button>
+      <button class="ctrl-btn" onclick="filterStatus('low', this)">仅看低估</button>
+      <button class="ctrl-btn" onclick="filterStatus('cheap', this)">低估 + 合理偏低</button>
+      <button class="ctrl-btn" onclick="filterStatus('high', this)">仅看高估</button>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">行业排序：</span>
+      <button class="ctrl-btn active" onclick="sortTables('pct', 'asc', this)">百分位从低到高</button>
+      <button class="ctrl-btn" onclick="sortTables('chg', 'desc', this)">本周涨幅从高到低</button>
+      <button class="ctrl-btn" onclick="sortTables('weight', 'desc', this)">当前权重从高到低</button>
+      <button class="ctrl-btn" onclick="sortTables('dy', 'desc', this)">股息率从高到低</button>
+      <button class="ctrl-btn" onclick="sortTables('wdiff', 'desc', this)">10年权重扩张</button>
+    </div>
+  </div>
+
+  <!-- Section 1: Shenwan PE Industries -->
+  <div class="section-card">
+    <div class="sec-header h-blue">
+      <div class="sec-title-wrap">
+        <span class="sec-icon ic-blue">PE</span>
+        <span class="sec-title">申万一级行业 · PE估值法</span>
+        <span class="sec-sub">成长 / 消费 / 科技制造 · 含流通市值历史权重变化</span>
+      </div>
+      <span class="sec-badge">共 17 个行业</span>
+    </div>
+    <table class="val-table sortable-table">
+      <thead>
+        <tr>
+          <th>行业名称</th>
+          <th>估值法</th>
+          <th>当前PE / 历史百分位</th>
+          <th>估值状态</th>
+          <th>PE (分位)</th>
+          <th>PB (分位)</th>
+          <th>股息率</th>
+          <th>当前权重 / 历史对比</th>
+          <th>成交占比 / 周涨跌</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr class="data-row"
+            data-status="low"
+            data-pct="8.2"
+            data-weight="2.61"
+            data-dy="0.77"
+            data-wdiff="0.28"
+            data-chg="-2.17">
+          <td class="col-name">
+            <div class="item-name">国防军工</div>
+            <div class="item-code">801740 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">49.73</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 8.2%;"></div>
+      </div>
+      <span class="gauge-pct">8.2%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">49.73</div>
+            <div class="num-sub">分位 8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.66</div>
+            <div class="num-sub">分位 28%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.77%</div>
+            <div class="num-sub">分位 100%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">2.61% <span class="delta-up">▲0.28%</span></div>
+            <div class="num-sub">均值 2.33% · 1Y 2.94%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.47%</div>
+            <div class="num-sub chg-down">周 -2.17%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="8.2"
+            data-weight="4.26"
+            data-dy="0.89"
+            data-wdiff="1.5"
+            data-chg="-3.96">
+          <td class="col-name">
+            <div class="item-name">通信</div>
+            <div class="item-code">801770 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">27.75</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 8.2%;"></div>
+      </div>
+      <span class="gauge-pct">8.2%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">27.75</div>
+            <div class="num-sub">分位 8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.33</div>
+            <div class="num-sub">分位 78%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.89%</div>
+            <div class="num-sub">分位 68%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">4.26% <span class="delta-up">▲1.50%</span></div>
+            <div class="num-sub">均值 2.77% · 1Y 4.18%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">7.01%</div>
+            <div class="num-sub chg-down">周 -3.96%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="9.7"
+            data-weight="0.2"
+            data-dy="1.9"
+            data-wdiff="-0.14"
+            data-chg="8.84">
+          <td class="col-name">
+            <div class="item-name">美容护理</div>
+            <div class="item-code">801980 · 5年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">27.40</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 9.7%;"></div>
+      </div>
+      <span class="gauge-pct">9.7%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">27.40</div>
+            <div class="num-sub">分位 10%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.24</div>
+            <div class="num-sub">分位 6%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.90%</div>
+            <div class="num-sub">分位 95%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">0.20% <span class="delta-flat">•0.14%</span></div>
+            <div class="num-sub">均值 0.34% · 1Y 0.25%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.27%</div>
+            <div class="num-sub chg-up">周 +8.84%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="13.9"
+            data-weight="7.31"
+            data-dy="1.56"
+            data-wdiff="0.64"
+            data-chg="0.8">
+          <td class="col-name">
+            <div class="item-name">电力设备</div>
+            <div class="item-code">801730 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">22.17</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 13.9%;"></div>
+      </div>
+      <span class="gauge-pct">13.9%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">22.17</div>
+            <div class="num-sub">分位 14%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.08</div>
+            <div class="num-sub">分位 16%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.56%</div>
+            <div class="num-sub">分位 92%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">7.31% <span class="delta-up">▲0.64%</span></div>
+            <div class="num-sub">均值 6.67% · 1Y 9.21%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">5.30%</div>
+            <div class="num-sub chg-up">周 +0.80%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="26.2"
+            data-weight="7.0"
+            data-dy="1.56"
+            data-wdiff="-1.37"
+            data-chg="2.4">
+          <td class="col-name">
+            <div class="item-name">医药生物</div>
+            <div class="item-code">801150 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">29.23</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 26.2%;"></div>
+      </div>
+      <span class="gauge-pct">26.2%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">29.23</div>
+            <div class="num-sub">分位 26%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.42</div>
+            <div class="num-sub">分位 7%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.56%</div>
+            <div class="num-sub">分位 94%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">7.00% <span class="delta-down">▼1.37%</span></div>
+            <div class="num-sub">均值 8.37% · 1Y 7.13%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.74%</div>
+            <div class="num-sub chg-up">周 +2.40%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="32.0"
+            data-weight="17.48"
+            data-dy="0.49"
+            data-wdiff="8.14"
+            data-chg="-2.13">
+          <td class="col-name">
+            <div class="item-name">电子</div>
+            <div class="item-code">801080 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">37.87</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 32.0%;"></div>
+      </div>
+      <span class="gauge-pct">32.0%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">37.87</div>
+            <div class="num-sub">分位 32%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.33</div>
+            <div class="num-sub">分位 80%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.49%</div>
+            <div class="num-sub">分位 38%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">17.48% <span class="delta-up">▲8.14%</span></div>
+            <div class="num-sub">均值 9.34% · 1Y 13.67%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">25.78%</div>
+            <div class="num-sub chg-down">周 -2.13%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="32.0"
+            data-weight="4.34"
+            data-dy="3.57"
+            data-wdiff="-1.81"
+            data-chg="4.1">
+          <td class="col-name">
+            <div class="item-name">食品饮料</div>
+            <div class="item-code">801120 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">24.56</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 32.0%;"></div>
+      </div>
+      <span class="gauge-pct">32.0%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">24.56</div>
+            <div class="num-sub">分位 32%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.70</div>
+            <div class="num-sub">分位 9%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.57%</div>
+            <div class="num-sub">分位 83%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">4.34% <span class="delta-down">▼1.81%</span></div>
+            <div class="num-sub">均值 6.15% · 1Y 4.27%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.85%</div>
+            <div class="num-sub chg-up">周 +4.10%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="38.5"
+            data-weight="1.83"
+            data-dy="1.56"
+            data-wdiff="-0.79"
+            data-chg="3.25">
+          <td class="col-name">
+            <div class="item-name">传媒</div>
+            <div class="item-code">801760 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">34.61</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 38.5%;"></div>
+      </div>
+      <span class="gauge-pct">38.5%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">34.61</div>
+            <div class="num-sub">分位 38%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.37</div>
+            <div class="num-sub">分位 38%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.56%</div>
+            <div class="num-sub">分位 86%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">1.83% <span class="delta-down">▼0.79%</span></div>
+            <div class="num-sub">均值 2.62% · 1Y 2.19%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.31%</div>
+            <div class="num-sub chg-up">周 +3.25%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="39.3"
+            data-weight="0.56"
+            data-dy="1.22"
+            data-wdiff="-0.16"
+            data-chg="8.56">
+          <td class="col-name">
+            <div class="item-name">社会服务</div>
+            <div class="item-code">801210 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">41.50</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 39.3%;"></div>
+      </div>
+      <span class="gauge-pct">39.3%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">41.50</div>
+            <div class="num-sub">分位 39%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.44</div>
+            <div class="num-sub">分位 7%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.22%</div>
+            <div class="num-sub">分位 96%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">0.56% <span class="delta-down">▼0.16%</span></div>
+            <div class="num-sub">均值 0.73% · 1Y 0.60%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.85%</div>
+            <div class="num-sub chg-up">周 +8.56%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="41.8"
+            data-weight="3.73"
+            data-dy="1.75"
+            data-wdiff="-0.09"
+            data-chg="2.92">
+          <td class="col-name">
+            <div class="item-name">汽车</div>
+            <div class="item-code">801880 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">24.19</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 41.8%;"></div>
+      </div>
+      <span class="gauge-pct">41.8%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">24.19</div>
+            <div class="num-sub">分位 42%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.90</div>
+            <div class="num-sub">分位 25%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.75%</div>
+            <div class="num-sub">分位 74%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">3.73% <span class="delta-flat">•0.09%</span></div>
+            <div class="num-sub">均值 3.81% · 1Y 4.39%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.38%</div>
+            <div class="num-sub chg-up">周 +2.92%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="47.5"
+            data-weight="5.15"
+            data-dy="0.76"
+            data-wdiff="-0.05"
+            data-chg="-0.58">
+          <td class="col-name">
+            <div class="item-name">计算机</div>
+            <div class="item-code">801750 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">56.56</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 47.5%;"></div>
+      </div>
+      <span class="gauge-pct">47.5%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">56.56</div>
+            <div class="num-sub">分位 48%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.37</div>
+            <div class="num-sub">分位 27%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.76%</div>
+            <div class="num-sub">分位 93%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">5.15% <span class="delta-flat">•0.05%</span></div>
+            <div class="num-sub">均值 5.21% · 1Y 5.88%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.39%</div>
+            <div class="num-sub chg-down">周 -0.58%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="50.8"
+            data-weight="0.57"
+            data-dy="2.93"
+            data-wdiff="-0.22"
+            data-chg="4.71">
+          <td class="col-name">
+            <div class="item-name">纺织服饰</div>
+            <div class="item-code">801130 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">24.57</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 50.8%;"></div>
+      </div>
+      <span class="gauge-pct">50.8%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">24.57</div>
+            <div class="num-sub">分位 51%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.69</div>
+            <div class="num-sub">分位 25%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.93%</div>
+            <div class="num-sub">分位 85%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">0.57% <span class="delta-down">▼0.22%</span></div>
+            <div class="num-sub">均值 0.79% · 1Y 0.59%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.72%</div>
+            <div class="num-sub chg-up">周 +4.71%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="54.1"
+            data-weight="0.89"
+            data-dy="1.59"
+            data-wdiff="-0.51"
+            data-chg="5.77">
+          <td class="col-name">
+            <div class="item-name">商贸零售</div>
+            <div class="item-code">801200 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">31.11</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 54.1%;"></div>
+      </div>
+      <span class="gauge-pct">54.1%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">31.11</div>
+            <div class="num-sub">分位 54%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.55</div>
+            <div class="num-sub">分位 34%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.59%</div>
+            <div class="num-sub">分位 97%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">0.89% <span class="delta-down">▼0.51%</span></div>
+            <div class="num-sub">均值 1.41% · 1Y 1.04%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.13%</div>
+            <div class="num-sub chg-up">周 +5.77%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="66.4"
+            data-weight="2.61"
+            data-dy="3.85"
+            data-wdiff="-0.22"
+            data-chg="1.88">
+          <td class="col-name">
+            <div class="item-name">家用电器</div>
+            <div class="item-code">801110 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">16.45</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 66.4%;"></div>
+      </div>
+      <span class="gauge-pct">66.4%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">16.45</div>
+            <div class="num-sub">分位 66%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.39</div>
+            <div class="num-sub">分位 25%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.85%</div>
+            <div class="num-sub">分位 86%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">2.61% <span class="delta-down">▼0.22%</span></div>
+            <div class="num-sub">均值 2.83% · 1Y 2.39%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.35%</div>
+            <div class="num-sub chg-up">周 +1.88%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="70.5"
+            data-weight="5.95"
+            data-dy="1.13"
+            data-wdiff="1.08"
+            data-chg="1.01">
+          <td class="col-name">
+            <div class="item-name">机械设备</div>
+            <div class="item-code">801890 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">34.69</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 70.5%;"></div>
+      </div>
+      <span class="gauge-pct">70.5%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">34.69</div>
+            <div class="num-sub">分位 70%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.63</div>
+            <div class="num-sub">分位 64%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.13%</div>
+            <div class="num-sub">分位 79%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">5.95% <span class="delta-up">▲1.08%</span></div>
+            <div class="num-sub">均值 4.87% · 1Y 5.61%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">7.68%</div>
+            <div class="num-sub chg-up">周 +1.01%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="82.8"
+            data-weight="0.18"
+            data-dy="0.38"
+            data-wdiff="-0.27"
+            data-chg="1.36">
+          <td class="col-name">
+            <div class="item-name">综合</div>
+            <div class="item-code">801230 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">61.53</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 82.8%;"></div>
+      </div>
+      <span class="gauge-pct">82.8%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">61.53</div>
+            <div class="num-sub">分位 83%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.89</div>
+            <div class="num-sub">分位 51%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.38%</div>
+            <div class="num-sub">分位 59%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">0.18% <span class="delta-down">▼0.27%</span></div>
+            <div class="num-sub">均值 0.45% · 1Y 0.18%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.11%</div>
+            <div class="num-sub chg-up">周 +1.36%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="83.6"
+            data-weight="0.84"
+            data-dy="1.98"
+            data-wdiff="-0.48"
+            data-chg="5.14">
+          <td class="col-name">
+            <div class="item-name">轻工制造</div>
+            <div class="item-code">801140 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">33.04</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 83.6%;"></div>
+      </div>
+      <span class="gauge-pct">83.6%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">33.04</div>
+            <div class="num-sub">分位 84%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.64</div>
+            <div class="num-sub">分位 16%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.98%</div>
+            <div class="num-sub">分位 87%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">0.84% <span class="delta-down">▼0.48%</span></div>
+            <div class="num-sub">均值 1.32% · 1Y 0.94%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.87%</div>
+            <div class="num-sub chg-up">周 +5.14%</div>
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 2: Shenwan PB Industries -->
+  <div class="section-card">
+    <div class="sec-header h-purple">
+      <div class="sec-title-wrap">
+        <span class="sec-icon ic-purple">PB</span>
+        <span class="sec-title">申万一级行业 · PB估值法</span>
+        <span class="sec-sub">金融 / 地产 / 周期 / 重资产 · 含流通市值历史权重变化</span>
+      </div>
+      <span class="sec-badge">共 14 个行业</span>
+    </div>
+    <table class="val-table sortable-table">
+      <thead>
+        <tr>
+          <th>行业名称</th>
+          <th>估值法</th>
+          <th>当前PB / 历史百分位</th>
+          <th>估值状态</th>
+          <th>PE (分位)</th>
+          <th>PB (分位)</th>
+          <th>股息率</th>
+          <th>当前权重 / 历史对比</th>
+          <th>成交占比 / 周涨跌</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr class="data-row"
+            data-status="low"
+            data-pct="2.5"
+            data-weight="1.34"
+            data-dy="2.53"
+            data-wdiff="-0.84"
+            data-chg="2.27">
+          <td class="col-name">
+            <div class="item-name">建筑装饰</div>
+            <div class="item-code">801720 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">0.62</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 2.5%;"></div>
+      </div>
+      <span class="gauge-pct">2.5%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">14.34</div>
+            <div class="num-sub">分位 80%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.62</div>
+            <div class="num-sub">分位 2%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.53%</div>
+            <div class="num-sub">分位 94%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">1.34% <span class="delta-down">▼0.84%</span></div>
+            <div class="num-sub">均值 2.18% · 1Y 1.58%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.15%</div>
+            <div class="num-sub chg-up">周 +2.27%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="4.1"
+            data-weight="2.17"
+            data-dy="2.75"
+            data-wdiff="-0.48"
+            data-chg="2.26">
+          <td class="col-name">
+            <div class="item-name">交通运输</div>
+            <div class="item-code">801170 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">1.17</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 4.1%;"></div>
+      </div>
+      <span class="gauge-pct">4.1%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">15.87</div>
+            <div class="num-sub">分位 34%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.17</div>
+            <div class="num-sub">分位 4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.75%</div>
+            <div class="num-sub">分位 85%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">2.17% <span class="delta-down">▼0.48%</span></div>
+            <div class="num-sub">均值 2.65% · 1Y 2.13%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.30%</div>
+            <div class="num-sub chg-up">周 +2.26%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="6.6"
+            data-weight="5.46"
+            data-dy="3.14"
+            data-wdiff="-1.83"
+            data-chg="0.24">
+          <td class="col-name">
+            <div class="item-name">非银金融</div>
+            <div class="item-code">801790 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">1.01</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 6.6%;"></div>
+      </div>
+      <span class="gauge-pct">6.6%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">11.15</div>
+            <div class="num-sub">分位 3%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.01</div>
+            <div class="num-sub">分位 7%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.14%</div>
+            <div class="num-sub">分位 96%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">5.46% <span class="delta-down">▼1.83%</span></div>
+            <div class="num-sub">均值 7.29% · 1Y 5.77%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.57%</div>
+            <div class="num-sub chg-up">周 +0.24%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="9.8"
+            data-weight="0.6"
+            data-dy="2.37"
+            data-wdiff="-0.4"
+            data-chg="2.07">
+          <td class="col-name">
+            <div class="item-name">钢铁</div>
+            <div class="item-code">801040 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">0.86</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 9.8%;"></div>
+      </div>
+      <span class="gauge-pct">9.8%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">33.43</div>
+            <div class="num-sub">分位 85%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.86</div>
+            <div class="num-sub">分位 10%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.37%</div>
+            <div class="num-sub">分位 62%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">0.60% <span class="delta-down">▼0.40%</span></div>
+            <div class="num-sub">均值 1.00% · 1Y 0.74%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.30%</div>
+            <div class="num-sub chg-up">周 +2.07%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="14.5"
+            data-weight="0.77"
+            data-dy="1.81"
+            data-wdiff="-0.09"
+            data-chg="2.22">
+          <td class="col-name">
+            <div class="item-name">环保</div>
+            <div class="item-code">801970 · 5年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">1.30</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 14.5%;"></div>
+      </div>
+      <span class="gauge-pct">14.5%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">21.21</div>
+            <div class="num-sub">分位 40%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.30</div>
+            <div class="num-sub">分位 14%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.81%</div>
+            <div class="num-sub">分位 100%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">0.77% <span class="delta-flat">•0.09%</span></div>
+            <div class="num-sub">均值 0.87% · 1Y 0.86%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.63%</div>
+            <div class="num-sub chg-up">周 +2.22%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="17.2"
+            data-weight="0.88"
+            data-dy="0.6"
+            data-wdiff="-1.89"
+            data-chg="2.91">
+          <td class="col-name">
+            <div class="item-name">房地产</div>
+            <div class="item-code">801180 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">0.72</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 17.2%;"></div>
+      </div>
+      <span class="gauge-pct">17.2%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">10.96</div>
+            <div class="num-sub">分位 38%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.72</div>
+            <div class="num-sub">分位 17%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.60%</div>
+            <div class="num-sub">分位 4%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">0.88% <span class="delta-down">▼1.89%</span></div>
+            <div class="num-sub">均值 2.77% · 1Y 1.16%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.96%</div>
+            <div class="num-sub chg-up">周 +2.91%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="21.3"
+            data-weight="4.42"
+            data-dy="1.82"
+            data-wdiff="-0.87"
+            data-chg="2.55">
+          <td class="col-name">
+            <div class="item-name">基础化工</div>
+            <div class="item-code">801030 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">1.80</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 21.3%;"></div>
+      </div>
+      <span class="gauge-pct">21.3%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">21.25</div>
+            <div class="num-sub">分位 39%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.80</div>
+            <div class="num-sub">分位 21%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.82%</div>
+            <div class="num-sub">分位 87%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">4.42% <span class="delta-down">▼0.87%</span></div>
+            <div class="num-sub">均值 5.29% · 1Y 4.46%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.96%</div>
+            <div class="num-sub chg-up">周 +2.55%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="21.3"
+            data-weight="0.85"
+            data-dy="1.73"
+            data-wdiff="-0.43"
+            data-chg="3.37">
+          <td class="col-name">
+            <div class="item-name">建筑材料</div>
+            <div class="item-code">801710 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">1.26</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 21.3%;"></div>
+      </div>
+      <span class="gauge-pct">21.3%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">29.77</div>
+            <div class="num-sub">分位 81%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.26</div>
+            <div class="num-sub">分位 21%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.73%</div>
+            <div class="num-sub">分位 23%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">0.85% <span class="delta-down">▼0.43%</span></div>
+            <div class="num-sub">均值 1.28% · 1Y 0.81%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.98%</div>
+            <div class="num-sub chg-up">周 +3.37%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="23.0"
+            data-weight="1.43"
+            data-dy="1.1"
+            data-wdiff="-0.58"
+            data-chg="4.98">
+          <td class="col-name">
+            <div class="item-name">农林牧渔</div>
+            <div class="item-code">801010 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">2.47</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 23.0%;"></div>
+      </div>
+      <span class="gauge-pct">23.0%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">88.49</div>
+            <div class="num-sub">分位 92%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.47</div>
+            <div class="num-sub">分位 23%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.10%</div>
+            <div class="num-sub">分位 35%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">1.43% <span class="delta-down">▼0.58%</span></div>
+            <div class="num-sub">均值 2.01% · 1Y 1.50%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.57%</div>
+            <div class="num-sub chg-up">周 +4.98%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="36.9"
+            data-weight="2.82"
+            data-dy="2.42"
+            data-wdiff="-0.08"
+            data-chg="0.69">
+          <td class="col-name">
+            <div class="item-name">公用事业</div>
+            <div class="item-code">801160 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">1.51</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 36.9%;"></div>
+      </div>
+      <span class="gauge-pct">36.9%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">24.53</div>
+            <div class="num-sub">分位 75%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.51</div>
+            <div class="num-sub">分位 37%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.42%</div>
+            <div class="num-sub">分位 89%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">2.82% <span class="delta-flat">•0.08%</span></div>
+            <div class="num-sub">均值 2.89% · 1Y 2.40%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.75%</div>
+            <div class="num-sub chg-up">周 +0.69%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="37.7"
+            data-weight="4.71"
+            data-dy="2.16"
+            data-wdiff="0.64"
+            data-chg="2.35">
+          <td class="col-name">
+            <div class="item-name">有色金属</div>
+            <div class="item-code">801050 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">2.21</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 37.7%;"></div>
+      </div>
+      <span class="gauge-pct">37.7%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">12.35</div>
+            <div class="num-sub">分位 2%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.21</div>
+            <div class="num-sub">分位 38%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.16%</div>
+            <div class="num-sub">分位 98%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">4.71% <span class="delta-up">▲0.64%</span></div>
+            <div class="num-sub">均值 4.06% · 1Y 5.16%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.03%</div>
+            <div class="num-sub chg-up">周 +2.35%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="41.0"
+            data-weight="6.69"
+            data-dy="4.83"
+            data-wdiff="-0.35"
+            data-chg="-1.06">
+          <td class="col-name">
+            <div class="item-name">银行</div>
+            <div class="item-code">801780 · 10年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">0.54</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 41.0%;"></div>
+      </div>
+      <span class="gauge-pct">41.0%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">6.75</div>
+            <div class="num-sub">分位 70%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.54</div>
+            <div class="num-sub">分位 41%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.83%</div>
+            <div class="num-sub">分位 67%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">6.69% <span class="delta-down">▼0.35%</span></div>
+            <div class="num-sub">均值 7.04% · 1Y 5.93%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.30%</div>
+            <div class="num-sub chg-down">周 -1.06%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="45.2"
+            data-weight="1.24"
+            data-dy="2.65"
+            data-wdiff="-0.04"
+            data-chg="1.57">
+          <td class="col-name">
+            <div class="item-name">石油石化</div>
+            <div class="item-code">801960 · 5年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">1.27</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 45.2%;"></div>
+      </div>
+      <span class="gauge-pct">45.2%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">13.44</div>
+            <div class="num-sub">分位 23%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.27</div>
+            <div class="num-sub">分位 45%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.65%</div>
+            <div class="num-sub">分位 27%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">1.24% <span class="delta-flat">•0.04%</span></div>
+            <div class="num-sub">均值 1.28% · 1Y 1.06%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.70%</div>
+            <div class="num-sub chg-up">周 +1.57%</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="71.9"
+            data-weight="1.13"
+            data-dy="2.53"
+            data-wdiff="-0.03"
+            data-chg="3.87">
+          <td class="col-name">
+            <div class="item-name">煤炭</div>
+            <div class="item-code">801950 · 5年</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pb">PB</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">1.48</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 71.9%;"></div>
+      </div>
+      <span class="gauge-pct">71.9%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">16.35</div>
+            <div class="num-sub">分位 77%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.48</div>
+            <div class="num-sub">分位 72%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.53%</div>
+            <div class="num-sub">分位 9%</div>
+          </td>
+          <td class="col-weight">
+            <div class="num-main">1.13% <span class="delta-flat">•0.03%</span></div>
+            <div class="num-sub">均值 1.16% · 1Y 0.99%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.59%</div>
+            <div class="num-sub chg-up">周 +3.87%</div>
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Historical Weight Top Movers -->
+  
+    <div class="movers-grid">
+      <div class="mover-card">
+        <div class="mover-title"><span class="dot-up"></span>近10年市值权重扩张 Top 6 行业（较10年均值）</div>
+        
+            <div class="mover-row">
+              <div class="mover-name">电子</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width: 100.0%"></div></div>
+              <div class="mover-val delta-up">+8.14%</div>
+              <div class="mover-now">现 17.48%</div>
+            </div>
+            
+
+            <div class="mover-row">
+              <div class="mover-name">通信</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width: 18.4%"></div></div>
+              <div class="mover-val delta-up">+1.50%</div>
+              <div class="mover-now">现 4.26%</div>
+            </div>
+            
+
+            <div class="mover-row">
+              <div class="mover-name">机械设备</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width: 13.3%"></div></div>
+              <div class="mover-val delta-up">+1.08%</div>
+              <div class="mover-now">现 5.95%</div>
+            </div>
+            
+
+            <div class="mover-row">
+              <div class="mover-name">电力设备</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width: 7.9%"></div></div>
+              <div class="mover-val delta-up">+0.64%</div>
+              <div class="mover-now">现 7.31%</div>
+            </div>
+            
+
+            <div class="mover-row">
+              <div class="mover-name">有色金属</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width: 7.9%"></div></div>
+              <div class="mover-val delta-up">+0.64%</div>
+              <div class="mover-now">现 4.71%</div>
+            </div>
+            
+
+            <div class="mover-row">
+              <div class="mover-name">国防军工</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-up" style="width: 3.4%"></div></div>
+              <div class="mover-val delta-up">+0.28%</div>
+              <div class="mover-now">现 2.61%</div>
+            </div>
+            
+      </div>
+      <div class="mover-card">
+        <div class="mover-title"><span class="dot-down"></span>近10年市值权重收缩 Top 6 行业（较10年均值）</div>
+        
+            <div class="mover-row">
+              <div class="mover-name">房地产</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width: 23.2%"></div></div>
+              <div class="mover-val delta-down">-1.89%</div>
+              <div class="mover-now">现 0.88%</div>
+            </div>
+            
+
+            <div class="mover-row">
+              <div class="mover-name">非银金融</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width: 22.5%"></div></div>
+              <div class="mover-val delta-down">-1.83%</div>
+              <div class="mover-now">现 5.46%</div>
+            </div>
+            
+
+            <div class="mover-row">
+              <div class="mover-name">食品饮料</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width: 22.2%"></div></div>
+              <div class="mover-val delta-down">-1.81%</div>
+              <div class="mover-now">现 4.34%</div>
+            </div>
+            
+
+            <div class="mover-row">
+              <div class="mover-name">医药生物</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width: 16.8%"></div></div>
+              <div class="mover-val delta-down">-1.37%</div>
+              <div class="mover-now">现 7.00%</div>
+            </div>
+            
+
+            <div class="mover-row">
+              <div class="mover-name">基础化工</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width: 10.7%"></div></div>
+              <div class="mover-val delta-down">-0.87%</div>
+              <div class="mover-now">现 4.42%</div>
+            </div>
+            
+
+            <div class="mover-row">
+              <div class="mover-name">建筑装饰</div>
+              <div class="mover-track"><div class="mover-fill mover-bar-down" style="width: 10.3%"></div></div>
+              <div class="mover-val delta-down">-0.84%</div>
+              <div class="mover-now">现 1.34%</div>
+            </div>
+            
+      </div>
+    </div>
+    
+
+  <!-- Section 3: Broad Market Indices -->
+  <div class="section-card">
+    <div class="sec-header h-gold">
+      <div class="sec-title-wrap">
+        <span class="sec-icon ic-gold">宽</span>
+        <span class="sec-title">核心宽基指数估值</span>
+        <span class="sec-sub">A股大中小盘 + 港股 + 海外核心宽基</span>
+      </div>
+      <span class="sec-badge">共 21 个指数</span>
+    </div>
+    <table class="val-table">
+      <thead>
+        <tr>
+          <th>指数名称</th>
+          <th>估值法</th>
+          <th>当前值 / 历史百分位</th>
+          <th>估值状态</th>
+          <th>PE (分位)</th>
+          <th>PB (分位)</th>
+          <th>股息率</th>
+          <th>ROE</th>
+          <th>盈利收益率</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr class="data-row"
+            data-status="low"
+            data-pct="4.0"
+            data-weight="0"
+            data-dy="1.38"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">创业板</div>
+            <div class="item-code">SZ399006</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">26.17</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 4.0%;"></div>
+      </div>
+      <span class="gauge-pct">4.0%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">26.17</div>
+            <div class="num-sub">分位 4.0%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.70</div>
+            <div class="num-sub">分位 13.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.38%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">14.1%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.82%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="7.4"
+            data-weight="0"
+            data-dy="0.56"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">纳指100</div>
+            <div class="item-code">NDX</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">24.18</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 7.4%;"></div>
+      </div>
+      <span class="gauge-pct">7.4%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">24.18</div>
+            <div class="num-sub">分位 7.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">7.52</div>
+            <div class="num-sub">分位 48.6%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.56%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">31.1%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.14%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="17.8"
+            data-weight="0"
+            data-dy="1.16"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">标普500</div>
+            <div class="item-code">SP500</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">21.67</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 17.8%;"></div>
+      </div>
+      <span class="gauge-pct">17.8%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">21.67</div>
+            <div class="num-sub">分位 17.8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.91</div>
+            <div class="num-sub">分位 79.1%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.16%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">22.7%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.61%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="low"
+            data-pct="18.9"
+            data-weight="0"
+            data-dy="2.34"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">深证100</div>
+            <div class="item-code">SZ399330</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">20.15</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 18.9%;"></div>
+      </div>
+      <span class="gauge-pct">18.9%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">20.15</div>
+            <div class="num-sub">分位 18.9%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.26</div>
+            <div class="num-sub">分位 7.6%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.34%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">11.2%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.96%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="28.6"
+            data-weight="0"
+            data-dy="1.96"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">深证成指</div>
+            <div class="item-code">SZ399001</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">24.04</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 28.6%;"></div>
+      </div>
+      <span class="gauge-pct">28.6%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">24.04</div>
+            <div class="num-sub">分位 28.6%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.17</div>
+            <div class="num-sub">分位 14.8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.96%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.0%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.16%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="34.7"
+            data-weight="0"
+            data-dy="3.54"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">香港大盘</div>
+            <div class="item-code">HSFML25</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">8.66</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 34.7%;"></div>
+      </div>
+      <span class="gauge-pct">34.7%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">8.66</div>
+            <div class="num-sub">分位 34.7%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.87</div>
+            <div class="num-sub">分位 17.2%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.54%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.0%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">11.54%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="37.3"
+            data-weight="0"
+            data-dy="3.67"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">恒生指数</div>
+            <div class="item-code">HKHSI</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">10.04</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 37.3%;"></div>
+      </div>
+      <span class="gauge-pct">37.3%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">10.04</div>
+            <div class="num-sub">分位 37.3%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.01</div>
+            <div class="num-sub">分位 32.2%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.67%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.1%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.96%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="41.5"
+            data-weight="0"
+            data-dy="1.33"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">中证1000</div>
+            <div class="item-code">SH000852</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">36.71</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 41.5%;"></div>
+      </div>
+      <span class="gauge-pct">41.5%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">36.71</div>
+            <div class="num-sub">分位 41.5%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.93</div>
+            <div class="num-sub">分位 10.9%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.33%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">5.2%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.72%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="43.5"
+            data-weight="0"
+            data-dy="3.25"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">50AH优选</div>
+            <div class="item-code">SH000170</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">9.45</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 43.5%;"></div>
+      </div>
+      <span class="gauge-pct">43.5%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">9.45</div>
+            <div class="num-sub">分位 43.5%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.10</div>
+            <div class="num-sub">分位 43.3%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.25%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">11.7%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.58%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="50.2"
+            data-weight="0"
+            data-dy="0.1"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">德国DAX</div>
+            <div class="item-code">GDAXI</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">17.70</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 50.2%;"></div>
+      </div>
+      <span class="gauge-pct">50.2%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">17.70</div>
+            <div class="num-sub">分位 50.2%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.71</div>
+            <div class="num-sub">分位 52.7%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.10%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.7%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">5.65%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="59.5"
+            data-weight="0"
+            data-dy="1.68"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">中证500</div>
+            <div class="item-code">SH000905</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">27.67</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 59.5%;"></div>
+      </div>
+      <span class="gauge-pct">59.5%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">27.67</div>
+            <div class="num-sub">分位 59.5%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.03</div>
+            <div class="num-sub">分位 58.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.68%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">7.3%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.61%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="60.3"
+            data-weight="0"
+            data-dy="2.93"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">MSCI中国</div>
+            <div class="item-code">CSI716567</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">13.34</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 60.3%;"></div>
+      </div>
+      <span class="gauge-pct">60.3%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">13.34</div>
+            <div class="num-sub">分位 60.3%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.39</div>
+            <div class="num-sub">分位 31.1%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.93%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.4%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">7.50%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="60.6"
+            data-weight="0"
+            data-dy="3.39"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">国企指数</div>
+            <div class="item-code">HKHSCEI</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">9.14</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 60.6%;"></div>
+      </div>
+      <span class="gauge-pct">60.6%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">9.14</div>
+            <div class="num-sub">分位 60.6%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.87</div>
+            <div class="num-sub">分位 23.6%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.39%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.5%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.94%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="63.7"
+            data-weight="0"
+            data-dy="3.13"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">沪深300</div>
+            <div class="item-code">SH000300</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">13.37</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 63.7%;"></div>
+      </div>
+      <span class="gauge-pct">63.7%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">13.37</div>
+            <div class="num-sub">分位 63.7%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.33</div>
+            <div class="num-sub">分位 18.6%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.13%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.0%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">7.48%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="64.9"
+            data-weight="0"
+            data-dy="2.27"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">国证A指</div>
+            <div class="item-code">SZ399317</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">19.00</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 64.9%;"></div>
+      </div>
+      <span class="gauge-pct">64.9%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">19.00</div>
+            <div class="num-sub">分位 64.9%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.56</div>
+            <div class="num-sub">分位 22.0%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.27%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">8.2%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">5.26%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="66.1"
+            data-weight="0"
+            data-dy="2.99"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">香港中小</div>
+            <div class="item-code">SPHCMSHP</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">15.80</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 66.1%;"></div>
+      </div>
+      <span class="gauge-pct">66.1%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">15.80</div>
+            <div class="num-sub">分位 66.1%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.17</div>
+            <div class="num-sub">分位 36.8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.99%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">7.4%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">6.33%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="76.3"
+            data-weight="0"
+            data-dy="0.27"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">科创50</div>
+            <div class="item-code">SH000688</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">99.95</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 76.3%;"></div>
+      </div>
+      <span class="gauge-pct">76.3%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">99.95</div>
+            <div class="num-sub">分位 76.3%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">6.68</div>
+            <div class="num-sub">分位 73.2%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.27%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">6.7%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.00%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="78.5"
+            data-weight="0"
+            data-dy="3.42"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">上证180</div>
+            <div class="item-code">SH000010</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">12.10</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 78.5%;"></div>
+      </div>
+      <span class="gauge-pct">78.5%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">12.10</div>
+            <div class="num-sub">分位 78.5%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.20</div>
+            <div class="num-sub">分位 34.8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.42%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.9%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">8.26%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="83.8"
+            data-weight="0"
+            data-dy="0.9"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">MSCI印度</div>
+            <div class="item-code">935600</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">38.17</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 83.8%;"></div>
+      </div>
+      <span class="gauge-pct">83.8%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">38.17</div>
+            <div class="num-sub">分位 83.8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">5.14</div>
+            <div class="num-sub">分位 83.8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.90%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">13.5%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.62%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="86.1"
+            data-weight="0"
+            data-dy="3.72"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">上证50</div>
+            <div class="item-code">SH000016</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">11.79</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 86.1%;"></div>
+      </div>
+      <span class="gauge-pct">86.1%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">11.79</div>
+            <div class="num-sub">分位 86.1%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.25</div>
+            <div class="num-sub">分位 55.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.72%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.6%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">8.48%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="87.7"
+            data-weight="0"
+            data-dy="2.91"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">中证100</div>
+            <div class="item-code">SH000903</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">15.89</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 87.7%;"></div>
+      </div>
+      <span class="gauge-pct">87.7%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">15.89</div>
+            <div class="num-sub">分位 87.7%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.72</div>
+            <div class="num-sub">分位 81.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.91%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.8%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">6.29%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 4: Dividend & Strategy Indices -->
+  <div class="section-card">
+    <div class="sec-header h-teal">
+      <div class="sec-title-wrap">
+        <span class="sec-icon ic-teal">红</span>
+        <span class="sec-title">红利与策略指数估值</span>
+        <span class="sec-sub">高股息 / 红利低波 / 价值 / 基本面因子</span>
+      </div>
+      <span class="sec-badge">共 18 个指数</span>
+    </div>
+    <table class="val-table">
+      <thead>
+        <tr>
+          <th>指数名称</th>
+          <th>估值法</th>
+          <th>当前值 / 历史百分位</th>
+          <th>估值状态</th>
+          <th>PE (分位)</th>
+          <th>PB (分位)</th>
+          <th>股息率</th>
+          <th>ROE</th>
+          <th>盈利收益率</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr class="data-row"
+            data-status="low"
+            data-pct="0.8"
+            data-weight="0"
+            data-dy="1.3"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">新经济</div>
+            <div class="item-code">HKHSSCNE</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">17.37</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 1.0%;"></div>
+      </div>
+      <span class="gauge-pct">0.8%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-low">低估</span></td>
+          <td class="col-num">
+            <div class="num-main">17.37</div>
+            <div class="num-sub">分位 0.8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.08</div>
+            <div class="num-sub">分位 10.5%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.30%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">12.0%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">5.76%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="32.0"
+            data-weight="0"
+            data-dy="3.15"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">基本面60</div>
+            <div class="item-code">SZ399701</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">18.63</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 32.0%;"></div>
+      </div>
+      <span class="gauge-pct">32.0%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">18.63</div>
+            <div class="num-sub">分位 32.0%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.71</div>
+            <div class="num-sub">分位 0.7%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.15%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.2%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">5.37%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="32.4"
+            data-weight="0"
+            data-dy="3.84"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">消费红利</div>
+            <div class="item-code">CSIH30094</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">3.84%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 32.4%;"></div>
+      </div>
+      <span class="gauge-pct">32.4%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">23.73</div>
+            <div class="num-sub">分位 32.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.95</div>
+            <div class="num-sub">分位 10.7%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">3.84%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">16.7%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.21%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="36.2"
+            data-weight="0"
+            data-dy="4.01"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">深证红利</div>
+            <div class="item-code">SZ399324</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.01%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 36.2%;"></div>
+      </div>
+      <span class="gauge-pct">36.2%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">15.38</div>
+            <div class="num-sub">分位 36.2%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.32</div>
+            <div class="num-sub">分位 57.9%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.01%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">15.1%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">6.50%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="36.4"
+            data-weight="0"
+            data-dy="2.72"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">基本面120</div>
+            <div class="item-code">SZ399702</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">19.90</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 36.4%;"></div>
+      </div>
+      <span class="gauge-pct">36.4%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">19.90</div>
+            <div class="num-sub">分位 36.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.79</div>
+            <div class="num-sub">分位 8.0%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.72%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.0%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">5.03%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_low"
+            data-pct="39.7"
+            data-weight="0"
+            data-dy="2.08"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">标普质量</div>
+            <div class="item-code">SPCQVCP</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">15.64</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 39.7%;"></div>
+      </div>
+      <span class="gauge-pct">39.7%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_low">合理偏低</span></td>
+          <td class="col-num">
+            <div class="num-main">15.64</div>
+            <div class="num-sub">分位 39.7%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.78</div>
+            <div class="num-sub">分位 38.5%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.08%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">17.8%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">6.39%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="43.8"
+            data-weight="0"
+            data-dy="2.96"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">东证竞争</div>
+            <div class="item-code">CSI931142</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">13.86</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 43.8%;"></div>
+      </div>
+      <span class="gauge-pct">43.8%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">13.86</div>
+            <div class="num-sub">分位 43.8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.05</div>
+            <div class="num-sub">分位 42.5%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.96%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">14.8%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">7.22%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="48.2"
+            data-weight="0"
+            data-dy="2.77"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">500低波</div>
+            <div class="item-code">CSI930782</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-pe">PE</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">19.80</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 48.2%;"></div>
+      </div>
+      <span class="gauge-pct">48.2%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">19.80</div>
+            <div class="num-sub">分位 48.2%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.50</div>
+            <div class="num-sub">分位 57.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">2.77%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">7.6%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">5.05%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="54.4"
+            data-weight="0"
+            data-dy="4.59"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">红利成长LV</div>
+            <div class="item-code">CSI931157</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.59%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 54.4%;"></div>
+      </div>
+      <span class="gauge-pct">54.4%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">7.81</div>
+            <div class="num-sub">分位 54.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.86</div>
+            <div class="num-sub">分位 51.2%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.59%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">11.0%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">12.80%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="63.0"
+            data-weight="0"
+            data-dy="4.47"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">标普价值</div>
+            <div class="item-code">SPACEVCP</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.47%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 63.0%;"></div>
+      </div>
+      <span class="gauge-pct">63.0%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">6.92</div>
+            <div class="num-sub">分位 63.0%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.76</div>
+            <div class="num-sub">分位 61.9%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.47%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">11.0%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">14.45%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="79.3"
+            data-weight="0"
+            data-dy="4.92"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">红利低波</div>
+            <div class="item-code">CSIH30269</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.92%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 79.3%;"></div>
+      </div>
+      <span class="gauge-pct">79.3%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">9.11</div>
+            <div class="num-sub">分位 79.3%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.92</div>
+            <div class="num-sub">分位 67.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.92%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.1%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.97%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="mid_high"
+            data-pct="79.6"
+            data-weight="0"
+            data-dy="4.33"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">基本面50</div>
+            <div class="item-code">SH000925</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.33%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 79.6%;"></div>
+      </div>
+      <span class="gauge-pct">79.6%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td class="col-num">
+            <div class="num-main">10.14</div>
+            <div class="num-sub">分位 79.6%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.01</div>
+            <div class="num-sub">分位 41.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.33%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.0%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.86%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="85.9"
+            data-weight="0"
+            data-dy="4.78"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">中证红利</div>
+            <div class="item-code">SH000922</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.78%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 85.9%;"></div>
+      </div>
+      <span class="gauge-pct">85.9%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">9.09</div>
+            <div class="num-sub">分位 85.9%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.89</div>
+            <div class="num-sub">分位 58.6%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.78%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.8%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">11.00%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="86.9"
+            data-weight="0"
+            data-dy="4.42"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">300价值</div>
+            <div class="item-code">SH000919</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.42%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 86.9%;"></div>
+      </div>
+      <span class="gauge-pct">86.9%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">9.74</div>
+            <div class="num-sub">分位 86.9%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.94</div>
+            <div class="num-sub">分位 53.0%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.42%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.6%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.27%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="91.8"
+            data-weight="0"
+            data-dy="4.19"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">央视50</div>
+            <div class="item-code">SZ399550</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.19%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 91.8%;"></div>
+      </div>
+      <span class="gauge-pct">91.8%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">11.07</div>
+            <div class="num-sub">分位 91.8%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.08</div>
+            <div class="num-sub">分位 42.2%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.19%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.7%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.03%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="95.3"
+            data-weight="0"
+            data-dy="4.51"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">300红利LV</div>
+            <div class="item-code">CSI930740</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.51%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 95.3%;"></div>
+      </div>
+      <span class="gauge-pct">95.3%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">10.03</div>
+            <div class="num-sub">分位 95.3%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.94</div>
+            <div class="num-sub">分位 64.1%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.51%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.4%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.97%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="97.5"
+            data-weight="0"
+            data-dy="4.69"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">上证红利</div>
+            <div class="item-code">SH000015</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.69%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 97.5%;"></div>
+      </div>
+      <span class="gauge-pct">97.5%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">9.21</div>
+            <div class="num-sub">分位 97.5%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">0.91</div>
+            <div class="num-sub">分位 67.0%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.69%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">9.9%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.86%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+
+        <tr class="data-row"
+            data-status="high"
+            data-pct="99.4"
+            data-weight="0"
+            data-dy="4.67"
+            data-wdiff="0">
+          <td class="col-name">
+            <div class="item-name">标普红利</div>
+            <div class="item-code">CSPSADRP</div>
+          </td>
+          <td class="col-method"><span class="method-badge badge-dy">股息率</span></td>
+          <td class="col-gauge">
+    <div class="gauge-wrap">
+      <span class="gauge-val">4.67%</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left: 99.0%;"></div>
+      </div>
+      <span class="gauge-pct">99.4%</span>
+    </div>
+    </td>
+          <td class="col-status"><span class="status-pill status-high">高估</span></td>
+          <td class="col-num">
+            <div class="num-main">11.65</div>
+            <div class="num-sub">分位 99.4%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">1.24</div>
+            <div class="num-sub">分位 92.9%</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">4.67%</div>
+            <div class="num-sub">股息率</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">10.6%</div>
+            <div class="num-sub">净资产收益</div>
+          </td>
+          <td class="col-num">
+            <div class="num-main">8.59%</div>
+            <div class="num-sub">盈利收益率</div>
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Bottom Legend & Benchmark -->
+  <div class="bottom-grid">
+    <div class="info-box">
+      <div class="info-title">估值状态与权重口径说明</div>
+      <div class="legend-row"><span class="status-pill status-low">低估</span><span>历史百分位 &lt; 20%，处于近10年底部区间，安全边际高</span></div>
+      <div class="legend-row"><span class="status-pill status-mid_low">合理偏低</span><span>历史百分位 20% ~ 40%，具备较好配置性价比</span></div>
+      <div class="legend-row"><span class="status-pill status-mid_high">合理偏高</span><span>历史百分位 40% ~ 80%，估值适中偏暖，注意节奏</span></div>
+      <div class="legend-row"><span class="status-pill status-high">高估</span><span>历史百分位 ≥ 80%，情绪过热，谨防均值回归风险</span></div>
+      <div class="legend-note">
+        <strong>行业权重口径：</strong>各申万一级行业当前流通市值占31个一级行业总流通市值之比；“▲/▼”为当前权重相对近10年历史均值的变化百分点（2021年底新拆分行业按近5年均值计算）。
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="info-title">核心大盘基准参考</div>
+      <table class="bench-table">
+        <thead>
+          <tr><th>基准指数</th><th>估值分位</th><th>状态</th><th>核心指标</th></tr>
+        </thead>
+        <tbody>
+          
+    <tr class="bench-highlight">
+      <td><strong>全A 31行业中位数</strong></td>
+      <td><strong>32.0%</strong></td>
+      <td><span class="status-pill status-mid_low">合理偏低</span></td>
+      <td>总流通 411,120 亿</td>
+    </tr>
+    
+        <tr>
+          <td>创业板</td>
+          <td><strong>4.0%</strong></td>
+          <td><span class="status-pill status-low">低估</span></td>
+          <td>PE 26.17 · PB 3.70</td>
+        </tr>
+        
+        <tr>
+          <td>中证1000</td>
+          <td><strong>41.5%</strong></td>
+          <td><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td>PE 36.71 · PB 1.93</td>
+        </tr>
+        
+        <tr>
+          <td>中证500</td>
+          <td><strong>59.5%</strong></td>
+          <td><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td>PE 27.67 · PB 2.03</td>
+        </tr>
+        
+        <tr>
+          <td>沪深300</td>
+          <td><strong>63.7%</strong></td>
+          <td><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td>PE 13.37 · PB 1.33</td>
+        </tr>
+        
+        <tr>
+          <td>国证A指</td>
+          <td><strong>64.9%</strong></td>
+          <td><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td>PE 19.00 · PB 1.56</td>
+        </tr>
+        
+        <tr>
+          <td>科创50</td>
+          <td><strong>76.3%</strong></td>
+          <td><span class="status-pill status-mid_high">合理偏高</span></td>
+          <td>PE 99.95 · PB 6.68</td>
+        </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><strong>A股行业与指数估值周报</strong> · 100% 免费开源自动化方案（Python + AKShare）</div>
+    <div>数据来源：申万宏源研究 · 雪球蛋卷公开估值接口 · 数据仅供参考，不构成投资建议</div>
+  </div>
+
+</div>
+
+<textarea id="aiPromptStore" style="position:fixed;left:-9999px;top:-9999px;">请作为我的A股周五复盘分析师，基于以下真实收盘数据（数据日期：2026-12-11），帮我完成一份结构化周度复盘：
+
+【一、全市场温度】
+- 申万31个一级行业估值中位百分位：32.0%（合理偏低）
+- 四档分布：低估 10 个 | 合理偏低 10 个 | 合理偏高 9 个 | 高估 2 个
+
+【二、本周涨跌极值】
+- 领涨 Top 5：美容护理(+8.84%, 低估)、社会服务(+8.56%, 合理偏低)、商贸零售(+5.77%, 合理偏高)、轻工制造(+5.14%, 高估)、农林牧渔(+4.98%, 合理偏低)
+- 领跌 Top 5：通信(-3.96%, 低估)、国防军工(-2.17%, 低估)、电子(-2.13%, 合理偏低)、银行(-1.06%, 合理偏高)、计算机(-0.58%, 合理偏高)
+- 成交额占比 Top 5：电子(25.78%)、计算机(10.39%)、机械设备(7.68%)、通信(7.01%)、电力设备(5.3%)
+
+【三、低估行业与历史权重双低名单】
+- 建筑装饰(PB): 主分位 2.5% | PE 14.34(80.3%) | PB 0.62(2.5%) | 股息率 2.53% | 当前权重 1.34%(历史权重分位 5.7%) | 本周 +2.27%
+- 交通运输(PB): 主分位 4.1% | PE 15.87(33.6%) | PB 1.17(4.1%) | 股息率 2.75% | 当前权重 2.17%(历史权重分位 13.9%) | 本周 +2.26%
+- 非银金融(PB): 主分位 6.6% | PE 11.15(3.3%) | PB 1.01(6.6%) | 股息率 3.14% | 当前权重 5.46%(历史权重分位 8.2%) | 本周 +0.24%
+- 国防军工(PE): 主分位 8.2% | PE 49.73(8.2%) | PB 2.66(27.9%) | 股息率 0.77% | 当前权重 2.61%(历史权重分位 50.8%) | 本周 -2.17%
+- 通信(PE): 主分位 8.2% | PE 27.75(8.2%) | PB 3.33(77.9%) | 股息率 0.89% | 当前权重 4.26%(历史权重分位 89.3%) | 本周 -3.96%
+- 美容护理(PE): 主分位 9.7% | PE 27.4(9.7%) | PB 2.24(6.5%) | 股息率 1.9% | 当前权重 0.2%(历史权重分位 14.5%) | 本周 +8.84%
+- 钢铁(PB): 主分位 9.8% | PE 33.43(85.2%) | PB 0.86(9.8%) | 股息率 2.37% | 当前权重 0.6%(历史权重分位 4.1%) | 本周 +2.07%
+- 电力设备(PE): 主分位 13.9% | PE 22.17(13.9%) | PB 2.08(16.4%) | 股息率 1.56% | 当前权重 7.31%(历史权重分位 45.9%) | 本周 +0.80%
+- 环保(PB): 主分位 14.5% | PE 21.21(40.3%) | PB 1.3(14.5%) | 股息率 1.81% | 当前权重 0.77%(历史权重分位 6.5%) | 本周 +2.22%
+- 房地产(PB): 主分位 17.2% | PE 10.96(37.7%) | PB 0.72(17.2%) | 股息率 0.6% | 当前权重 0.88%(历史权重分位 4.9%) | 本周 +2.91%
+
+【四、核心宽基参考】
+- 创业板: 主分位 4.0%(低估) | PE 26.17 | PB 3.7 | 股息率 1.38%
+- 中证1000: 主分位 41.5%(合理偏高) | PE 36.71 | PB 1.93 | 股息率 1.33%
+- 中证500: 主分位 59.5%(合理偏高) | PE 27.67 | PB 2.03 | 股息率 1.68%
+- 沪深300: 主分位 63.7%(合理偏高) | PE 13.37 | PB 1.33 | 股息率 3.13%
+- 国证A指: 主分位 64.9%(合理偏高) | PE 19.0 | PB 1.56 | 股息率 2.27%
+- 科创50: 主分位 76.3%(合理偏高) | PE 99.95 | PB 6.68 | 股息率 0.27%
+
+请输出以下 4 个模块的复盘（简洁、有洞察、拒绝空话）：
+1. 本周主线总结：资金在交易什么风格？（结合领涨/领跌与成交拥挤度分析）
+2. 估值与拥挤度风险提示：哪些板块已经偏热/拥挤？
+3. 赔率最好的 3 个低估方向：从上述“低估+权重低位”名单里挑出 3 个最具均值回归潜力的行业，说明逻辑与潜在风险点。
+4. 下周观察清单：给出 3 个具体可跟踪的信号（如成交占比拐点、宽基分位变化等）。</textarea>
+<script>
+  if (window.location.search.includes('export=1')) {
+    document.body.classList.add('export-mode');
+  }
+
+  function copyAiPrompt(btn) {
+    const txt = document.getElementById('aiPromptStore').value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '已复制！直接粘贴到 Gemini / WorkBuddy 即可';
+        setTimeout(() => btn.textContent = old, 2600);
+      });
+    } else {
+      const ta = document.getElementById('aiPromptStore');
+      ta.select();
+      document.execCommand('copy');
+      const old = btn.textContent;
+      btn.textContent = '已复制！直接粘贴到 Gemini / WorkBuddy 即可';
+      setTimeout(() => btn.textContent = old, 2600);
+    }
+  }
+
+  function filterStatus(mode, btn) {
+    document.querySelectorAll('.controls .ctrl-group:first-child .ctrl-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('tr.data-row').forEach(tr => {
+      const st = tr.dataset.status;
+      let show = true;
+      if (mode === 'low') show = (st === 'low');
+      else if (mode === 'cheap') show = (st === 'low' || st === 'mid_low');
+      else if (mode === 'high') show = (st === 'high');
+      tr.style.display = show ? '' : 'none';
+    });
+  }
+
+  function sortTables(key, dir, btn) {
+    document.querySelectorAll('.controls .ctrl-group:last-child .ctrl-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('table.sortable-table tbody').forEach(tbody => {
+      const rows = Array.from(tbody.querySelectorAll('tr.data-row'));
+      rows.sort((a, b) => {
+        const va = parseFloat(a.dataset[key] || 0);
+        const vb = parseFloat(b.dataset[key] || 0);
+        return dir === 'asc' ? va - vb : vb - va;
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    });
+  }
+</script>
+</body>
+</html>

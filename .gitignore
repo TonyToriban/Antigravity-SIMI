@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/cron.log
+workbuddy_pack/
+output/*.png
+output/*.xlsx
+output/*.csv
+output/weekly_valuation_*.html
+output/latest.html
