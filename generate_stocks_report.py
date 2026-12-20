@@ -166,7 +166,7 @@ def render_overview_table(stocks: list[dict]) -> str:
         sw = s.get("sw_industry")
         sw_str = f"{sw['name']} ({sw['primary_pct']:.0f}%)" if sw and sw.get("primary_pct") is not None else "—"
         rows.append(f"""
-        <tr class="ov-row" onclick="selectStockById('{sid}')">
+        <tr class="ov-row" onclick="selectStockById('{sid}', true)">
           <td class="td-left">
             <div class="ov-name">{html.escape(q['name'])} {market_badge(s)}</div>
             <div class="sub-tiny">{html.escape(q['symbol'].upper())} · 联动 {html.escape(sw_str)}</div>
@@ -192,6 +192,7 @@ def render_overview_table(stocks: list[dict]) -> str:
           <span class="card-sub">点击任意一行直达下方深度看板 · 港股以港元计价 · 行业括号内为近10年估值分位</span>
         </div>
         <span class="tag-mini">共 {len(stocks)} 只（A股 {sum(1 for x in stocks if x['market']=='a')} / 港股 {sum(1 for x in stocks if x['market']=='hk')}）</span>
+        <span class="scroll-hint">左右滑动表格 →</span>
       </div>
       <div class="tbl-scroll">
         <table class="mini-table ov-table">
@@ -501,13 +502,18 @@ def build_stocks_html(data: dict) -> str:
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="A股复盘" />
+<meta name="theme-color" content="#0f172a" />
 <title>A股 &amp; 港股自选个股每日跟踪看板 · {data_date}</title>
 <style>
   :root {{ --bg:#f3f5f9; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e5eaf2; --blue:#2563eb; --up:#dc2626; --down:#16a34a; }}
-  * {{ box-sizing:border-box; margin:0; padding:0; }}
-  body {{ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); font-size:13px; line-height:1.45; padding:16px 14px 32px; }}
-  .page {{ max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:13px; }}
+  * {{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }}
+  html, body {{ max-width:100%; overflow-x:hidden; }}
+  body {{ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); font-size:13px; line-height:1.45; padding:14px 12px calc(28px + env(safe-area-inset-bottom)); }}
+  .page {{ max-width:1180px; width:100%; margin:0 auto; display:flex; flex-direction:column; gap:13px; min-width:0; }}
+  .page > * {{ min-width:0; max-width:100%; }}
 
   .site-nav {{ display:flex; justify-content:space-between; align-items:center; background:#0f172a; color:#e2e8f0; padding:8px 14px; border-radius:12px; flex-wrap:wrap; gap:8px; }}
   .nav-brand {{ font-weight:800; font-size:13.5px; color:#fff; display:flex; align-items:center; gap:8px; }}
@@ -665,11 +671,14 @@ def build_stocks_html(data: dict) -> str:
   .ff-chart-box {{ margin-top:8px; min-height:92px; }}
   .ff-note {{ margin-top:6px; font-size:11px; color:var(--muted); line-height:1.45; }}
 
-  .tbl-scroll {{ overflow-x:auto; }}
+  .tbl-scroll {{ overflow-x:auto; -webkit-overflow-scrolling:touch; width:100%; max-width:100%; }}
   table.mini-table {{ width:100%; border-collapse:collapse; font-size:11.7px; font-variant-numeric:tabular-nums; }}
   table.mini-table th {{ background:#f8fafc; color:var(--muted); font-weight:700; padding:7px 7px; border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; }}
   table.mini-table td {{ padding:6.5px 7px; border-bottom:1px solid #f1f5f9; text-align:right; white-space:nowrap; vertical-align:middle; }}
   table.mini-table .td-left {{ text-align:left; }}
+  .ov-table th.td-left, .ov-table td.td-left {{ position:sticky; left:0; z-index:2; background:#fff; box-shadow:2px 0 6px -4px rgba(15,23,42,0.18); }}
+  .ov-table thead th.td-left {{ background:#f8fafc; z-index:3; }}
+  .ov-table tbody tr.ov-row:hover td.td-left {{ background:#eff6ff; }}
   .sub-tiny {{ font-size:10.2px; color:#94a3b8; }}
   .cons-foot {{ margin-top:7px; font-size:11.2px; color:var(--muted); }}
   .div-divider {{ height:1px; background:var(--border); margin:12px 0 9px; }}
@@ -691,10 +700,64 @@ def build_stocks_html(data: dict) -> str:
   .empty-tip {{ font-size:12px; color:var(--muted); text-align:center; padding:18px 12px; }}
 
   .footer {{ background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px 16px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:11.5px; color:var(--muted); }}
+  .scroll-hint {{ display:none; font-size:10.5px; color:#64748b; background:#f1f5f9; padding:2px 8px; border-radius:999px; }}
   body.export-mode .site-nav, body.export-mode .ai-copy-btn {{ display:none !important; }}
   @media (max-width: 960px) {{
     .stock-hero,.charts-grid,.tri-grid,.fin-grid,.docs-grid,.signal-grid {{ grid-template-columns:1fr !important; }}
     .kpi-strip {{ grid-template-columns:repeat(2,1fr) !important; }}
+  }}
+  @media (max-width: 680px) {{
+    body {{ padding:8px 8px calc(24px + env(safe-area-inset-bottom)); font-size:12.5px; }}
+    .page {{ gap:10px; }}
+    .site-nav {{ position:sticky; top:6px; z-index:40; padding:8px 10px; gap:6px; box-shadow:0 4px 14px rgba(15,23,42,0.18); }}
+    .nav-brand {{ font-size:12.5px; width:100%; justify-content:center; }}
+    .nav-tabs {{ width:100%; display:grid; grid-template-columns:1fr 1fr; gap:6px; }}
+    .nav-tab {{ text-align:center; padding:7px 8px; font-size:12.5px; }}
+    .nav-meta {{ width:100%; font-size:10.5px; text-align:center; }}
+
+    .panel-card, .chart-card {{ padding:11px 11px; border-radius:11px; }}
+    .card-head {{ gap:5px; margin-bottom:7px; }}
+    .card-title {{ font-size:13px; }}
+    .card-sub {{ display:block; margin-left:0; margin-top:2px; font-size:10.5px; line-height:1.35; }}
+    .scroll-hint {{ display:inline-block; }}
+
+    .switcher-bar {{ display:flex; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scroll-snap-type:x mandatory; gap:7px; padding:8px 10px; }}
+    .sw-card {{ flex:0 0 142px; scroll-snap-align:start; padding:7px 9px; }}
+    .swc-top {{ font-size:12px; }}
+
+    .ov-table {{ font-size:11.2px; }}
+    .ov-table th, .ov-table td {{ padding:6px 6px; }}
+    .ov-table .td-left {{ min-width:128px; max-width:142px; white-space:normal; }}
+    .ov-name {{ font-size:12px; line-height:1.25; }}
+
+    .stock-hero {{ padding:13px 12px; gap:12px; border-radius:12px; }}
+    .sh-left, .sh-right {{ min-width:0; max-width:100%; }}
+    .sh-name {{ font-size:20px; }}
+    .sh-code {{ font-size:11px; }}
+    .tag-chip {{ font-size:10.2px; padding:1px 6px; }}
+    .sh-price {{ font-size:28px; }}
+    .sh-chg {{ font-size:14.5px; }}
+    .sh-meta {{ font-size:11px; line-height:1.4; width:100%; word-break:break-word; }}
+    .ah-pill {{ font-size:11px; padding:4px 8px; max-width:100%; word-break:break-word; line-height:1.4; }}
+    .sh-note, .sh-concepts {{ font-size:11.2px; word-break:break-word; line-height:1.45; }}
+    .ai-copy-btn {{ padding:10px 12px; font-size:12.5px; }}
+
+    .kpi-strip {{ gap:7px; }}
+    .kpi-box {{ padding:8px 9px; min-width:0; }}
+    .kpi-val {{ font-size:16px; }}
+    .kpi-rets {{ font-size:11.2px; }}
+    .kpi-sub {{ font-size:10.2px; }}
+
+    .svg-host {{ min-height:0; }}
+    .val-gauge-row {{ gap:6px; }}
+    .gauge-track {{ width:112px; }}
+    .vg-meta {{ font-size:10.5px; }}
+
+    .doc-item {{ flex-wrap:wrap; gap:3px 6px; font-size:11.5px; }}
+    .doc-date {{ font-size:10.2px; }}
+    .doc-item a {{ flex:1 1 100%; word-break:break-word; }}
+    .div-chart {{ gap:5px; }}
+    .footer {{ padding:9px 11px; font-size:10.5px; }}
   }}
 </style>
 </head>
@@ -729,13 +792,19 @@ def build_stocks_html(data: dict) -> str:
 const STOCK_DATA = {client_json};
 if (window.location.search.includes('export=1')) document.body.classList.add('export-mode');
 
-function selectStockById(sid) {{
+function selectStockById(sid, shouldScroll) {{
   document.querySelectorAll('.stock-panel').forEach(p => p.style.display = 'none');
   const target = document.getElementById('stock-' + sid);
   if (target) target.style.display = 'flex';
   document.querySelectorAll('.sw-card').forEach(b => b.classList.remove('active'));
   const btn = document.getElementById('btn-' + sid);
-  if (btn) btn.classList.add('active');
+  if (btn) {{
+    btn.classList.add('active');
+    if (btn.scrollIntoView) btn.scrollIntoView({{ behavior:'smooth', inline:'center', block:'nearest' }});
+  }}
+  if (shouldScroll && target && window.innerWidth <= 768) {{
+    target.scrollIntoView({{ behavior:'smooth', block:'start' }});
+  }}
 }}
 
 function copyStockPrompt(sid, btn) {{
@@ -784,13 +853,16 @@ function renderKlineChart(sid) {{
 
   host.innerHTML = `<svg viewBox="0 0 ${{W}} ${{H}}">${{grid}}<line x1="${{PL}}" y1="${{PV}}" x2="${{W-PR}}" y2="${{PV}}" stroke="#e2e8f0" stroke-width="1"/>${{candles}}${{vols}}${{maPath('m5','#2563eb')}}${{maPath('m20','#d97706')}}${{maPath('m60','#7c3aed')}}${{dLabels}}<line id="kl-cx-${{sid}}" y1="${{PT}}" y2="${{VB}}" stroke="#64748b" stroke-dasharray="3,2" visibility="hidden"/></svg><div class="chart-tip" id="kl-tip-${{sid}}"></div>`;
   const svg = host.querySelector('svg'), tip = document.getElementById('kl-tip-' + sid), cx = document.getElementById('kl-cx-' + sid);
-  svg.addEventListener('mousemove', e => {{
-    const rect = svg.getBoundingClientRect(), mx = (e.clientX - rect.left) / rect.width * W;
+  const showTipAt = clientX => {{
+    const rect = svg.getBoundingClientRect(), mx = (clientX - rect.left) / rect.width * W;
     const idx = Math.max(0, Math.min(bars.length - 1, Math.floor((mx - PL) / (W - PL - PR) * bars.length))), b = bars[idx];
     cx.setAttribute('x1', xAt(idx)); cx.setAttribute('x2', xAt(idx)); cx.setAttribute('visibility', 'visible');
     tip.style.display = 'block'; tip.innerHTML = `<b>${{b.d}}</b><br>开 ${{b.o}} 高 ${{b.h}}<br>低 ${{b.l}} 收 ${{b.c}}<br>MA20: ${{b.m20 ?? '—'}}`;
-    const lp = (xAt(idx) / W) * 100; tip.style.left = lp > 68 ? `calc(${{lp}}% - 135px)` : `calc(${{lp}}% + 10px)`; tip.style.top = '12px';
-  }});
+    const lp = (xAt(idx) / W) * 100; tip.style.left = lp > 58 ? `calc(${{lp}}% - 125px)` : `calc(${{lp}}% + 8px)`; tip.style.top = '10px';
+  }};
+  svg.addEventListener('mousemove', e => showTipAt(e.clientX));
+  svg.addEventListener('touchstart', e => {{ if (e.touches[0]) showTipAt(e.touches[0].clientX); }}, {{ passive:true }});
+  svg.addEventListener('touchmove', e => {{ if (e.touches[0]) showTipAt(e.touches[0].clientX); }}, {{ passive:true }});
   svg.addEventListener('mouseleave', () => {{ tip.style.display = 'none'; cx.setAttribute('visibility', 'hidden'); }});
 }}
 

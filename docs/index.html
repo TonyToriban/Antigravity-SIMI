@@ -2,7 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="A股复盘" />
+<meta name="theme-color" content="#0f172a" />
 <title>A股行业与指数估值周报 · 2026-12-18</title>
 <style>
   :root {
@@ -667,14 +670,94 @@
   @media print { .site-nav { display: none !important; } }
 
   /* Responsive Mobile Support */
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; max-width: 100%; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .page > * { min-width: 0; max-width: 100%; }
+  .scroll-hint { display: none; font-size: 10.5px; color: #64748b; background: #f1f5f9; padding: 2px 8px; border-radius: 999px; }
+  table.val-table thead th:first-child,
+  table.val-table tbody td.col-name {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #fff;
+    box-shadow: 2px 0 6px -4px rgba(15, 23, 42, 0.16);
+  }
+  table.val-table tbody tr:nth-child(even) td.col-name { background: #fcfdff; }
+  table.val-table thead th:first-child { background: #f8fafc; z-index: 3; }
+
   @media (max-width: 860px) {
     .cards-grid, .movers-grid, .bottom-grid, .review-grid, .temp-panel {
       grid-template-columns: 1fr !important;
     }
     .review-col { border-right: none; border-bottom: 1px solid #f1f5f9; }
     .hero { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .hero-right { align-items: flex-start; text-align: left; }
-    .section-card { overflow-x: auto; }
+    .hero-right { align-items: flex-start; text-align: left; width: 100%; }
+  }
+  @media (max-width: 680px) {
+    body { padding: 8px 8px calc(24px + env(safe-area-inset-bottom)); font-size: 12.5px; }
+    .page { gap: 10px; }
+    .site-nav { position: sticky; top: 6px; z-index: 40; padding: 8px 10px; gap: 6px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18); }
+    .nav-brand { font-size: 12.5px; width: 100%; justify-content: center; }
+    .nav-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .nav-tab { text-align: center; padding: 7px 8px; font-size: 12.5px; }
+    .nav-meta { width: 100%; font-size: 10.5px; text-align: center; }
+
+    .hero { padding: 13px 12px; border-radius: 12px; }
+    .hero-left { flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; min-width: 0; }
+    .logo-badge { width: 44px; height: 44px; }
+    .logo-badge span:first-child { font-size: 13px; }
+    .logo-badge span:last-child { font-size: 8px; }
+    .hero-title { font-size: 18px; }
+    .hero-sub { font-size: 11.8px; line-height: 1.45; }
+    .hero-pills { gap: 5px; }
+    .hero-pill { font-size: 10.5px; max-width: 100%; word-break: break-word; }
+    .web-actions { width: 100%; }
+    .archive-select { flex: 1 1 100%; padding: 8px 10px; font-size: 12.5px; }
+    .ai-copy-btn { width: 100%; padding: 9px 12px; font-size: 12px; text-align: center; }
+
+    .cards-grid { gap: 8px; }
+    .summary-card { padding: 10px 12px; }
+    .temp-left { padding: 10px 12px; }
+    .temp-mid { padding: 11px 12px; }
+    .dist-legend { gap: 8px 12px; font-size: 11px; }
+    .temp-right { padding: 10px 12px; border-left: none; border-top: 1px solid #fde68a; }
+    .temp-right-val { font-size: 23px; }
+
+    .review-head { padding: 9px 11px; }
+    .review-title { font-size: 12.8px; }
+    .review-kpi { flex-wrap: wrap; gap: 6px 12px; font-size: 11.2px; }
+    .review-col { padding: 10px 11px; }
+    .rev-row { grid-template-columns: 56px 1fr 50px 54px; gap: 5px; }
+    .rev-name { font-size: 11.3px; }
+    .rev-val { font-size: 11.2px; }
+    .radar-chip { font-size: 10.2px; padding: 2px 6px; }
+
+    .mover-card { padding: 11px 12px; }
+    .mover-row { grid-template-columns: 58px 1fr 50px 58px; gap: 5px; }
+    .mover-name { font-size: 11.2px; }
+    .mover-val { font-size: 11px; }
+    .mover-now { font-size: 10.2px; }
+
+    .controls { padding: 8px 10px; gap: 7px; }
+    .ctrl-label { width: 100%; font-size: 11px; }
+    .ctrl-btn { font-size: 11.2px; padding: 5px 9px; }
+
+    .sec-header { padding: 9px 11px; flex-wrap: wrap; gap: 6px; }
+    .sec-title-wrap { flex-wrap: wrap; gap: 5px 7px; min-width: 0; }
+    .sec-title { font-size: 13px; }
+    .sec-sub { font-size: 10.8px; width: 100%; }
+    .scroll-hint { display: inline-block; }
+
+    table.val-table { font-size: 11.5px; }
+    table.val-table td.col-name { min-width: 96px; padding-left: 10px; }
+    table.val-table thead th:first-child { padding-left: 10px; }
+    table.val-table td.col-gauge { width: 215px; }
+    .gauge-track { width: 96px; }
+
+    .info-box { padding: 11px 12px; overflow-x: auto; }
+    .legend-row { font-size: 11.2px; grid-template-columns: 68px 1fr; gap: 7px; }
+    table.bench-table { font-size: 11.2px; }
+    .footer { flex-direction: column; align-items: flex-start; gap: 4px; padding: 9px 11px; font-size: 10.5px; }
   }
 </style>
 </head>
@@ -921,7 +1004,7 @@
       </div>
       <span class="sec-badge">共 17 个行业</span>
     </div>
-    <table class="val-table sortable-table">
+    <div class="tbl-scroll"><table class="val-table sortable-table">
       <thead>
         <tr>
           <th>行业名称</th>
@@ -1770,7 +1853,7 @@
         </tr>
         
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <!-- Section 2: Shenwan PB Industries -->
@@ -1783,7 +1866,7 @@
       </div>
       <span class="sec-badge">共 14 个行业</span>
     </div>
-    <table class="val-table sortable-table">
+    <div class="tbl-scroll"><table class="val-table sortable-table">
       <thead>
         <tr>
           <th>行业名称</th>
@@ -2485,7 +2568,7 @@
         </tr>
         
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <!-- Historical Weight Top Movers -->
@@ -2606,7 +2689,7 @@
       </div>
       <span class="sec-badge">共 21 个指数</span>
     </div>
-    <table class="val-table">
+    <div class="tbl-scroll"><table class="val-table">
       <thead>
         <tr>
           <th>指数名称</th>
@@ -3630,7 +3713,7 @@
         </tr>
         
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <!-- Section 4: Dividend & Strategy Indices -->
@@ -3643,7 +3726,7 @@
       </div>
       <span class="sec-badge">共 18 个指数</span>
     </div>
-    <table class="val-table">
+    <div class="tbl-scroll"><table class="val-table">
       <thead>
         <tr>
           <th>指数名称</th>
@@ -4523,7 +4606,7 @@
         </tr>
         
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <!-- Bottom Legend & Benchmark -->
