@@ -97,7 +97,7 @@ def build_stock_prompt(s: dict, data_date: str) -> str:
         f"请作为我的{mkt_cn}投研分析师，基于以下真实收盘数据（数据日期：{q['quote_date']}），对【{q['name']}（{q['code']} · {mkt_cn}）】做一份深度每日复盘：",
         "",
         "【一、行情与区间表现】",
-        f"- 收盘价：{cs}{q['price']}（当日 {fmt_signed(q['change_pct'])}），换手 {fmt(q['turnover_pct'], '%')}% ，成交额 {fmt(q.get('amount_yi'))}{q.get('unit_yi','亿')}，量比 {fmt(q['vol_ratio'])}".replace("% %", "%"),
+        f"- 收盘价：{cs}{q['price']}（当日 {fmt_signed(q['change_pct'])}），换手 {fmt(q['turnover_pct'], '%')}，成交额 {fmt(q.get('amount_yi'))}{q.get('unit_yi','亿')}，量比 {fmt(q['vol_ratio'])}",
         f"- 阶段涨跌：5日 {fmt_signed(t['ret_5d_pct'])} | 20日 {fmt_signed(t['ret_20d_pct'])} | 60日 {fmt_signed(t['ret_60d_pct'])} | 年内 {fmt_signed(t['ret_ytd_pct'])} | 52周区间位置 {t['pos_52w_pct']}%（{t['low_52w']}~{t['high_52w']}）",
         f"- 市值与股息：总市值 {q['total_mcap_yi']:.1f}{q.get('unit_yi','亿')}，流通市值 {q['float_mcap_yi']:.1f}{q.get('unit_yi','亿')}，股息率(TTM) {fmt(q['dividend_yield_pct'], '%')}",
     ]
