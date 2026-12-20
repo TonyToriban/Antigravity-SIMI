@@ -10,7 +10,7 @@ import os
 import json
 import time
 import warnings
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import numpy as np
@@ -400,7 +400,7 @@ def run_fetch() -> dict:
     benchmarks = [r for r in broad_rows if r["code"] in bench_codes]
 
     payload = {
-        "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "generated_at": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S"),
         "data_date": sw_meta["latest_date"],
         "danjuan_date": dj_date,
         "sw_meta": sw_meta,

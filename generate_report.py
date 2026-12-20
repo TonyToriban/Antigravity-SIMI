@@ -1049,6 +1049,36 @@ def build_html(data: dict, archive_dates: list[str] | None = None, is_archive_pa
   body.export-mode .web-actions {{ display: none !important; }}
   @media print {{ .web-actions {{ display: none !important; }} }}
 
+  /* Shared Top Site Navigation */
+  .site-nav {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 8px 14px;
+    border-radius: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }}
+  .nav-brand {{ font-weight: 800; font-size: 13.5px; color: #fff; display: flex; align-items: center; gap: 8px; }}
+  .nav-dot {{ width: 9px; height: 9px; border-radius: 50%; background: #22c55e; display: inline-block; }}
+  .nav-tabs {{ display: flex; gap: 6px; }}
+  .nav-tab {{
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 8px;
+    transition: all 0.15s;
+  }}
+  .nav-tab:hover {{ background: rgba(255,255,255,0.12); color: #fff; }}
+  .nav-tab.active {{ background: #2563eb; color: #fff; }}
+  .nav-meta {{ font-size: 11.5px; color: #94a3b8; font-variant-numeric: tabular-nums; }}
+  body.export-mode .site-nav {{ display: none !important; }}
+  @media print {{ .site-nav {{ display: none !important; }} }}
+
   /* Responsive Mobile Support */
   @media (max-width: 860px) {{
     .cards-grid, .movers-grid, .bottom-grid, .review-grid, .temp-panel {{
@@ -1063,6 +1093,16 @@ def build_html(data: dict, archive_dates: list[str] | None = None, is_archive_pa
 </head>
 <body>
 <div class="page">
+
+  <!-- Unified Site Nav -->
+  <nav class="site-nav">
+    <div class="nav-brand"><span class="nav-dot"></span>A股复盘监控台 · Antigravity-SIMI</div>
+    <div class="nav-tabs">
+      <a href="{'../index.html' if is_archive_page else 'index.html'}" class="nav-tab active">行业估值周报</a>
+      <a href="{'../stocks.html' if is_archive_page else 'stocks.html'}" class="nav-tab">自选个股日报</a>
+    </div>
+    <div class="nav-meta">数据截面 {data_date} · 北京时间 {data['generated_at']}</div>
+  </nav>
 
   <!-- Header -->
   <div class="hero">
@@ -1086,7 +1126,7 @@ def build_html(data: dict, archive_dates: list[str] | None = None, is_archive_pa
     </div>
     <div class="hero-right">
       <div class="week-pill">{dt_obj.year}年 第{week_num}周 · 周五复盘</div>
-      <div class="update-time">生成于 {data['generated_at']}</div>
+      <div class="update-time">北京时间 {data['generated_at']}</div>
       <div class="web-actions">
         {f'''<select class="archive-select" onchange="if(this.value) window.location.href=this.value" title="切换历史周报">
           {"".join(

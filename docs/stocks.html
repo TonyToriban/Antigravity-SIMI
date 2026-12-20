@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A股自选个股每日跟踪看板 · 2026-12-18</title>
+<style>
+  :root {
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e5eaf2;
+    --blue: #2563eb;
+    --purple: #7c3aed;
+    --gold: #d97706;
+    --teal: #0d9488;
+    --up: #dc2626;
+    --down: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 16px 14px 32px;
+  }
+  .page { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 13px; }
+
+  /* Shared Top Site Navigation */
+  .site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 8px 14px;
+    border-radius: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nav-brand { font-weight: 800; font-size: 13.5px; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .nav-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; display: inline-block; }
+  .nav-tabs { display: flex; gap: 6px; }
+  .nav-tab {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 8px;
+    transition: all 0.15s;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .nav-tab.active { background: #2563eb; color: #fff; }
+  .nav-meta { font-size: 11.5px; color: #94a3b8; font-variant-numeric: tabular-nums; }
+
+  /* Watchlist Switcher Bar */
+  .switcher-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .sw-card {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 9px;
+    padding: 7px 12px;
+    cursor: pointer;
+    text-align: left;
+    min-width: 170px;
+    transition: all 0.15s;
+    font-variant-numeric: tabular-nums;
+  }
+  .sw-card:hover { border-color: var(--blue); }
+  .sw-card.active { background: #eff6ff; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.12); }
+  .swc-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #0f172a; }
+  .swc-code { color: var(--muted); font-size: 11.5px; }
+  .swc-mid { display: flex; gap: 8px; align-items: baseline; margin-top: 2px; font-size: 12px; font-weight: 700; }
+  .swc-score { margin-left: auto; background: #e2e8f0; color: #334155; font-size: 10.5px; padding: 1px 6px; border-radius: 999px; }
+  .sw-hint { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+
+  /* Stock Hero */
+  .stock-panel { display: flex; flex-direction: column; gap: 13px; }
+  .stock-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #eff6ff 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 18px;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+  }
+  .sh-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sh-name { font-size: 24px; font-weight: 800; color: #0f172a; }
+  .sh-code { font-size: 13px; font-weight: 700; color: var(--muted); background: #f1f5f9; padding: 2px 8px; border-radius: 6px; }
+  .tag-chip { font-size: 11px; font-weight: 700; color: #1d4ed8; background: #dbeafe; padding: 2px 8px; border-radius: 999px; }
+  .sh-price-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .sh-price { font-size: 32px; font-weight: 800; line-height: 1.1; }
+  .sh-chg { font-size: 16px; font-weight: 800; }
+  .sh-meta { font-size: 12px; color: var(--muted); }
+  .ah-pill {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ah-high { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; }
+  .ah-normal { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; }
+  .sh-note { margin-top: 9px; font-size: 12.3px; color: #334155; background: #fff; border-left: 3px solid var(--blue); padding: 6px 10px; border-radius: 0 7px 7px 0; }
+  .sh-concepts { margin-top: 7px; font-size: 11.5px; color: var(--muted); }
+
+  /* Score Card */
+  .sh-right { display: flex; flex-direction: column; gap: 8px; }
+  .score-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    border-top: 4px solid #64748b;
+  }
+  .score-strong { border-top-color: #16a34a; }
+  .score-neutral { border-top-color: #2563eb; }
+  .score-caution { border-top-color: #d97706; }
+  .score-weak { border-top-color: #dc2626; }
+  .score-top { display: flex; justify-content: space-between; align-items: center; }
+  .score-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .score-verdict { font-size: 11.5px; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #f1f5f9; color: #0f172a; }
+  .score-num { font-size: 28px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; margin: 2px 0 8px; }
+  .score-num span { font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 2px; }
+  .bd-row { display: grid; grid-template-columns: 74px 1fr 48px; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .bd-lbl { color: #475569; }
+  .bd-track { height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden; }
+  .bd-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #1d4ed8); border-radius: 3px; }
+  .bd-val { text-align: right; color: #334155; font-weight: 700; }
+
+  .ai-copy-btn {
+    width: 100%;
+    border: 1px solid #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ai-copy-btn:hover { background: #2563eb; color: #fff; }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+  .kpi-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 18px; font-weight: 800; color: #0f172a; margin: 2px 0; }
+  .kpi-rets { font-size: 12.5px; line-height: 1.65; }
+  .kpi-sub { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .sw-link { text-decoration: none; color: #0f172a; font-weight: 800; font-size: 13px; display: flex; flex-direction: column; gap: 3px; }
+  .sw-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+  /* Signals */
+  .signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .signal-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    border-left: 4px solid #16a34a;
+  }
+  .signal-card.sig-warn { border-left-color: #d97706; }
+  .sig-title { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+  .signal-card ul { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #334155; }
+  .signal-card li { display: flex; align-items: flex-start; gap: 7px; }
+  .li-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .li-ok { background: #16a34a; }
+  .li-warn { background: #d97706; }
+
+  /* Charts & Cards */
+  .charts-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
+  .tri-grid { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 12px; }
+  .fin-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; }
+  .docs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .chart-card, .panel-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    box-shadow: 0 1px 6px rgba(15,23,42,0.03);
+    min-width: 0;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
+  .card-title { font-size: 13.8px; font-weight: 800; color: #0f172a; }
+  .card-sub { font-size: 11px; color: var(--muted); margin-left: 6px; }
+  .tag-mini { font-size: 11px; font-weight: 700; background: #f1f5f9; color: #334155; padding: 2px 8px; border-radius: 999px; }
+
+  .mini-tabs { display: flex; gap: 4px; }
+  .mt-btn { border: 1px solid #cbd5e1; background: #fff; color: #475569; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 6px; cursor: pointer; }
+  .mt-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+  .svg-host { width: 100%; min-height: 235px; position: relative; }
+  .svg-host svg { width: 100%; height: auto; display: block; }
+  .chart-tip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15,23,42,0.92);
+    color: #fff;
+    font-size: 11px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    line-height: 1.45;
+    white-space: nowrap;
+    z-index: 10;
+    display: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Gauge Bar */
+  .val-gauge-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .gauge-wrap { display: inline-flex; align-items: center; gap: 8px; }
+  .gauge-val { font-weight: 800; font-size: 14px; color: #0f172a; min-width: 42px; }
+  .gauge-track { position: relative; width: 132px; height: 10px; border-radius: 5px; display: flex; background: #e2e8f0; }
+  .gauge-track .seg-1 { width: 20%; background: #86efac; border-radius: 5px 0 0 5px; }
+  .gauge-track .seg-2 { width: 20%; background: #bbf7d0; }
+  .gauge-track .seg-3 { width: 40%; background: #fde68a; }
+  .gauge-track .seg-4 { width: 20%; background: #fca5a5; border-radius: 0 5px 5px 0; }
+  .gauge-needle { position: absolute; top: -3px; width: 3px; height: 16px; background: #0f172a; border-radius: 2px; transform: translateX(-50%); box-shadow: 0 0 0 1.5px #fff; }
+  .gauge-pct { font-size: 12px; font-weight: 800; color: #334155; }
+  .vg-meta { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* Status Pills */
+  .status-pill { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .status-low { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .status-mid_low { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+  .status-mid_high { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+  .status-high { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .status-unknown { background: #f1f5f9; color: #64748b; }
+
+  .delta-up { color: var(--up); font-weight: 700; }
+  .delta-down { color: var(--down); font-weight: 700; }
+  .delta-flat { color: var(--muted); }
+
+  /* KV Grids */
+  .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; font-variant-numeric: tabular-nums; }
+  .kv-item { background: #f8fafc; border-radius: 7px; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px; }
+  .kv-item span { font-size: 10.8px; color: var(--muted); }
+  .kv-item strong { font-size: 12.2px; color: #0f172a; }
+  .kv-item em { font-style: normal; font-size: 10.8px; margin-left: 3px; }
+  .kv-wide { grid-column: span 2; }
+
+  .pos52-bar { position: relative; height: 7px; background: linear-gradient(90deg, #86efac, #fde68a, #fca5a5); border-radius: 4px; margin-top: 9px; }
+  .pos52-dot { position: absolute; top: -4px; width: 15px; height: 15px; border-radius: 50%; background: #0f172a; border: 2px solid #fff; transform: translateX(-50%); box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+
+  /* Chip */
+  .chip-profit-wrap { margin-bottom: 10px; }
+  .chip-profit-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+  .chip-bar { height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden; }
+  .chip-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); border-radius: 5px; }
+  .anchor-box { margin-top: 10px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px 10px; }
+  .anchor-title { font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+  .anchor-row { display: flex; justify-content: space-between; font-size: 11.8px; margin-bottom: 3px; font-variant-numeric: tabular-nums; }
+  .anchor-row:last-child { margin-bottom: 0; }
+
+  /* Fund Flow */
+  .ff-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 9px; text-align: center; font-variant-numeric: tabular-nums; }
+  .ff-kpis > div { background: #f8fafc; border-radius: 7px; padding: 5px 4px; }
+  .mini-lbl { font-size: 10.5px; color: var(--muted); }
+  .mini-val { font-size: 12.2px; font-weight: 800; }
+  .tier-row { display: grid; grid-template-columns: 44px 1fr 56px; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11.2px; font-variant-numeric: tabular-nums; }
+  .tier-track { height: 7px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+  .tier-fill { height: 100%; border-radius: 4px; }
+  .bar-up { background: #ef4444; }
+  .bar-down { background: #16a34a; }
+  .tier-val { text-align: right; }
+  .ff-chart-box { margin-top: 8px; min-height: 92px; }
+  .ff-note { margin-top: 6px; font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+  /* Tables */
+  .tbl-scroll { overflow-x: auto; }
+  table.mini-table { width: 100%; border-collapse: collapse; font-size: 11.8px; font-variant-numeric: tabular-nums; }
+  table.mini-table th { background: #f8fafc; color: var(--muted); font-weight: 700; padding: 7px 7px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  table.mini-table td { padding: 6.5px 7px; border-bottom: 1px solid #f1f5f9; text-align: right; white-space: nowrap; vertical-align: middle; }
+  table.mini-table .td-left { text-align: left; }
+  .sub-tiny { font-size: 10.2px; color: #94a3b8; }
+
+  .cons-foot { margin-top: 7px; font-size: 11.2px; color: var(--muted); }
+  .div-divider { height: 1px; background: var(--border); margin: 12px 0 9px; }
+  .div-head { font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 8px; }
+  .div-chart { display: flex; align-items: flex-end; gap: 10px; height: 96px; padding-top: 12px; }
+  .div-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 3px; }
+  .div-val { font-size: 10.5px; font-weight: 700; color: #334155; font-variant-numeric: tabular-nums; }
+  .div-track { width: 100%; max-width: 34px; height: 60px; display: flex; align-items: flex-end; background: #f1f5f9; border-radius: 5px; overflow: hidden; }
+  .div-fill { width: 100%; background: linear-gradient(180deg, #0d9488, #14b8a6); border-radius: 5px 5px 0 0; }
+  .div-yr { font-size: 10.5px; color: var(--muted); }
+
+  /* Announcements & Reports */
+  .doc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .doc-item { display: flex; align-items: baseline; gap: 8px; padding: 5px 7px; border-radius: 7px; background: #f8fafc; font-size: 12px; }
+  .doc-key { background: #fff7ed; border: 1px solid #fed7aa; }
+  .doc-date { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .doc-item a { color: #1e293b; text-decoration: none; flex: 1; line-height: 1.4; }
+  .doc-item a:hover { color: var(--blue); text-decoration: underline; }
+  .doc-inst { font-size: 10.8px; color: #64748b; background: #e2e8f0; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }
+
+  .empty-tip { font-size: 12px; color: var(--muted); text-align: center; padding: 14px; }
+  .footer {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  body.export-mode .site-nav, body.export-mode .ai-copy-btn { display: none !important; }
+  @media (max-width: 960px) {
+    .stock-hero, .charts-grid, .tri-grid, .fin-grid, .docs-grid, .signal-grid { grid-template-columns: 1fr !important; }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Unified Site Nav -->
+  <nav class="site-nav">
+    <div class="nav-brand"><span class="nav-dot"></span>A股复盘监控台 · Antigravity-SIMI</div>
+    <div class="nav-tabs">
+      <a href="index.html" class="nav-tab">行业估值周报</a>
+      <a href="stocks.html" class="nav-tab active">自选个股日报</a>
+    </div>
+    <div class="nav-meta">数据截面 2026-12-18 · 北京时间 2026-12-20 10:20:23 更新</div>
+  </nav>
+
+  <!-- Watchlist Switcher -->
+  <div class="switcher-bar">
+    
+        <button class="sw-card active" onclick="selectStock('003816', this)">
+          <div class="swc-top">
+            <strong>中国广核</strong>
+            <span class="swc-code">003816</span>
+          </div>
+          <div class="swc-mid">
+            <span class="swc-price delta-down">¥4.67</span>
+            <span class="delta-down">-0.43%</span>
+            <span class="swc-score">54.8分</span>
+          </div>
+        </button>
+    <div class="sw-hint">共追踪 <strong>1</strong> 只 · 均分 <strong>54.8</strong> · 每个交易日 17:30 自动更新（编辑 <code>stocks_config.json</code> 即可增删）</div>
+  </div>
+
+  
+    <section class="stock-panel" id="stock-003816" style="">
+      <!-- Stock Hero -->
+      <div class="stock-hero">
+        <div class="sh-left">
+          <div class="sh-title-row">
+            <h2 class="sh-name">中国广核</h2>
+            <span class="sh-code">SZ003816</span>
+            <span class="tag-chip">核电龙头</span><span class="tag-chip">红利防御</span><span class="tag-chip">央企</span><span class="tag-chip">A+H两地</span>
+          </div>
+          <div class="sh-price-row">
+            <span class="sh-price delta-down">¥4.67</span>
+            <span class="sh-chg delta-down">-0.02 (-0.43%)</span>
+            <span class="sh-meta">数据日 2026-12-18 16:14:06 · 成交 9.69亿 · 换手 0.51% · 量比 1.03</span>
+          </div>
+          
+        <div class="ah-pill ah-high">
+          港股 01816：<strong>3.295 HKD</strong> (+3.29%) · 折¥2.818 · A/H溢价 <strong>+65.7%</strong>
+        </div>
+          <div class="sh-note"><strong>跟踪要点：</strong>重点跟踪：机组投产节奏与利用小时、核电电价政策变化、广核转债提前赎回/转股进展、A/H 溢价率及股息率安全边际</div>
+          <div class="sh-concepts"><strong>所属概念：</strong>融资融券 · 转融券标的 · 深股通 · 政府控股 · AH股 · 中字头 · 核电概念 · 国企改革</div>
+        </div>
+        <div class="sh-right">
+          <div class="score-card score-caution">
+            <div class="score-top">
+              <span class="score-lbl">规则综合评分</span>
+              <span class="score-verdict">谨慎观望</span>
+            </div>
+            <div class="score-num">54.8<span>/100</span></div>
+            <div class="bd-list">
+        <div class="bd-row">
+          <span class="bd-lbl">估值安全垫</span>
+          <div class="bd-track"><div class="bd-fill" style="width:32%"></div></div>
+          <span class="bd-val">9.7/30</span>
+        </div>
+        <div class="bd-row">
+          <span class="bd-lbl">趋势与技术</span>
+          <div class="bd-track"><div class="bd-fill" style="width:70%"></div></div>
+          <span class="bd-val">17.5/25</span>
+        </div>
+        <div class="bd-row">
+          <span class="bd-lbl">基本面与质量</span>
+          <div class="bd-track"><div class="bd-fill" style="width:95%"></div></div>
+          <span class="bd-val">19.0/20</span>
+        </div>
+        <div class="bd-row">
+          <span class="bd-lbl">主力资金流</span>
+          <div class="bd-track"><div class="bd-fill" style="width:13%"></div></div>
+          <span class="bd-val">2.0/15</span>
+        </div>
+        <div class="bd-row">
+          <span class="bd-lbl">行业位置</span>
+          <div class="bd-track"><div class="bd-fill" style="width:66%"></div></div>
+          <span class="bd-val">6.6/10</span>
+        </div></div>
+          </div>
+          <button class="ai-copy-btn" onclick="copyStockPrompt('003816', this)">一键复制个股深度复盘 Prompt</button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-box"><div class="kpi-lbl">PE-TTM (5年分位)</div><div class="kpi-val">22.09</div><div class="kpi-sub"><span class="status-pill status-high">高估</span> 88.0%</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">PB (5年分位)</div><div class="kpi-val">1.88</div><div class="kpi-sub"><span class="status-pill status-high">高估</span> 91.6%</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">前向 PE (一致预期)</div><div class="kpi-val">22.24</div><div class="kpi-sub">2026E · PEG 1.97</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">股息率 (TTM)</div><div class="kpi-val">1.81%</div><div class="kpi-sub">总市值 2,397亿 / 流通 1,875亿</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">阶段涨跌幅</div><div class="kpi-val kpi-rets"><span class="delta-down">5日 -4.1%</span> · <span class="delta-down">20日 -2.7%</span></div><div class="kpi-sub">60日 +9.9% · 年内 +27.1%</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">申万一级行业联动</div><div class="kpi-sw">
+        <a href="index.html" class="sw-link" title="点击返回申万行业周报">
+          公用事业 <span class="status-pill status-mid_low">合理偏低</span>
+          <span class="sw-sub">分位 37.4% · 周 -0.36%</span>
+        </a></div></div>
+      </div>
+
+      <!-- Dual Highlights & Risks -->
+      <div class="signal-grid">
+        <div class="signal-card sig-ok">
+          <div class="sig-title">偏正面信号 / 支撑逻辑</div>
+          <ul><li><span class="li-dot li-ok"></span>股价站上近120日筹码平均成本 (4.545元)，获利盘 53.1%</li><li><span class="li-dot li-ok"></span>最新 2026Q3 归母净利润同比 +12.8%，经营现金流/净利 2.77x</li></ul>
+        </div>
+        <div class="signal-card sig-warn">
+          <div class="sig-title">风险提示 / 关键变量</div>
+          <ul><li><span class="li-dot li-warn"></span>重点公告催化：《关于提前赎回“广核转债”实施暨即将停止交易的重要提示性公告》(2026-12-19)</li><li><span class="li-dot li-warn"></span>近5日主力累计净流出 -26882 万元（连续2日净流出）</li><li><span class="li-dot li-warn"></span>近5年估值综合分位偏高（约 90%），追高安全垫偏薄</li><li><span class="li-dot li-warn"></span>A股较H股溢价 65.7%（港股 3.295 HKD）</li><li><span class="li-dot li-warn"></span>资产负债率 68.1%（重资产行业常见，关注利率变化）</li></ul>
+        </div>
+      </div>
+
+      <!-- Two Interactive SVG Charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="card-head">
+            <div>
+              <span class="card-title">近 120 日前复权 K 线 &amp; 均线</span>
+              <span class="card-sub">MA5(蓝) · MA20(橙) · MA60(紫) · 悬停查看每日明细</span>
+            </div>
+            <span class="tag-mini">均线交织</span>
+          </div>
+          <div class="svg-host" id="kline-chart-003816"></div>
+        </div>
+        <div class="chart-card">
+          <div class="card-head">
+            <div>
+              <span class="card-title">近 5 年历史估值温度带</span>
+              <span class="card-sub" id="val-sub-003816">P20/P50/P80 分位参考线</span>
+            </div>
+            <div class="mini-tabs">
+              <button class="mt-btn active" onclick="switchValChart('003816', 'pe', this)">PE-TTM</button>
+              <button class="mt-btn" onclick="switchValChart('003816', 'pb', this)">PB</button>
+            </div>
+          </div>
+          <div class="val-gauge-row" id="val-gauge-003816">
+            
+    <div class="gauge-wrap">
+      <span class="gauge-val">22.09</span>
+      <div class="gauge-track">
+        <div class="seg seg-1"></div>
+        <div class="seg seg-2"></div>
+        <div class="seg seg-3"></div>
+        <div class="seg seg-4"></div>
+        <div class="gauge-needle" style="left:88.0%"></div>
+      </div>
+      <span class="gauge-pct">88.0%</span>
+    </div>
+            <span class="vg-meta">中位 17.61 · 范围 13.10~26.05</span>
+          </div>
+          <div class="svg-host" id="val-chart-003816"></div>
+        </div>
+      </div>
+
+      <!-- 3-Column: Technicals / Chip / Fund Flow -->
+      <div class="tri-grid">
+        <div class="panel-card">
+          <div class="card-head"><span class="card-title">技术指标与均线系统</span><span class="tag-mini">MACD 高位死叉</span></div>
+          <div class="kv-grid">
+            <div class="kv-item"><span>MA5</span><strong>4.776</strong></div>
+            <div class="kv-item"><span>MA10</span><strong>4.821</strong></div>
+            <div class="kv-item"><span>MA20 (偏离)</span><strong>4.737 <em class="delta-down">-1.4%</em></strong></div>
+            <div class="kv-item"><span>MA60 (偏离)</span><strong>4.612 <em class="delta-up">+1.2%</em></strong></div>
+            <div class="kv-item"><span>MA120</span><strong>4.325</strong></div>
+            <div class="kv-item"><span>MA250</span><strong>4.221</strong></div>
+            <div class="kv-item"><span>RSI (14)</span><strong>46.2</strong></div>
+            <div class="kv-item"><span>ATR (14)</span><strong>0.144</strong></div>
+            <div class="kv-item"><span>KDJ</span><strong>37 / 53 / 4</strong></div>
+            <div class="kv-item"><span>BOLL %B</span><strong>34.3%</strong></div>
+            <div class="kv-item kv-wide"><span>BOLL 区间 (下/中/上)</span><strong>4.52 / 4.74 / 4.95</strong></div>
+            <div class="kv-item kv-wide"><span>52周区间 (当前 76.4%)</span><strong>3.66 ~ 4.98</strong></div>
+          </div>
+          <div class="pos52-bar"><div class="pos52-dot" style="left:76.4%"></div></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-head"><span class="card-title">筹码分布与关键价位</span><span class="tag-mini">120日换手估算</span></div>
+          
+        <div class="chip-profit-wrap">
+          <div class="chip-profit-head">
+            <span>获利盘比例（近120日筹码估算）</span>
+            <strong class="delta-up">53.1%</strong>
+          </div>
+          <div class="chip-bar"><div class="chip-fill" style="width:53.1%"></div></div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv-item"><span>平均成本</span><strong>4.545 元</strong></div>
+          <div class="kv-item"><span>现价偏离成本</span><strong class="delta-up">+2.76%</strong></div>
+          <div class="kv-item"><span>筹码主峰价</span><strong>4.680 元</strong></div>
+          <div class="kv-item"><span>70%集中度</span><strong>7.35%</strong></div>
+          <div class="kv-item kv-wide"><span>70% 成本区间</span><strong>4.158 ~ 4.817 元</strong></div>
+          <div class="kv-item kv-wide"><span>90% 成本区间</span><strong>3.892 ~ 4.886 元</strong></div>
+        </div>
+        <div class="anchor-box">
+          <div class="anchor-title">关键价位锚点（仅供复盘观察，非买卖建议）</div>
+          <div class="anchor-row"><span>20日 / 60日支撑</span><strong>4.540 / 4.160</strong></div>
+          <div class="anchor-row"><span>MA20 / 筹码成本</span><strong>4.737 / 4.545</strong></div>
+          <div class="anchor-row"><span>20日 / 52周压力</span><strong>4.980 / 4.980</strong></div>
+        </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-head"><span class="card-title">主力资金流向（腾讯口径）</span><span class="tag-mini">近20日</span></div>
+          
+        <div class="ff-kpis">
+          <div><div class="mini-lbl">今日主力</div><div class="mini-val delta-down">-5532万</div></div>
+          <div><div class="mini-lbl">近5日主力</div><div class="mini-val delta-down">-2.69亿</div></div>
+          <div><div class="mini-lbl">近10日主力</div><div class="mini-val delta-down">-3.28亿</div></div>
+          <div><div class="mini-lbl">近20日主力</div><div class="mini-val delta-down">-4.65亿</div></div>
+        </div>
+        
+            <div class="tier-row">
+              <span class="tier-lbl">超大单</span>
+              <div class="tier-track">
+                <div class="tier-fill bar-down" style="width:9.2%"></div>
+              </div>
+              <span class="tier-val delta-down">-602万</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-lbl">大单</span>
+              <div class="tier-track">
+                <div class="tier-fill bar-down" style="width:75.4%"></div>
+              </div>
+              <span class="tier-val delta-down">-4931万</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-lbl">中单</span>
+              <div class="tier-track">
+                <div class="tier-fill bar-down" style="width:15.4%"></div>
+              </div>
+              <span class="tier-val delta-down">-1005万</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-lbl">小单</span>
+              <div class="tier-track">
+                <div class="tier-fill bar-up" style="width:100.0%"></div>
+              </div>
+              <span class="tier-val delta-up">+6538万</span>
+            </div>
+        <div class="ff-chart-box" id="ff-chart-003816"></div>
+        <div class="ff-note">主力净流入额市场排名5327/5583，占流通市值比例0.03%；连续2日净流出；今日净流入较近5日净流入的均值减少739.91万元。</div>
+        </div>
+      </div>
+
+      <!-- Financials + Consensus + Dividends -->
+      <div class="fin-grid">
+        <div class="panel-card">
+          <div class="card-head"><span class="card-title">核心财报指标（近 6 期）</span><span class="card-sub">新浪财经 · 营收与净利下行为同比增速</span></div>
+          <div class="tbl-scroll">
+            <table class="mini-table">
+              <thead><tr><th class="td-left">报告期</th><th>营收(同比)</th><th>归母净利(同比)</th><th>扣非净利</th><th>经营现金流</th><th>ROE</th><th>毛利/净利</th><th>负债率</th></tr></thead>
+              <tbody>
+            <tr>
+              <td class="td-left"><strong>2026Q3</strong><div class="sub-tiny">2026-09-30</div></td>
+              <td>511.0亿<div class="sub-tiny delta-up">+4.0%</div></td>
+              <td>96.03亿<div class="sub-tiny delta-up">+12.8%</div></td>
+              <td>90.23亿</td>
+              <td>265.7亿<div class="sub-tiny">净现比 2.77x</div></td>
+              <td>7.36%</td>
+              <td>43.5%<div class="sub-tiny">净 29.1%</div></td>
+              <td>68.1%</td>
+            </tr>
+            <tr>
+              <td class="td-left"><strong>2026中报</strong><div class="sub-tiny">2026-06-30</div></td>
+              <td>314.8亿<div class="sub-tiny delta-down">-2.8%</div></td>
+              <td>61.05亿<div class="sub-tiny delta-up">+2.7%</div></td>
+              <td>55.77亿</td>
+              <td>133.3亿<div class="sub-tiny">净现比 2.18x</div></td>
+              <td>4.60%</td>
+              <td>45.5%<div class="sub-tiny">净 29.6%</div></td>
+              <td>68.2%</td>
+            </tr>
+            <tr>
+              <td class="td-left"><strong>2026Q1</strong><div class="sub-tiny">2026-03-31</div></td>
+              <td>163.2亿<div class="sub-tiny delta-down">-13.2%</div></td>
+              <td>27.41亿<div class="sub-tiny delta-down">-9.3%</div></td>
+              <td>26.58亿</td>
+              <td>34.8亿<div class="sub-tiny">净现比 1.27x</div></td>
+              <td>2.20%</td>
+              <td>39.4%<div class="sub-tiny">净 24.9%</div></td>
+              <td>66.0%</td>
+            </tr>
+            <tr>
+              <td class="td-left"><strong>2025年报</strong><div class="sub-tiny">2025-12-31</div></td>
+              <td>757.0亿<div class="sub-tiny delta-down">-4.1%</div></td>
+              <td>97.65亿<div class="sub-tiny delta-down">-9.9%</div></td>
+              <td>91.13亿</td>
+              <td>299.7亿<div class="sub-tiny">净现比 3.07x</div></td>
+              <td>9.11%</td>
+              <td>32.0%<div class="sub-tiny">净 19.5%</div></td>
+              <td>65.2%</td>
+            </tr>
+            <tr>
+              <td class="td-left"><strong>2024年报</strong><div class="sub-tiny">2024-12-31</div></td>
+              <td>789.5亿<div class="sub-tiny delta-up">+5.2%</div></td>
+              <td>108.38亿<div class="sub-tiny delta-up">+0.8%</div></td>
+              <td>107.13亿</td>
+              <td>375.1亿<div class="sub-tiny">净现比 3.52x</div></td>
+              <td>9.76%</td>
+              <td>34.0%<div class="sub-tiny">净 20.1%</div></td>
+              <td>59.5%</td>
+            </tr>
+            <tr>
+              <td class="td-left"><strong>2023年报</strong><div class="sub-tiny">2023-12-31</div></td>
+              <td>825.5亿<div class="sub-tiny delta-down">-0.3%</div></td>
+              <td>107.25亿<div class="sub-tiny delta-up">+7.6%</div></td>
+              <td>106.13亿</td>
+              <td>331.2亿<div class="sub-tiny">净现比 3.09x</div></td>
+              <td>9.76%</td>
+              <td>36.0%<div class="sub-tiny">净 20.6%</div></td>
+              <td>60.2%</td>
+            </tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="card-head"><span class="card-title">机构一致预期与分红记录</span></div>
+          
+        <table class="mini-table">
+          <thead><tr><th class="td-left">预测年度</th><th>一致EPS(区间)</th><th>EPS增速</th><th>预测净利</th><th>前向PE</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="td-left"><strong>2026E</strong><div class="sub-tiny">13家机构</div></td>
+              <td><strong>0.21</strong><div class="sub-tiny">0.20~0.22</div></td>
+              <td class="">—</td>
+              <td>109.0亿</td>
+              <td><strong>22.2x</strong></td>
+            </tr>
+            <tr>
+              <td class="td-left"><strong>2027E</strong><div class="sub-tiny">13家机构</div></td>
+              <td><strong>0.24</strong><div class="sub-tiny">0.23~0.26</div></td>
+              <td class="delta-up">+14.3%</td>
+              <td>122.8亿</td>
+              <td><strong>19.5x</strong></td>
+            </tr>
+            <tr>
+              <td class="td-left"><strong>2028E</strong><div class="sub-tiny">12家机构</div></td>
+              <td><strong>0.26</strong><div class="sub-tiny">0.24~0.28</div></td>
+              <td class="delta-up">+8.3%</td>
+              <td>132.4亿</td>
+              <td><strong>18.0x</strong></td>
+            </tr></tbody>
+        </table>
+        <div class="cons-foot">2年复合增速 <strong>11.3%</strong> · 当前前向 PEG <strong>1.97</strong>（来源：同花顺一致预期）</div>
+          <div class="div-divider"></div>
+          
+        <div class="div-head">历年每10股现金分红（元，含税）· 最新除权 2026-07-10</div>
+        <div class="div-chart">
+            <div class="div-col" title="10派0.76元(含税) | 除权日 2020-07-10">
+              <span class="div-val">0.76</span>
+              <div class="div-track"><div class="div-fill" style="height:80%"></div></div>
+              <span class="div-yr">2019</span>
+            </div>
+            <div class="div-col" title="10派0.8元(含税) | 除权日 2021-07-08">
+              <span class="div-val">0.80</span>
+              <div class="div-track"><div class="div-fill" style="height:84%"></div></div>
+              <span class="div-yr">2020</span>
+            </div>
+            <div class="div-col" title="10派0.84元(含税) | 除权日 2022-07-07">
+              <span class="div-val">0.84</span>
+              <div class="div-track"><div class="div-fill" style="height:88%"></div></div>
+              <span class="div-yr">2021</span>
+            </div>
+            <div class="div-col" title="10派0.87元(含税) | 除权日 2023-07-07">
+              <span class="div-val">0.87</span>
+              <div class="div-track"><div class="div-fill" style="height:92%"></div></div>
+              <span class="div-yr">2022</span>
+            </div>
+            <div class="div-col" title="10派0.94元(含税) | 除权日 2024-07-10">
+              <span class="div-val">0.94</span>
+              <div class="div-track"><div class="div-fill" style="height:99%"></div></div>
+              <span class="div-yr">2023</span>
+            </div>
+            <div class="div-col" title="10派0.95元(含税) | 除权日 2025-07-03">
+              <span class="div-val">0.95</span>
+              <div class="div-track"><div class="div-fill" style="height:100%"></div></div>
+              <span class="div-yr">2024</span>
+            </div>
+            <div class="div-col" title="10派0.86元(含税) | 除权日 2026-07-10">
+              <span class="div-val">0.86</span>
+              <div class="div-track"><div class="div-fill" style="height:91%"></div></div>
+              <span class="div-yr">2025</span>
+            </div></div>
+        </div>
+      </div>
+
+      <!-- Announcements & Broker Reports -->
+      <div class="docs-grid">
+        <div class="panel-card">
+          <div class="card-head"><span class="card-title">巨潮官方最新公告</span><span class="card-sub">点击标题直达官方 PDF</span></div>
+          <ul class="doc-list">
+        <li class="doc-item doc-key">
+          <span class="doc-date">2026-12-19</span>
+          <a href="https://static.cninfo.com.cn/finalpage/2026-12-19/1225733097.PDF" target="_blank" rel="noopener">🔥 关于提前赎回“广核转债”实施暨即将停止交易的重要提示性公告</a>
+        </li>
+        <li class="doc-item doc-key">
+          <span class="doc-date">2026-12-18</span>
+          <a href="https://static.cninfo.com.cn/finalpage/2026-12-18/1225731181.PDF" target="_blank" rel="noopener">🔥 关于提前赎回“广核转债”的第十二次提示性公告</a>
+        </li>
+        <li class="doc-item doc-key">
+          <span class="doc-date">2026-12-17</span>
+          <a href="https://static.cninfo.com.cn/finalpage/2026-12-17/1225729288.PDF" target="_blank" rel="noopener">🔥 关于提前赎回“广核转债”的第十一次提示性公告</a>
+        </li>
+        <li class="doc-item doc-key">
+          <span class="doc-date">2026-12-16</span>
+          <a href="https://static.cninfo.com.cn/finalpage/2026-12-16/1225726889.PDF" target="_blank" rel="noopener">🔥 关于提前赎回“广核转债”的第十次提示性公告</a>
+        </li>
+        <li class="doc-item doc-key">
+          <span class="doc-date">2026-12-15</span>
+          <a href="https://static.cninfo.com.cn/finalpage/2026-12-15/1225723519.PDF" target="_blank" rel="noopener">🔥 关于提前赎回“广核转债”的第九次提示性公告</a>
+        </li>
+        <li class="doc-item doc-key">
+          <span class="doc-date">2026-12-12</span>
+          <a href="https://static.cninfo.com.cn/finalpage/2026-12-12/1225720005.PDF" target="_blank" rel="noopener">🔥 关于提前赎回“广核转债”的第八次提示性公告</a>
+        </li>
+        <li class="doc-item doc-key">
+          <span class="doc-date">2026-12-11</span>
+          <a href="https://static.cninfo.com.cn/finalpage/2026-12-11/1225717954.PDF" target="_blank" rel="noopener">🔥 关于提前赎回“广核转债”的第七次提示性公告</a>
+        </li>
+        <li class="doc-item ">
+          <span class="doc-date">2026-12-10</span>
+          <a href="https://static.cninfo.com.cn/finalpage/2026-12-10/1225715563.PDF" target="_blank" rel="noopener">关于公司2026年度第十三期及第十四期中期票据发行完成的公告</a>
+        </li></ul>
+        </div>
+        <div class="panel-card">
+          <div class="card-head"><span class="card-title">最新券商研报点评</span><span class="card-sub">新浪财经研报汇总</span></div>
+          <ul class="doc-list">
+        <li class="doc-item">
+          <span class="doc-date">2026-11-16</span>
+          <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/848146098012/index.phtml" target="_blank" rel="noopener">中国广核(003816)：单三季度业绩同比增长36% 盈利能力有望随电价回升得到进一步修复</a>
+          <span class="doc-inst">国信证券</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-date">2026-11-06</span>
+          <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847286520159/index.phtml" target="_blank" rel="noopener">中国广核(003816)：新机组投产驱动电量增长 毛利改善推动Q3业绩高增</a>
+          <span class="doc-inst">招商证券</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-date">2026-11-05</span>
+          <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847181927426/index.phtml" target="_blank" rel="noopener">中国广核(003816)：Q3业绩略超预期 电价回升+机组投产有望带来持续增长</a>
+          <span class="doc-inst">华源证券</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-date">2026-11-02</span>
+          <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846949473796/index.phtml" target="_blank" rel="noopener">中国广核(003816)2026年三季报点评：新机组投运驱动单季利润高增 在建储备核电机组持续扩容</a>
+          <span class="doc-inst">东吴证券</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-date">2026-11-01</span>
+          <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846860216917/index.phtml" target="_blank" rel="noopener">中国广核(003816)2026年三季报点评：26Q3业绩优异 27年广东电价上涨带来弹性</a>
+          <span class="doc-inst">中国银河证券</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-date">2026-11-01</span>
+          <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846858197187/index.phtml" target="_blank" rel="noopener">中国广核(003816)：2027年核电电价上行可期</a>
+          <span class="doc-inst">华泰证券</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-date">2026-10-31</span>
+          <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846753443120/index.phtml" target="_blank" rel="noopener">中国广核(003816)：装机投产Q3业绩大增 展望明年有望量价齐升</a>
+          <span class="doc-inst">广发证券</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-date">2026-10-30</span>
+          <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846694326733/index.phtml" target="_blank" rel="noopener">中国广核(003816)：新机组投产Q3业绩实现高增 2027年电价有望上涨</a>
+          <span class="doc-inst">长城证券</span>
+        </li></ul>
+        </div>
+      </div>
+
+      <!-- Daily Tracking History -->
+      <div class="panel-card">
+        <div class="card-head">
+          <span class="card-title">每日跟踪轨迹快照</span>
+          <span class="card-sub">GitHub Actions 每个交易日自动追加沉淀，便于回看估值与资金趋势</span>
+        </div>
+        <div class="tbl-scroll">
+          <table class="mini-table">
+            <thead><tr><th class="td-left">日期</th><th>收盘价</th><th>涨跌</th><th>PE (5Y分位)</th><th>PB (5Y分位)</th><th>股息率</th><th>当日主力</th><th>获利盘</th><th>评分 / 结论</th></tr></thead>
+            <tbody>
+        <tr>
+          <td class="td-left">2026-12-18</td>
+          <td><strong>4.67</strong></td>
+          <td class="delta-down">-0.43%</td>
+          <td>22.09 (88.0%)</td>
+          <td>1.88 (91.6%)</td>
+          <td>1.81%</td>
+          <td class="delta-down">-5532万</td>
+          <td>53.1%</td>
+          <td><strong>54.8</strong> · 谨慎观望</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <textarea id="prompt-003816" style="position:fixed;left:-9999px;top:-9999px;">请作为我的A股个股投研分析师，基于以下真实收盘数据（数据日期：2026-12-18），对【中国广核（003816）】做一份深度每日复盘：
+
+【一、行情与区间表现】
+- 收盘价：4.67元（当日 -0.43%），换手 0.51%，成交额 9.69亿，量比 1.03
+- 阶段涨跌：5日 -4.11% | 20日 -2.71% | 60日 +9.88% | 年内 +27.11% | 52周区间位置 76.4%（3.664~4.98）
+- 市值与股息：总市值 2396.8亿，流通市值 1875.5亿，股息率(TTM) 1.81%
+- A/H对比：港股 01816 报 3.295 HKD（折 2.818元，PE 15.64），A/H溢价 +65.71%
+
+【二、估值与所属行业联动】
+- PE-TTM：22.09（近5年分位 88.00%，中位 17.61）
+- PB：1.88（近5年分位 91.60%，中位 1.54）
+- 所属申万一级行业：公用事业（主估值分位 37.4% · 合理偏低，周涨跌 -0.36%）
+- 机构一致预期：2026E EPS 0.21 (前向PE 22.24) | 2027E EPS 0.24 (前向PE 19.46) | 2028E EPS 0.26 (前向PE 17.96) | 2Y CAGR 11.30% | PEG 1.97
+
+【三、技术面、筹码与主力资金】
+- 均线状态：均线交织（MA5=4.776, MA20=4.737, MA60=4.612, MA250=4.221，偏离MA20 -1.42%）
+- 指标：MACD 高位死叉（DIF=0.0345, DEA=0.0491），RSI14=46.18，KDJ=(36.59/52.68/4.41)
+- 筹码估算：获利盘 53.1%，平均成本 4.545元，90%成本区间 [3.892, 4.886]
+- 主力资金（腾讯口径）：今日 -5532万，近5日 -2.69亿，近20日 -4.65亿（连续2日净流出）
+
+【四、最新财报与公告催化】
+- 2026Q3：营收 510.98亿(+3.98%) | 归母净利 96.03亿(+12.75%) | ROE 7.36% | 毛利率 43.54% | 负债率 68.08% | 经营现金流/净利 2.77x
+- 公告(2026-12-19)：关于提前赎回“广核转债”实施暨即将停止交易的重要提示性公告
+- 公告(2026-12-18)：关于提前赎回“广核转债”的第十二次提示性公告
+- 公告(2026-12-17)：关于提前赎回“广核转债”的第十一次提示性公告
+- 公告(2026-12-16)：关于提前赎回“广核转债”的第十次提示性公告
+
+- 本站规则评分：54.8/100（谨慎观望）
+
+请给出结构化分析（拒绝空话，仅作投研框架推演）：
+1. 当下定价核心矛盾：股价交易的是基本面改善、红利防御，还是事件催化/估值消化？
+2. 估值与筹码性价比：结合5年PE/PB分位、A/H溢价及行业位置判断是否适合追高或等回调。
+3. 关键价位与观察触发点：支撑/压力位附近分别该看什么量价或资金信号？
+4. 接下来 1-3 个月最值得盯的 3 个催化或风险点（如财报、电价、可转债赎回/转股、行业轮动等）。</textarea>
+    </section>
+    
+
+  <div class="footer">
+    <div><strong>A股自选个股每日跟踪看板</strong> · 100% 免费开源方案（腾讯 + 百度 + 新浪 + 同花顺 + 巨潮，零付费 API Key）</div>
+    <div>所有数据与规则评分仅供参考复盘，不构成任何投资建议</div>
+  </div>
+
+</div>
+
+<script>
+const STOCK_DATA = {"003816": {"bars": [{"d": "2026-06-26", "o": 3.894, "h": 3.944, "l": 3.834, "c": 3.854, "v": 950736.0, "m5": 3.926, "m20": 4.203, "m60": 4.403}, {"d": "2026-06-29", "o": 3.864, "h": 3.944, "l": 3.804, "c": 3.904, "v": 1122005.0, "m5": 3.904, "m20": 4.173, "m60": 4.393}, {"d": "2026-06-30", "o": 3.914, "h": 3.924, "l": 3.784, "c": 3.824, "v": 1210367.0, "m5": 3.872, "m20": 4.135, "m60": 4.381}, {"d": "2026-07-01", "o": 3.824, "h": 3.854, "l": 3.784, "c": 3.794, "v": 851704.0, "m5": 3.85, "m20": 4.095, "m60": 4.371}, {"d": "2026-07-02", "o": 3.774, "h": 3.814, "l": 3.724, "c": 3.764, "v": 1087576.0, "m5": 3.828, "m20": 4.058, "m60": 4.359}, {"d": "2026-07-03", "o": 3.754, "h": 3.814, "l": 3.744, "c": 3.804, "v": 868949.0, "m5": 3.818, "m20": 4.027, "m60": 4.348}, {"d": "2026-07-06", "o": 3.804, "h": 3.844, "l": 3.764, "c": 3.804, "v": 940862.0, "m5": 3.798, "m20": 4.004, "m60": 4.338}, {"d": "2026-07-07", "o": 3.814, "h": 3.814, "l": 3.714, "c": 3.734, "v": 846359.0, "m5": 3.78, "m20": 3.982, "m60": 4.326}, {"d": "2026-07-08", "o": 3.734, "h": 3.814, "l": 3.704, "c": 3.794, "v": 937096.0, "m5": 3.78, "m20": 3.963, "m60": 4.315}, {"d": "2026-07-09", "o": 3.774, "h": 3.834, "l": 3.754, "c": 3.834, "v": 953038.0, "m5": 3.794, "m20": 3.947, "m60": 4.306}, {"d": "2026-07-10", "o": 3.85, "h": 3.89, "l": 3.78, "c": 3.86, "v": 1079304.0, "m5": 3.805, "m20": 3.932, "m60": 4.297}, {"d": "2026-07-13", "o": 3.84, "h": 3.9, "l": 3.83, "c": 3.87, "v": 913708.0, "m5": 3.818, "m20": 3.911, "m60": 4.289}, {"d": "2026-07-14", "o": 3.87, "h": 3.95, "l": 3.84, "c": 3.9, "v": 1331217.0, "m5": 3.852, "m20": 3.889, "m60": 4.282}, {"d": "2026-07-15", "o": 3.9, "h": 3.94, "l": 3.86, "c": 3.93, "v": 957263.0, "m5": 3.879, "m20": 3.877, "m60": 4.275}, {"d": "2026-07-16", "o": 3.92, "h": 3.95, "l": 3.87, "c": 3.88, "v": 960162.0, "m5": 3.888, "m20": 3.866, "m60": 4.268}, {"d": "2026-07-17", "o": 3.87, "h": 3.99, "l": 3.86, "c": 3.94, "v": 1692406.0, "m5": 3.904, "m20": 3.863, "m60": 4.26}, {"d": "2026-07-20", "o": 3.95, "h": 4.07, "l": 3.93, "c": 4.07, "v": 1701963.0, "m5": 3.944, "m20": 3.866, "m60": 4.253}, {"d": "2026-07-21", "o": 4.08, "h": 4.14, "l": 4.04, "c": 4.06, "v": 1656139.0, "m5": 3.976, "m20": 3.87, "m60": 4.245}, {"d": "2026-07-22", "o": 4.06, "h": 4.12, "l": 4.02, "c": 4.11, "v": 1358039.0, "m5": 4.012, "m20": 3.88, "m60": 4.238}, {"d": "2026-07-23", "o": 4.11, "h": 4.2, "l": 4.09, "c": 4.16, "v": 1099910.0, "m5": 4.068, "m20": 3.894, "m60": 4.231}, {"d": "2026-07-24", "o": 4.16, "h": 4.18, "l": 4.06, "c": 4.06, "v": 1028217.0, "m5": 4.092, "m20": 3.905, "m60": 4.223}, {"d": "2026-07-27", "o": 4.06, "h": 4.09, "l": 4.0, "c": 4.03, "v": 924977.0, "m5": 4.084, "m20": 3.911, "m60": 4.213}, {"d": "2026-07-28", "o": 4.03, "h": 4.04, "l": 3.98, "c": 4.02, "v": 789633.0, "m5": 4.076, "m20": 3.921, "m60": 4.206}, {"d": "2026-07-29", "o": 4.02, "h": 4.1, "l": 4.01, "c": 4.08, "v": 855321.0, "m5": 4.07, "m20": 3.935, "m60": 4.199}, {"d": "2026-07-30", "o": 4.07, "h": 4.16, "l": 4.06, "c": 4.16, "v": 918101.0, "m5": 4.07, "m20": 3.955, "m60": 4.193}, {"d": "2026-07-31", "o": 4.12, "h": 4.14, "l": 4.04, "c": 4.13, "v": 1042138.0, "m5": 4.084, "m20": 3.971, "m60": 4.186}, {"d": "2026-08-03", "o": 4.17, "h": 4.24, "l": 4.1, "c": 4.16, "v": 1712741.0, "m5": 4.11, "m20": 3.989, "m60": 4.179}, {"d": "2026-08-04", "o": 4.15, "h": 4.17, "l": 4.05, "c": 4.07, "v": 1304656.0, "m5": 4.12, "m20": 4.006, "m60": 4.169}, {"d": "2026-08-05", "o": 4.08, "h": 4.08, "l": 3.97, "c": 3.99, "v": 1358103.0, "m5": 4.102, "m20": 4.016, "m60": 4.157}, {"d": "2026-08-06", "o": 3.98, "h": 3.99, "l": 3.93, "c": 3.96, "v": 1105802.0, "m5": 4.062, "m20": 4.022, "m60": 4.144}, {"d": "2026-08-07", "o": 3.96, "h": 3.96, "l": 3.89, "c": 3.89, "v": 1285092.0, "m5": 4.014, "m20": 4.024, "m60": 4.131}, {"d": "2026-08-10", "o": 3.89, "h": 3.95, "l": 3.88, "c": 3.95, "v": 912052.0, "m5": 3.972, "m20": 4.027, "m60": 4.119}, {"d": "2026-08-11", "o": 3.95, "h": 3.99, "l": 3.93, "c": 3.98, "v": 759980.0, "m5": 3.954, "m20": 4.031, "m60": 4.107}, {"d": "2026-08-12", "o": 3.97, "h": 3.98, "l": 3.92, "c": 3.93, "v": 621182.0, "m5": 3.942, "m20": 4.031, "m60": 4.092}, {"d": "2026-08-13", "o": 3.93, "h": 3.93, "l": 3.9, "c": 3.91, "v": 677719.0, "m5": 3.932, "m20": 4.033, "m60": 4.082}, {"d": "2026-08-14", "o": 3.9, "h": 3.91, "l": 3.85, "c": 3.85, "v": 985861.0, "m5": 3.924, "m20": 4.029, "m60": 4.075}, {"d": "2026-08-17", "o": 3.85, "h": 3.87, "l": 3.83, "c": 3.86, "v": 655393.0, "m5": 3.906, "m20": 4.018, "m60": 4.066}, {"d": "2026-08-18", "o": 3.86, "h": 3.88, "l": 3.84, "c": 3.87, "v": 829447.0, "m5": 3.884, "m20": 4.008, "m60": 4.056}, {"d": "2026-08-19", "o": 3.88, "h": 3.92, "l": 3.84, "c": 3.92, "v": 1327298.0, "m5": 3.882, "m20": 3.999, "m60": 4.046}, {"d": "2026-08-20", "o": 3.9, "h": 3.93, "l": 3.86, "c": 3.87, "v": 789299.0, "m5": 3.874, "m20": 3.984, "m60": 4.037}, {"d": "2026-08-21", "o": 3.86, "h": 3.87, "l": 3.83, "c": 3.84, "v": 550739.0, "m5": 3.872, "m20": 3.974, "m60": 4.027}, {"d": "2026-08-24", "o": 3.84, "h": 3.9, "l": 3.83, "c": 3.88, "v": 770059.0, "m5": 3.876, "m20": 3.966, "m60": 4.017}, {"d": "2026-08-25", "o": 3.89, "h": 3.98, "l": 3.88, "c": 3.96, "v": 1377611.0, "m5": 3.894, "m20": 3.963, "m60": 4.006}, {"d": "2026-08-26", "o": 3.96, "h": 4.15, "l": 3.96, "c": 4.14, "v": 2202476.0, "m5": 3.938, "m20": 3.966, "m60": 3.999}, {"d": "2026-08-27", "o": 4.13, "h": 4.19, "l": 4.11, "c": 4.18, "v": 1743013.0, "m5": 4.0, "m20": 3.967, "m60": 3.993}, {"d": "2026-08-28", "o": 4.17, "h": 4.26, "l": 4.16, "c": 4.24, "v": 1367168.0, "m5": 4.08, "m20": 3.973, "m60": 3.99}, {"d": "2026-08-31", "o": 4.22, "h": 4.3, "l": 4.21, "c": 4.27, "v": 1263314.0, "m5": 4.158, "m20": 3.978, "m60": 3.991}, {"d": "2026-09-01", "o": 4.28, "h": 4.36, "l": 4.27, "c": 4.31, "v": 1551622.0, "m5": 4.228, "m20": 3.99, "m60": 3.993}, {"d": "2026-09-02", "o": 4.31, "h": 4.37, "l": 4.27, "c": 4.33, "v": 1084595.0, "m5": 4.266, "m20": 4.007, "m60": 3.995}, {"d": "2026-09-03", "o": 4.33, "h": 4.47, "l": 4.31, "c": 4.4, "v": 1558420.0, "m5": 4.31, "m20": 4.029, "m60": 3.999}, {"d": "2026-09-04", "o": 4.39, "h": 4.42, "l": 4.33, "c": 4.37, "v": 1300613.0, "m5": 4.336, "m20": 4.053, "m60": 4.003}, {"d": "2026-09-07", "o": 4.37, "h": 4.39, "l": 4.27, "c": 4.29, "v": 1339725.0, "m5": 4.34, "m20": 4.07, "m60": 4.003}, {"d": "2026-09-08", "o": 4.29, "h": 4.32, "l": 4.27, "c": 4.31, "v": 950251.0, "m5": 4.34, "m20": 4.086, "m60": 4.002}, {"d": "2026-09-09", "o": 4.31, "h": 4.33, "l": 4.27, "c": 4.3, "v": 770142.0, "m5": 4.334, "m20": 4.105, "m60": 4.005}, {"d": "2026-09-10", "o": 4.3, "h": 4.33, "l": 4.27, "c": 4.31, "v": 1146917.0, "m5": 4.316, "m20": 4.125, "m60": 4.008}, {"d": "2026-09-11", "o": 4.3, "h": 4.37, "l": 4.26, "c": 4.33, "v": 1259368.0, "m5": 4.308, "m20": 4.149, "m60": 4.014}, {"d": "2026-09-14", "o": 4.32, "h": 4.4, "l": 4.31, "c": 4.34, "v": 1230020.0, "m5": 4.318, "m20": 4.173, "m60": 4.019}, {"d": "2026-09-15", "o": 4.33, "h": 4.36, "l": 4.3, "c": 4.32, "v": 797882.0, "m5": 4.32, "m20": 4.196, "m60": 4.025}, {"d": "2026-09-16", "o": 4.3, "h": 4.33, "l": 4.24, "c": 4.29, "v": 981192.0, "m5": 4.318, "m20": 4.214, "m60": 4.031}, {"d": "2026-09-17", "o": 4.28, "h": 4.29, "l": 4.22, "c": 4.25, "v": 884591.0, "m5": 4.306, "m20": 4.233, "m60": 4.037}, {"d": "2026-09-18", "o": 4.24, "h": 4.27, "l": 4.2, "c": 4.24, "v": 955864.0, "m5": 4.288, "m20": 4.253, "m60": 4.044}, {"d": "2026-09-21", "o": 4.23, "h": 4.25, "l": 4.18, "c": 4.23, "v": 930387.0, "m5": 4.266, "m20": 4.271, "m60": 4.049}, {"d": "2026-09-22", "o": 4.23, "h": 4.24, "l": 4.17, "c": 4.2, "v": 951605.0, "m5": 4.242, "m20": 4.283, "m60": 4.055}, {"d": "2026-09-23", "o": 4.19, "h": 4.21, "l": 4.16, "c": 4.18, "v": 625326.0, "m5": 4.22, "m20": 4.284, "m60": 4.062}, {"d": "2026-09-24", "o": 4.17, "h": 4.23, "l": 4.16, "c": 4.19, "v": 730463.0, "m5": 4.208, "m20": 4.285, "m60": 4.069}, {"d": "2026-09-28", "o": 4.2, "h": 4.3, "l": 4.19, "c": 4.26, "v": 1178580.0, "m5": 4.212, "m20": 4.286, "m60": 4.077}, {"d": "2026-09-29", "o": 4.25, "h": 4.3, "l": 4.2, "c": 4.21, "v": 912549.0, "m5": 4.208, "m20": 4.283, "m60": 4.083}, {"d": "2026-09-30", "o": 4.22, "h": 4.28, "l": 4.22, "c": 4.23, "v": 714515.0, "m5": 4.214, "m20": 4.279, "m60": 4.092}, {"d": "2026-10-08", "o": 4.24, "h": 4.43, "l": 4.24, "c": 4.41, "v": 1531497.0, "m5": 4.26, "m20": 4.283, "m60": 4.102}, {"d": "2026-10-09", "o": 4.4, "h": 4.48, "l": 4.39, "c": 4.43, "v": 1328467.0, "m5": 4.308, "m20": 4.284, "m60": 4.112}, {"d": "2026-10-12", "o": 4.44, "h": 4.53, "l": 4.43, "c": 4.45, "v": 1246160.0, "m5": 4.346, "m20": 4.288, "m60": 4.122}, {"d": "2026-10-13", "o": 4.42, "h": 4.48, "l": 4.41, "c": 4.43, "v": 964431.0, "m5": 4.39, "m20": 4.296, "m60": 4.131}, {"d": "2026-10-14", "o": 4.42, "h": 4.59, "l": 4.41, "c": 4.55, "v": 1899452.0, "m5": 4.454, "m20": 4.308, "m60": 4.142}, {"d": "2026-10-15", "o": 4.53, "h": 4.58, "l": 4.47, "c": 4.55, "v": 1555002.0, "m5": 4.482, "m20": 4.32, "m60": 4.152}, {"d": "2026-10-16", "o": 4.53, "h": 4.65, "l": 4.52, "c": 4.59, "v": 1245157.0, "m5": 4.514, "m20": 4.334, "m60": 4.164}, {"d": "2026-10-19", "o": 4.6, "h": 4.69, "l": 4.56, "c": 4.61, "v": 1152837.0, "m5": 4.546, "m20": 4.348, "m60": 4.175}, {"d": "2026-10-20", "o": 4.6, "h": 4.64, "l": 4.53, "c": 4.56, "v": 1164461.0, "m5": 4.572, "m20": 4.359, "m60": 4.183}, {"d": "2026-10-21", "o": 4.54, "h": 4.57, "l": 4.51, "c": 4.55, "v": 913476.0, "m5": 4.572, "m20": 4.371, "m60": 4.191}, {"d": "2026-10-22", "o": 4.53, "h": 4.58, "l": 4.47, "c": 4.54, "v": 1369531.0, "m5": 4.57, "m20": 4.383, "m60": 4.199}, {"d": "2026-10-23", "o": 4.52, "h": 4.65, "l": 4.49, "c": 4.56, "v": 1854022.0, "m5": 4.564, "m20": 4.399, "m60": 4.205}, {"d": "2026-10-26", "o": 4.55, "h": 4.62, "l": 4.53, "c": 4.56, "v": 1198146.0, "m5": 4.554, "m20": 4.415, "m60": 4.214}, {"d": "2026-10-27", "o": 4.54, "h": 4.65, "l": 4.51, "c": 4.62, "v": 1384057.0, "m5": 4.566, "m20": 4.434, "m60": 4.223}, {"d": "2026-10-28", "o": 4.61, "h": 4.68, "l": 4.55, "c": 4.57, "v": 1674535.0, "m5": 4.57, "m20": 4.452, "m60": 4.233}, {"d": "2026-10-29", "o": 4.63, "h": 4.9, "l": 4.62, "c": 4.9, "v": 2611448.0, "m5": 4.642, "m20": 4.489, "m60": 4.246}, {"d": "2026-10-30", "o": 4.84, "h": 4.9, "l": 4.76, "c": 4.79, "v": 2254978.0, "m5": 4.688, "m20": 4.518, "m60": 4.257}, {"d": "2026-11-02", "o": 4.75, "h": 4.83, "l": 4.71, "c": 4.76, "v": 2144954.0, "m5": 4.728, "m20": 4.543, "m60": 4.267}, {"d": "2026-11-03", "o": 4.73, "h": 4.79, "l": 4.62, "c": 4.72, "v": 2045355.0, "m5": 4.748, "m20": 4.569, "m60": 4.277}, {"d": "2026-11-04", "o": 4.71, "h": 4.77, "l": 4.65, "c": 4.69, "v": 1867744.0, "m5": 4.772, "m20": 4.592, "m60": 4.287}, {"d": "2026-11-05", "o": 4.67, "h": 4.69, "l": 4.55, "c": 4.66, "v": 1526569.0, "m5": 4.724, "m20": 4.604, "m60": 4.298}, {"d": "2026-11-06", "o": 4.63, "h": 4.77, "l": 4.61, "c": 4.75, "v": 1372805.0, "m5": 4.716, "m20": 4.62, "m60": 4.311}, {"d": "2026-11-09", "o": 4.74, "h": 4.8, "l": 4.73, "c": 4.77, "v": 1293296.0, "m5": 4.718, "m20": 4.636, "m60": 4.326}, {"d": "2026-11-10", "o": 4.75, "h": 4.76, "l": 4.64, "c": 4.68, "v": 1314194.0, "m5": 4.71, "m20": 4.649, "m60": 4.338}, {"d": "2026-11-11", "o": 4.67, "h": 4.7, "l": 4.58, "c": 4.61, "v": 1527330.0, "m5": 4.694, "m20": 4.652, "m60": 4.349}, {"d": "2026-11-12", "o": 4.61, "h": 4.66, "l": 4.57, "c": 4.64, "v": 913344.0, "m5": 4.69, "m20": 4.656, "m60": 4.361}, {"d": "2026-11-13", "o": 4.63, "h": 4.72, "l": 4.6, "c": 4.67, "v": 1398752.0, "m5": 4.674, "m20": 4.66, "m60": 4.373}, {"d": "2026-11-16", "o": 4.66, "h": 4.82, "l": 4.65, "c": 4.79, "v": 2486797.0, "m5": 4.678, "m20": 4.67, "m60": 4.389}, {"d": "2026-11-17", "o": 4.69, "h": 4.77, "l": 4.63, "c": 4.68, "v": 2582860.0, "m5": 4.678, "m20": 4.675, "m60": 4.402}, {"d": "2026-11-18", "o": 4.68, "h": 4.74, "l": 4.65, "c": 4.71, "v": 2152680.0, "m5": 4.698, "m20": 4.684, "m60": 4.416}, {"d": "2026-11-19", "o": 4.69, "h": 4.73, "l": 4.62, "c": 4.64, "v": 1828874.0, "m5": 4.698, "m20": 4.689, "m60": 4.429}, {"d": "2026-11-20", "o": 4.62, "h": 4.82, "l": 4.6, "c": 4.8, "v": 3144852.0, "m5": 4.724, "m20": 4.7, "m60": 4.444}, {"d": "2026-11-23", "o": 4.75, "h": 4.77, "l": 4.61, "c": 4.63, "v": 2121498.0, "m5": 4.692, "m20": 4.704, "m60": 4.457}, {"d": "2026-11-24", "o": 4.58, "h": 4.64, "l": 4.54, "c": 4.61, "v": 1886763.0, "m5": 4.678, "m20": 4.704, "m60": 4.469}, {"d": "2026-11-25", "o": 4.6, "h": 4.68, "l": 4.58, "c": 4.63, "v": 1976568.0, "m5": 4.662, "m20": 4.707, "m60": 4.481}, {"d": "2026-11-26", "o": 4.61, "h": 4.66, "l": 4.59, "c": 4.62, "v": 1274343.0, "m5": 4.658, "m20": 4.692, "m60": 4.489}, {"d": "2026-11-27", "o": 4.62, "h": 4.65, "l": 4.56, "c": 4.6, "v": 1819046.0, "m5": 4.618, "m20": 4.683, "m60": 4.496}, {"d": "2026-11-30", "o": 4.6, "h": 4.72, "l": 4.55, "c": 4.65, "v": 2100093.0, "m5": 4.622, "m20": 4.678, "m60": 4.502}, {"d": "2026-12-01", "o": 4.67, "h": 4.8, "l": 4.66, "c": 4.76, "v": 1814362.0, "m5": 4.652, "m20": 4.679, "m60": 4.51}, {"d": "2026-12-02", "o": 4.74, "h": 4.76, "l": 4.6, "c": 4.64, "v": 3235201.0, "m5": 4.654, "m20": 4.677, "m60": 4.516}, {"d": "2026-12-03", "o": 4.61, "h": 4.72, "l": 4.6, "c": 4.69, "v": 2035008.0, "m5": 4.668, "m20": 4.679, "m60": 4.522}, {"d": "2026-12-04", "o": 4.69, "h": 4.78, "l": 4.62, "c": 4.71, "v": 2855350.0, "m5": 4.69, "m20": 4.676, "m60": 4.527}, {"d": "2026-12-07", "o": 4.7, "h": 4.9, "l": 4.69, "c": 4.87, "v": 3896947.0, "m5": 4.734, "m20": 4.681, "m60": 4.535}, {"d": "2026-12-08", "o": 4.87, "h": 4.98, "l": 4.86, "c": 4.86, "v": 2640964.0, "m5": 4.754, "m20": 4.691, "m60": 4.545}, {"d": "2026-12-09", "o": 4.86, "h": 4.96, "l": 4.76, "c": 4.88, "v": 2235921.0, "m5": 4.802, "m20": 4.704, "m60": 4.554}, {"d": "2026-12-10", "o": 4.87, "h": 4.89, "l": 4.75, "c": 4.85, "v": 2201258.0, "m5": 4.834, "m20": 4.715, "m60": 4.564}, {"d": "2026-12-11", "o": 4.84, "h": 4.94, "l": 4.84, "c": 4.87, "v": 2105569.0, "m5": 4.866, "m20": 4.724, "m60": 4.573}, {"d": "2026-12-14", "o": 4.85, "h": 4.86, "l": 4.77, "c": 4.8, "v": 1760074.0, "m5": 4.852, "m20": 4.725, "m60": 4.581}, {"d": "2026-12-15", "o": 4.82, "h": 4.94, "l": 4.79, "c": 4.89, "v": 1751868.0, "m5": 4.858, "m20": 4.736, "m60": 4.59}, {"d": "2026-12-16", "o": 4.9, "h": 4.94, "l": 4.81, "c": 4.83, "v": 1532908.0, "m5": 4.848, "m20": 4.742, "m60": 4.599}, {"d": "2026-12-17", "o": 4.81, "h": 4.82, "l": 4.63, "c": 4.69, "v": 2821665.0, "m5": 4.816, "m20": 4.744, "m60": 4.605}, {"d": "2026-12-18", "o": 4.68, "h": 4.73, "l": 4.65, "c": 4.67, "v": 2063477.0, "m5": 4.776, "m20": 4.737, "m60": 4.612}], "val": {"pe": {"current": 22.09, "pct": 88.0, "status_label": "高估", "status_key": "high", "p20": 14.17, "p50": 17.61, "p80": 20.99, "min": 13.1, "max": 26.05, "start_date": "2021-12-21", "end_date": "2026-12-19", "samples": 913, "series": [{"d": "2021-12-21", "v": 15.27}, {"d": "2022-01-04", "v": 15.72}, {"d": "2022-01-18", "v": 14.92}, {"d": "2022-02-01", "v": 14.42}, {"d": "2022-02-15", "v": 14.97}, {"d": "2022-03-01", "v": 14.77}, {"d": "2022-03-15", "v": 13.37}, {"d": "2022-03-29", "v": 14.22}, {"d": "2022-04-12", "v": 14.27}, {"d": "2022-04-26", "v": 13.55}, {"d": "2022-05-10", "v": 14.05}, {"d": "2022-05-24", "v": 13.6}, {"d": "2022-06-07", "v": 13.75}, {"d": "2022-06-21", "v": 13.9}, {"d": "2022-07-05", "v": 14.34}, {"d": "2022-07-19", "v": 14.05}, {"d": "2022-08-02", "v": 13.26}, {"d": "2022-08-16", "v": 13.6}, {"d": "2022-08-30", "v": 14.15}, {"d": "2022-09-13", "v": 14.19}, {"d": "2022-09-27", "v": 13.35}, {"d": "2022-10-11", "v": 13.45}, {"d": "2022-10-25", "v": 13.65}, {"d": "2022-11-08", "v": 13.69}, {"d": "2022-11-22", "v": 13.95}, {"d": "2022-12-06", "v": 14.41}, {"d": "2022-12-20", "v": 13.79}, {"d": "2023-01-03", "v": 13.95}, {"d": "2023-01-17", "v": 13.74}, {"d": "2023-01-31", "v": 13.95}, {"d": "2023-02-14", "v": 13.95}, {"d": "2023-02-28", "v": 14.05}, {"d": "2023-03-14", "v": 14.77}, {"d": "2023-03-28", "v": 14.49}, {"d": "2023-04-11", "v": 14.9}, {"d": "2023-04-25", "v": 15.36}, {"d": "2023-05-09", "v": 15.2}, {"d": "2023-05-23", "v": 14.82}, {"d": "2023-06-06", "v": 14.29}, {"d": "2023-06-20", "v": 14.39}, {"d": "2023-07-04", "v": 14.86}, {"d": "2023-07-18", "v": 14.44}, {"d": "2023-08-01", "v": 14.96}, {"d": "2023-08-15", "v": 15.01}, {"d": "2023-08-29", "v": 14.3}, {"d": "2023-09-12", "v": 14.76}, {"d": "2023-09-26", "v": 14.62}, {"d": "2023-10-10", "v": 14.39}, {"d": "2023-10-24", "v": 13.79}, {"d": "2023-11-07", "v": 13.75}, {"d": "2023-11-21", "v": 13.7}, {"d": "2023-12-05", "v": 14.07}, {"d": "2023-12-19", "v": 14.4}, {"d": "2024-01-02", "v": 14.86}, {"d": "2024-01-16", "v": 15.97}, {"d": "2024-01-30", "v": 17.0}, {"d": "2024-02-13", "v": 17.41}, {"d": "2024-02-27", "v": 17.69}, {"d": "2024-03-12", "v": 17.65}, {"d": "2024-03-26", "v": 18.44}, {"d": "2024-04-09", "v": 19.02}, {"d": "2024-04-23", "v": 19.49}, {"d": "2024-05-07", "v": 18.96}, {"d": "2024-05-21", "v": 18.68}, {"d": "2024-06-04", "v": 19.79}, {"d": "2024-06-18", "v": 20.26}, {"d": "2024-07-02", "v": 22.31}, {"d": "2024-07-16", "v": 23.29}, {"d": "2024-07-30", "v": 23.1}, {"d": "2024-08-13", "v": 21.94}, {"d": "2024-08-27", "v": 22.99}, {"d": "2024-09-10", "v": 19.32}, {"d": "2024-09-24", "v": 19.64}, {"d": "2024-10-08", "v": 20.9}, {"d": "2024-10-22", "v": 19.78}, {"d": "2024-11-05", "v": 18.95}, {"d": "2024-11-19", "v": 18.81}, {"d": "2024-12-03", "v": 18.53}, {"d": "2024-12-17", "v": 18.85}, {"d": "2024-12-31", "v": 18.95}, {"d": "2025-01-14", "v": 16.74}, {"d": "2025-01-28", "v": 16.93}, {"d": "2025-02-11", "v": 16.84}, {"d": "2025-02-25", "v": 17.34}, {"d": "2025-03-11", "v": 16.65}, {"d": "2025-03-25", "v": 17.06}, {"d": "2025-04-08", "v": 16.72}, {"d": "2025-04-22", "v": 16.9}, {"d": "2025-05-06", "v": 17.56}, {"d": "2025-05-20", "v": 18.16}, {"d": "2025-06-03", "v": 18.06}, {"d": "2025-06-17", "v": 18.26}, {"d": "2025-07-01", "v": 18.21}, {"d": "2025-07-15", "v": 18.21}, {"d": "2025-07-29", "v": 18.4}, {"d": "2025-08-12", "v": 18.4}, {"d": "2025-08-26", "v": 18.8}, {"d": "2025-09-09", "v": 19.35}, {"d": "2025-09-23", "v": 18.98}, {"d": "2025-10-07", "v": 18.93}, {"d": "2025-10-21", "v": 21.02}, {"d": "2025-11-04", "v": 21.42}, {"d": "2025-11-18", "v": 20.99}, {"d": "2025-12-02", "v": 20.4}, {"d": "2025-12-16", "v": 20.56}, {"d": "2025-12-30", "v": 20.19}, {"d": "2026-01-13", "v": 20.83}, {"d": "2026-01-27", "v": 20.62}, {"d": "2026-02-10", "v": 20.94}, {"d": "2026-02-24", "v": 20.99}, {"d": "2026-03-10", "v": 22.71}, {"d": "2026-03-24", "v": 23.46}, {"d": "2026-04-07", "v": 23.27}, {"d": "2026-04-21", "v": 23.63}, {"d": "2026-05-05", "v": 24.4}, {"d": "2026-05-19", "v": 26.05}, {"d": "2026-06-02", "v": 24.82}, {"d": "2026-06-16", "v": 22.69}, {"d": "2026-06-30", "v": 20.83}, {"d": "2026-07-14", "v": 20.77}, {"d": "2026-07-28", "v": 21.41}, {"d": "2026-08-11", "v": 21.2}, {"d": "2026-08-25", "v": 21.09}, {"d": "2026-09-08", "v": 21.94}, {"d": "2026-09-22", "v": 21.38}, {"d": "2026-10-06", "v": 21.54}, {"d": "2026-10-20", "v": 23.22}, {"d": "2026-11-03", "v": 22.1}, {"d": "2026-11-17", "v": 21.91}, {"d": "2026-12-01", "v": 22.48}, {"d": "2026-12-15", "v": 23.25}, {"d": "2026-12-19", "v": 22.21}]}, "pb": {"current": 1.88, "pct": 91.6, "status_label": "高估", "status_key": "high", "p20": 1.37, "p50": 1.54, "p80": 1.77, "min": 1.26, "max": 2.25, "start_date": "2021-12-21", "end_date": "2026-12-19", "samples": 913, "series": [{"d": "2021-12-21", "v": 1.54}, {"d": "2022-01-04", "v": 1.59}, {"d": "2022-01-18", "v": 1.51}, {"d": "2022-02-01", "v": 1.45}, {"d": "2022-02-15", "v": 1.51}, {"d": "2022-03-01", "v": 1.49}, {"d": "2022-03-15", "v": 1.35}, {"d": "2022-03-29", "v": 1.37}, {"d": "2022-04-12", "v": 1.38}, {"d": "2022-04-26", "v": 1.33}, {"d": "2022-05-10", "v": 1.38}, {"d": "2022-05-24", "v": 1.34}, {"d": "2022-06-07", "v": 1.35}, {"d": "2022-06-21", "v": 1.37}, {"d": "2022-07-05", "v": 1.41}, {"d": "2022-07-19", "v": 1.38}, {"d": "2022-08-02", "v": 1.3}, {"d": "2022-08-16", "v": 1.34}, {"d": "2022-08-30", "v": 1.39}, {"d": "2022-09-13", "v": 1.4}, {"d": "2022-09-27", "v": 1.32}, {"d": "2022-10-11", "v": 1.33}, {"d": "2022-10-25", "v": 1.35}, {"d": "2022-11-08", "v": 1.27}, {"d": "2022-11-22", "v": 1.29}, {"d": "2022-12-06", "v": 1.33}, {"d": "2022-12-20", "v": 1.28}, {"d": "2023-01-03", "v": 1.29}, {"d": "2023-01-17", "v": 1.27}, {"d": "2023-01-31", "v": 1.29}, {"d": "2023-02-14", "v": 1.29}, {"d": "2023-02-28", "v": 1.3}, {"d": "2023-03-14", "v": 1.37}, {"d": "2023-03-28", "v": 1.35}, {"d": "2023-04-11", "v": 1.39}, {"d": "2023-04-25", "v": 1.43}, {"d": "2023-05-09", "v": 1.46}, {"d": "2023-05-23", "v": 1.42}, {"d": "2023-06-06", "v": 1.37}, {"d": "2023-06-20", "v": 1.38}, {"d": "2023-07-04", "v": 1.43}, {"d": "2023-07-18", "v": 1.38}, {"d": "2023-08-01", "v": 1.44}, {"d": "2023-08-15", "v": 1.44}, {"d": "2023-08-29", "v": 1.43}, {"d": "2023-09-12", "v": 1.48}, {"d": "2023-09-26", "v": 1.47}, {"d": "2023-10-10", "v": 1.44}, {"d": "2023-10-24", "v": 1.38}, {"d": "2023-11-07", "v": 1.33}, {"d": "2023-11-21", "v": 1.32}, {"d": "2023-12-05", "v": 1.36}, {"d": "2023-12-19", "v": 1.39}, {"d": "2024-01-02", "v": 1.44}, {"d": "2024-01-16", "v": 1.54}, {"d": "2024-01-30", "v": 1.64}, {"d": "2024-02-13", "v": 1.68}, {"d": "2024-02-27", "v": 1.71}, {"d": "2024-03-12", "v": 1.71}, {"d": "2024-03-26", "v": 1.78}, {"d": "2024-04-09", "v": 1.8}, {"d": "2024-04-23", "v": 1.85}, {"d": "2024-05-07", "v": 1.76}, {"d": "2024-05-21", "v": 1.73}, {"d": "2024-06-04", "v": 1.84}, {"d": "2024-06-18", "v": 1.88}, {"d": "2024-07-02", "v": 2.07}, {"d": "2024-07-16", "v": 2.16}, {"d": "2024-07-30", "v": 2.14}, {"d": "2024-08-13", "v": 2.03}, {"d": "2024-08-27", "v": 2.16}, {"d": "2024-09-10", "v": 1.82}, {"d": "2024-09-24", "v": 1.85}, {"d": "2024-10-08", "v": 1.96}, {"d": "2024-10-22", "v": 1.86}, {"d": "2024-11-05", "v": 1.76}, {"d": "2024-11-19", "v": 1.75}, {"d": "2024-12-03", "v": 1.72}, {"d": "2024-12-17", "v": 1.75}, {"d": "2024-12-31", "v": 1.76}, {"d": "2025-01-14", "v": 1.56}, {"d": "2025-01-28", "v": 1.57}, {"d": "2025-02-11", "v": 1.56}, {"d": "2025-02-25", "v": 1.61}, {"d": "2025-03-11", "v": 1.55}, {"d": "2025-03-25", "v": 1.59}, {"d": "2025-04-08", "v": 1.51}, {"d": "2025-04-22", "v": 1.53}, {"d": "2025-05-06", "v": 1.47}, {"d": "2025-05-20", "v": 1.52}, {"d": "2025-06-03", "v": 1.51}, {"d": "2025-06-17", "v": 1.53}, {"d": "2025-07-01", "v": 1.52}, {"d": "2025-07-15", "v": 1.52}, {"d": "2025-07-29", "v": 1.54}, {"d": "2025-08-12", "v": 1.54}, {"d": "2025-08-26", "v": 1.57}, {"d": "2025-09-09", "v": 1.55}, {"d": "2025-09-23", "v": 1.52}, {"d": "2025-10-07", "v": 1.51}, {"d": "2025-10-21", "v": 1.68}, {"d": "2025-11-04", "v": 1.63}, {"d": "2025-11-18", "v": 1.6}, {"d": "2025-12-02", "v": 1.56}, {"d": "2025-12-16", "v": 1.57}, {"d": "2025-12-30", "v": 1.54}, {"d": "2026-01-13", "v": 1.59}, {"d": "2026-01-27", "v": 1.57}, {"d": "2026-02-10", "v": 1.6}, {"d": "2026-02-24", "v": 1.6}, {"d": "2026-03-10", "v": 1.73}, {"d": "2026-03-24", "v": 1.79}, {"d": "2026-04-07", "v": 1.85}, {"d": "2026-04-21", "v": 1.87}, {"d": "2026-05-05", "v": 1.84}, {"d": "2026-05-19", "v": 1.96}, {"d": "2026-06-02", "v": 1.87}, {"d": "2026-06-16", "v": 1.71}, {"d": "2026-06-30", "v": 1.57}, {"d": "2026-07-14", "v": 1.56}, {"d": "2026-07-28", "v": 1.61}, {"d": "2026-08-11", "v": 1.6}, {"d": "2026-08-25", "v": 1.59}, {"d": "2026-09-08", "v": 1.76}, {"d": "2026-09-22", "v": 1.71}, {"d": "2026-10-06", "v": 1.73}, {"d": "2026-10-20", "v": 1.86}, {"d": "2026-11-03", "v": 1.87}, {"d": "2026-11-17", "v": 1.86}, {"d": "2026-12-01", "v": 1.91}, {"d": "2026-12-15", "v": 1.97}, {"d": "2026-12-19", "v": 1.88}]}}, "ff": [{"date": "2026-11-23", "main_net_wan": 9009.5, "price": 4.63}, {"date": "2026-11-24", "main_net_wan": -8148.4, "price": 4.61}, {"date": "2026-11-25", "main_net_wan": 8463.3, "price": 4.63}, {"date": "2026-11-26", "main_net_wan": -2140.7, "price": 4.62}, {"date": "2026-11-27", "main_net_wan": -12470.4, "price": 4.6}, {"date": "2026-11-30", "main_net_wan": -1433.4, "price": 4.65}, {"date": "2026-12-01", "main_net_wan": -1679.4, "price": 4.76}, {"date": "2026-12-02", "main_net_wan": -1495.4, "price": 4.64}, {"date": "2026-12-03", "main_net_wan": -6638.7, "price": 4.69}, {"date": "2026-12-04", "main_net_wan": 2892.2, "price": 4.71}, {"date": "2026-12-07", "main_net_wan": 9152.4, "price": 4.87}, {"date": "2026-12-08", "main_net_wan": -14587.9, "price": 4.86}, {"date": "2026-12-09", "main_net_wan": 3332.8, "price": 4.88}, {"date": "2026-12-10", "main_net_wan": -1215.4, "price": 4.85}, {"date": "2026-12-11", "main_net_wan": -2612.3, "price": 4.87}, {"date": "2026-12-14", "main_net_wan": -11130.5, "price": 4.8}, {"date": "2026-12-15", "main_net_wan": -374.8, "price": 4.89}, {"date": "2026-12-16", "main_net_wan": 1147.7, "price": 4.83}, {"date": "2026-12-17", "main_net_wan": -10992.5, "price": 4.69}, {"date": "2026-12-18", "main_net_wan": -5532.4, "price": 4.67}]}};
+
+if (window.location.search.includes('export=1')) {
+  document.body.classList.add('export-mode');
+}
+
+function selectStock(code, btn) {
+  document.querySelectorAll('.stock-panel').forEach(p => p.style.display = 'none');
+  const target = document.getElementById('stock-' + code);
+  if (target) target.style.display = 'flex';
+  document.querySelectorAll('.sw-card').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function copyStockPrompt(code, btn) {
+  const ta = document.getElementById('prompt-' + code);
+  if (!ta) return;
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = '已复制！直接粘贴到 Gemini / WorkBuddy';
+    setTimeout(() => btn.textContent = old, 2500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(done);
+  } else {
+    ta.select(); document.execCommand('copy'); done();
+  }
+}
+
+function renderKlineChart(code) {
+  const host = document.getElementById('kline-chart-' + code);
+  const bars = (STOCK_DATA[code] || {}).bars || [];
+  if (!host || bars.length < 5) return;
+  const W = 620, H = 250, PL = 42, PR = 12, PT = 14, PV = 180, VB = 232;
+  const lo = Math.min(...bars.map(b => b.l));
+  const hi = Math.max(...bars.map(b => b.h));
+  const pad = (hi - lo) * 0.08 || 0.1;
+  const minP = lo - pad, maxP = hi + pad;
+  const maxV = Math.max(...bars.map(b => b.v)) || 1;
+  const xAt = i => PL + (i + 0.5) / bars.length * (W - PL - PR);
+  const yP = p => PT + (maxP - p) / (maxP - minP) * (PV - PT);
+  const bw = Math.max(1.8, (W - PL - PR) / bars.length * 0.65);
+
+  let grid = '';
+  for (let i = 0; i <= 4; i++) {
+    const p = minP + (maxP - minP) * (i / 4);
+    const y = yP(p);
+    grid += `<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="#eef2f7" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${PL-5}" y="${y+3}" text-anchor="end" font-size="9.5" fill="#94a3b8">${p.toFixed(2)}</text>`;
+  }
+
+  let candles = '', vols = '';
+  bars.forEach((b, i) => {
+    const x = xAt(i), isUp = b.c >= b.o, col = isUp ? '#dc2626' : '#16a34a';
+    const yo = yP(b.o), yc = yP(b.c), yh = yP(b.h), yl = yP(b.l);
+    candles += `<line x1="${x}" y1="${yh}" x2="${x}" y2="${yl}" stroke="${col}" stroke-width="1"/>`;
+    candles += `<rect x="${x-bw/2}" y="${Math.min(yo,yc)}" width="${bw}" height="${Math.max(1.2, Math.abs(yo-yc))}" fill="${col}"/>`;
+    const vh = (b.v / maxV) * (VB - PV - 8);
+    vols += `<rect x="${x-bw/2}" y="${VB - vh}" width="${bw}" height="${vh}" fill="${col}" opacity="0.45"/>`;
+  });
+
+  const maPath = (key, color) => {
+    let d = '';
+    bars.forEach((b, i) => {
+      if (b[key] == null) return;
+      d += (d ? ' L ' : 'M ') + xAt(i).toFixed(1) + ' ' + yP(b[key]).toFixed(1);
+    });
+    return d ? `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.35"/>` : '';
+  };
+
+  const dateLabels = [0, Math.floor(bars.length/2), bars.length-1].map(i =>
+    `<text x="${xAt(i)}" y="${H-3}" text-anchor="${i===0?'start':(i===bars.length-1?'end':'middle')}" font-size="9.5" fill="#94a3b8">${bars[i].d}</text>`
+  ).join('');
+
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+    ${grid}
+    <line x1="${PL}" y1="${PV}" x2="${W-PR}" y2="${PV}" stroke="#e2e8f0" stroke-width="1"/>
+    ${candles}${vols}
+    ${maPath('m5', '#2563eb')}${maPath('m20', '#d97706')}${maPath('m60', '#7c3aed')}
+    ${dateLabels}
+    <line id="kl-cx-${code}" y1="${PT}" y2="${VB}" stroke="#64748b" stroke-dasharray="3,2" visibility="hidden"/>
+  </svg><div class="chart-tip" id="kl-tip-${code}"></div>`;
+
+  const svg = host.querySelector('svg');
+  const tip = document.getElementById('kl-tip-' + code);
+  const cx = document.getElementById('kl-cx-' + code);
+  svg.addEventListener('mousemove', e => {
+    const rect = svg.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) / rect.width * W;
+    const idx = Math.max(0, Math.min(bars.length - 1, Math.floor((mx - PL) / (W - PL - PR) * bars.length)));
+    const b = bars[idx];
+    cx.setAttribute('x1', xAt(idx)); cx.setAttribute('x2', xAt(idx)); cx.setAttribute('visibility', 'visible');
+    tip.style.display = 'block';
+    tip.innerHTML = `<b>${b.d}</b><br>开 ${b.o} 高 ${b.h}<br>低 ${b.l} 收 ${b.c}<br>MA20: ${b.m20 ?? '—'}`;
+    const leftPct = (xAt(idx) / W) * 100;
+    tip.style.left = leftPct > 68 ? `calc(${leftPct}% - 135px)` : `calc(${leftPct}% + 10px)`;
+    tip.style.top = '12px';
+  });
+  svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; cx.setAttribute('visibility', 'hidden'); });
+}
+
+function renderValChart(code, mode) {
+  const info = ((STOCK_DATA[code] || {}).val || {})[mode];
+  const host = document.getElementById('val-chart-' + code);
+  const gauge = document.getElementById('val-gauge-' + code);
+  const sub = document.getElementById('val-sub-' + code);
+  if (!host || !info || !info.series || info.series.length < 3) {
+    if (host) host.innerHTML = '<div class="empty-tip">暂无足够历史估值序列</div>';
+    return;
+  }
+  const pos = info.pct == null ? 50 : Math.max(1.5, Math.min(98.5, info.pct));
+  if (gauge) {
+    gauge.innerHTML = `<div class="gauge-wrap">
+      <span class="gauge-val">${info.current}</span>
+      <div class="gauge-track"><div class="seg seg-1"></div><div class="seg seg-2"></div><div class="seg seg-3"></div><div class="seg seg-4"></div><div class="gauge-needle" style="left:${pos}%"></div></div>
+      <span class="gauge-pct">${info.pct}%</span>
+    </div><span class="vg-meta">中位 ${info.p50} · 区间 ${info.min}~${info.max}</span>`;
+  }
+  if (sub) sub.textContent = `${info.start_date} ~ ${info.end_date} (${info.samples}日)`;
+
+  const ser = info.series;
+  const W = 480, H = 205, PL = 38, PR = 62, PT = 14, PB = 24;
+  const ys = ser.map(p => p.v).concat([info.p20, info.p50, info.p80]);
+  const minY = Math.min(...ys) * 0.94, maxY = Math.max(...ys) * 1.05;
+  const xAt = i => PL + i / (ser.length - 1) * (W - PL - PR);
+  const yAt = v => PT + (maxY - v) / (maxY - minY) * (H - PT - PB);
+
+  const path = ser.map((p, i) => `${i===0?'M':'L'} ${xAt(i).toFixed(1)} ${yAt(p.v).toFixed(1)}`).join(' ');
+  const area = path + ` L ${xAt(ser.length-1).toFixed(1)} ${H-PB} L ${xAt(0).toFixed(1)} ${H-PB} Z`;
+  const last = ser[ser.length - 1];
+
+  const bandLine = (v, label, col) => {
+    const y = yAt(v);
+    return `<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="${col}" stroke-dasharray="4,3" stroke-width="1"/>
+            <text x="${PL-4}" y="${y+3}" text-anchor="end" font-size="9" fill="${col}">${v}</text>
+            <text x="${W-PR+5}" y="${y+3}" text-anchor="start" font-size="8.8" font-weight="600" fill="${col}">${label}</text>`;
+  };
+
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+    <defs><linearGradient id="vg-${code}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.02"/></linearGradient></defs>
+    ${bandLine(info.p80, 'P80高估线', '#dc2626')}
+    ${bandLine(info.p50, 'P50中位', '#d97706')}
+    ${bandLine(info.p20, 'P20低估线', '#16a34a')}
+    <path d="${area}" fill="url(#vg-${code})"/>
+    <path d="${path}" fill="none" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="${xAt(ser.length-1)}" cy="${yAt(last.v)}" r="4" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+    <text x="${PL}" y="${H-6}" font-size="9.5" fill="#94a3b8">${ser[0].d}</text>
+    <text x="${W-PR}" y="${H-6}" text-anchor="end" font-size="9.5" fill="#94a3b8">${last.d}</text>
+  </svg>`;
+}
+
+function switchValChart(code, mode, btn) {
+  btn.parentElement.querySelectorAll('.mt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderValChart(code, mode);
+}
+
+function renderFundFlowChart(code) {
+  const host = document.getElementById('ff-chart-' + code);
+  const ser = (STOCK_DATA[code] || {}).ff || [];
+  if (!host || ser.length < 2) return;
+  const W = 320, H = 96, PT = 8, PB = 16;
+  const maxAbs = Math.max(...ser.map(x => Math.abs(x.main_net_wan)), 1);
+  const midY = PT + (H - PT - PB) / 2;
+  const halfH = (H - PT - PB) / 2 - 2;
+  const step = (W - 8) / ser.length;
+  const bw = Math.max(4, step * 0.65);
+
+  const bars = ser.map((x, i) => {
+    const v = x.main_net_wan;
+    const h = Math.max(1.5, Math.abs(v) / maxAbs * halfH);
+    const y = v >= 0 ? midY - h : midY;
+    const col = v >= 0 ? '#ef4444' : '#16a34a';
+    return `<rect x="${4 + i*step + (step-bw)/2}" y="${y}" width="${bw}" height="${h}" fill="${col}" rx="1.5"><title>${x.date}: ${v>0?'+':''}${v}万</title></rect>`;
+  }).join('');
+
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+    <line x1="2" y1="${midY}" x2="${W-2}" y2="${midY}" stroke="#cbd5e1" stroke-width="1"/>
+    ${bars}
+    <text x="4" y="${H-3}" font-size="8.5" fill="#94a3b8">${ser[0].date.slice(5)}</text>
+    <text x="${W-4}" y="${H-3}" text-anchor="end" font-size="8.5" fill="#94a3b8">${ser[ser.length-1].date.slice(5)}</text>
+  </svg>`;
+}
+
+Object.keys(STOCK_DATA).forEach(code => {
+  renderKlineChart(code);
+  renderValChart(code, 'pe');
+  renderFundFlowChart(code);
+});
+</script>
+</body>
+</html>

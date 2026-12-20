@@ -1,0 +1,47 @@
+name: Daily A-Share Stock Tracker Auto Update
+
+on:
+  schedule:
+    # 北京时间每个交易日（周一至周五）17:30 自动运行（UTC 09:30）
+    - cron: "30 9 * * 1-5"
+  # 支持随时在 GitHub 网页点 "Run workflow" 手动触发
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-daily-stocks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Fetch daily stock data and generate dashboard
+        run: |
+          python fetch_stocks.py
+          python generate_stocks_report.py
+
+      - name: Commit and push updated stock dashboard
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/stocks_daily_data.json data/stocks_history.csv data/stocks_val_cache/ docs/stocks.html output/stocks_latest_prompt.md
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            DATE_STR=$(date -u -d "+8 hours" +"%Y-%m-%d")
+            git commit -m "chore: update daily stock tracker (${DATE_STR})"
+            git push
+          fi
