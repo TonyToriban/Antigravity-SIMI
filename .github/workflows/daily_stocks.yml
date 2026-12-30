@@ -4,8 +4,17 @@ on:
   schedule:
     # 北京时间每个交易日（周一至周五）17:30 自动运行（UTC 09:30）
     - cron: "30 9 * * 1-5"
-  # 支持随时在 GitHub 网页点 "Run workflow" 手动触发
   workflow_dispatch:
+    inputs:
+      force_full:
+        description: "忽略5天低频缓存，强制全量重拉财报/分红/5Y估值"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: repo-data-push
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -15,10 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
           cache: "pip"
@@ -30,18 +39,41 @@ jobs:
 
       - name: Fetch daily stock data and generate dashboard
         run: |
-          python fetch_stocks.py
+          ARGS=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            ARGS="--skip-if-unchanged"
+          elif [ "${{ inputs.force_full }}" = "true" ]; then
+            ARGS="--force-full"
+          fi
+          python fetch_stocks.py $ARGS
           python generate_stocks_report.py
 
       - name: Commit and push updated stock dashboard
+        id: commit_step
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add data/stocks_daily_data.json data/stocks_history.csv data/stocks_val_cache/ docs/stocks.html output/stocks_latest_prompt.md
           if git diff --staged --quiet; then
-            echo "No changes to commit."
+            echo "No changes to commit (holiday or unchanged)."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             DATE_STR=$(date -u -d "+8 hours" +"%Y-%m-%d")
             git commit -m "chore: update daily stock tracker (${DATE_STR})"
+            git pull --rebase --autostash origin main
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Send optional notification (if Secrets configured)
+        if: steps.commit_step.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_SMTP: ${{ secrets.EMAIL_SMTP }}
+          EMAIL_PORT: ${{ secrets.EMAIL_PORT }}
+        run: python notify.py daily

@@ -1,21 +1,137 @@
 {
-  "generated_at": "2026-12-30 18:15:15",
+  "generated_at": "2026-12-30 20:51:20",
   "timezone": "Asia/Shanghai (北京时间)",
   "data_date": "2026-12-30",
   "sw_date": "2026-12-25",
   "stock_count": 7,
+  "has_new_market_data": false,
+  "anomalies": [
+    {
+      "id": "a_003816",
+      "name": "中国广核",
+      "market": "a",
+      "level": "warn",
+      "text": "评分单日明显回落 -7.9（62.2 → 54.3）"
+    },
+    {
+      "id": "a_003816",
+      "name": "中国广核",
+      "market": "a",
+      "level": "danger",
+      "text": "5年PE高估预警：93.8% ≥ 85%"
+    },
+    {
+      "id": "a_003816",
+      "name": "中国广核",
+      "market": "a",
+      "level": "warn",
+      "text": "新重点动态(12-28)：关于“广核转债”即将停止转股暨赎回前最后半个交易日的"
+    },
+    {
+      "id": "hk_00696",
+      "name": "中国民航信息网络",
+      "market": "hk",
+      "level": "warn",
+      "text": "均线形态切换：偏弱调整 → 空头排列"
+    },
+    {
+      "id": "hk_00696",
+      "name": "中国民航信息网络",
+      "market": "hk",
+      "level": "ok",
+      "text": "5年PE低估预警：11.5% ≤ 20%"
+    },
+    {
+      "id": "hk_02669",
+      "name": "中海物业",
+      "market": "hk",
+      "level": "ok",
+      "text": "5年PE低估预警：9.3% ≤ 20%"
+    },
+    {
+      "id": "hk_02669",
+      "name": "中海物业",
+      "market": "hk",
+      "level": "warn",
+      "text": "新重点动态(12-29)：中海物业突破60日新高，市盈率7.54倍股息率5.8"
+    },
+    {
+      "id": "a_603596",
+      "name": "伯特利",
+      "market": "a",
+      "level": "warn",
+      "text": "技术信号：MACD 刚刚死叉"
+    },
+    {
+      "id": "a_603596",
+      "name": "伯特利",
+      "market": "a",
+      "level": "ok",
+      "text": "5年PE低估预警：5.6% ≤ 20%"
+    },
+    {
+      "id": "a_603596",
+      "name": "伯特利",
+      "market": "a",
+      "level": "warn",
+      "text": "新重点动态(12-30)：伯特利关于收购浙江万达汽车方向机有限公司20%股权暨"
+    },
+    {
+      "id": "a_600143",
+      "name": "金发科技",
+      "market": "a",
+      "level": "warn",
+      "text": "评分单日明显回落 -7.9（59.7 → 51.8）"
+    },
+    {
+      "id": "a_600143",
+      "name": "金发科技",
+      "market": "a",
+      "level": "warn",
+      "text": "技术信号：MACD 刚刚死叉"
+    },
+    {
+      "id": "a_600875",
+      "name": "东方电气",
+      "market": "a",
+      "level": "ok",
+      "text": "5年PE低估预警：18.2% ≤ 20%"
+    },
+    {
+      "id": "a_300866",
+      "name": "安克创新",
+      "market": "a",
+      "level": "ok",
+      "text": "评分单日大幅上升 +6.0（69.6 → 75.6）"
+    },
+    {
+      "id": "a_300866",
+      "name": "安克创新",
+      "market": "a",
+      "level": "warn",
+      "text": "技术信号：MACD 刚刚死叉"
+    }
+  ],
   "stocks": [
     {
       "id": "a_003816",
       "code": "003816",
       "market": "a",
+      "style": "dividend",
       "tags": [
         "核电龙头",
         "红利防御",
-        "央企",
-        "A+H"
+        "央企"
       ],
+      "alerts": {
+        "buy_price": null,
+        "sell_price": null,
+        "buy_pe_pct": 20,
+        "sell_pe_pct": 85
+      },
       "note": "重点跟踪：机组投产节奏与利用小时、核电电价政策、广核转债提前赎回/转股进展、A/H溢价率及股息率安全边际",
+      "is_delayed": false,
+      "delay_reason": "",
       "quote": {
         "code": "003816",
         "market": "a",
@@ -51,9 +167,9 @@
           "hk_price_hkd": 3.5,
           "hk_change_pct": 3.86,
           "hk_pe_ttm": 16.61,
-          "hkdcny": 0.8493,
-          "hk_price_cny": 2.973,
-          "ah_premium_pct": 64.51
+          "hkdcny": 0.8492,
+          "hk_price_cny": 2.972,
+          "ah_premium_pct": 64.52
         }
       },
       "tech": {
@@ -3081,34 +3197,44 @@
         }
       ],
       "score": {
-        "total": 62.0,
-        "verdict": "中性持有/观察",
-        "verdict_key": "neutral",
+        "total": 54.3,
+        "raw_total": 54.3,
+        "raw_max": 100.0,
+        "normalized": false,
+        "style": "dividend",
+        "style_label": "红利防御",
+        "verdict": "谨慎观望",
+        "verdict_key": "caution",
         "breakdown": [
           {
             "label": "估值安全垫",
-            "score": 7.7,
-            "max": 30
+            "score": 4.7,
+            "max": 36.0,
+            "available": true
           },
           {
             "label": "趋势与技术",
-            "score": 22.5,
-            "max": 25
+            "score": 16.2,
+            "max": 18.0,
+            "available": true
           },
           {
             "label": "基本面与质量",
-            "score": 18.0,
-            "max": 20
+            "score": 20.9,
+            "max": 24.0,
+            "available": true
           },
           {
             "label": "主力资金流",
-            "score": 6.5,
-            "max": 15
+            "score": 5.2,
+            "max": 12.0,
+            "available": true
           },
           {
             "label": "行业位置",
             "score": 7.3,
-            "max": 10
+            "max": 10.0,
+            "available": true
           }
         ],
         "highlights": [
@@ -3122,6 +3248,28 @@
           "近5年估值综合分位偏高（约 95%），追高安全垫偏薄",
           "A股较H股溢价 64.5%（港股 3.5 HKD）",
           "资产负债率 68.1%（重资产行业关注利率变化）"
+        ]
+      },
+      "delta": {
+        "score_delta": -7.9,
+        "pe_pct_delta": 1.2,
+        "prev_ma_align": "偏多震荡",
+        "anomalies": [
+          {
+            "kind": "score_down",
+            "level": "warn",
+            "text": "评分单日明显回落 -7.9（62.2 → 54.3）"
+          },
+          {
+            "kind": "val_high",
+            "level": "danger",
+            "text": "5年PE高估预警：93.8% ≥ 85%"
+          },
+          {
+            "kind": "new_ann",
+            "level": "warn",
+            "text": "新重点动态(12-28)：关于“广核转债”即将停止转股暨赎回前最后半个交易日的"
+          }
         ]
       },
       "history_snapshots": [
@@ -3141,8 +3289,8 @@
           "sum_5d_wan": -480.9,
           "profit_ratio_pct": 95.6,
           "ma_align": "偏多震荡",
-          "score": 62.0,
-          "verdict": "中性持有/观察",
+          "score": 54.3,
+          "verdict": "谨慎观望",
           "market": "a"
         },
         {
@@ -3311,13 +3459,21 @@
       "id": "hk_00696",
       "code": "00696",
       "market": "hk",
+      "style": "dividend",
       "tags": [
-        "港股",
         "民航IT垄断",
         "央企",
         "低估值"
       ],
+      "alerts": {
+        "buy_price": null,
+        "sell_price": null,
+        "buy_pe_pct": 20,
+        "sell_pe_pct": 80
+      },
       "note": "重点跟踪：民航客运量与国际航线恢复率、订座量增速、系统集成结算及现金分红率提升空间",
+      "is_delayed": false,
+      "delay_reason": "",
       "quote": {
         "code": "00696",
         "market": "hk",
@@ -6039,7 +6195,7 @@
           "date": "2026-12-30",
           "inst": "市场透视",
           "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261230163146a6a74e4f&s=b",
-          "is_key": true
+          "is_key": false
         },
         {
           "title": "中国民航信息网络12月30日收涨0.77% 主力资金逆市抛售",
@@ -6053,7 +6209,7 @@
           "date": "2026-12-29",
           "inst": "市场透视",
           "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN202612291635179513c0cd&s=b",
-          "is_key": true
+          "is_key": false
         },
         {
           "title": "中国民航信息网络12月29日收涨0.17% 主力资金逆市抛售",
@@ -6067,7 +6223,7 @@
           "date": "2026-12-28",
           "inst": "市场透视",
           "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN2026122816314395120c58&s=b",
-          "is_key": true
+          "is_key": false
         },
         {
           "title": "中国民航信息网络12月28日主力净流出52.5万元 散户资金买入",
@@ -6088,38 +6244,48 @@
           "date": "2026-12-24",
           "inst": "市场透视",
           "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261224163127a69eeef6&s=b",
-          "is_key": true
+          "is_key": false
         }
       ],
       "score": {
-        "total": 69.6,
-        "verdict": "中性持有/观察",
-        "verdict_key": "neutral",
+        "total": 75.3,
+        "raw_total": 66.3,
+        "raw_max": 88.0,
+        "normalized": true,
+        "style": "dividend",
+        "style_label": "红利防御",
+        "verdict": "偏强关注",
+        "verdict_key": "strong",
         "breakdown": [
           {
             "label": "估值安全垫",
-            "score": 25.9,
-            "max": 30
+            "score": 30.6,
+            "max": 36.0,
+            "available": true
           },
           {
             "label": "趋势与技术",
-            "score": 12.5,
-            "max": 25
+            "score": 9.0,
+            "max": 18.0,
+            "available": true
           },
           {
             "label": "基本面与质量",
-            "score": 16.5,
-            "max": 20
+            "score": 19.5,
+            "max": 24.0,
+            "available": true
           },
           {
             "label": "主力资金流",
-            "score": 7.5,
-            "max": 15
+            "score": 0.0,
+            "max": 12.0,
+            "available": false
           },
           {
             "label": "行业位置",
             "score": 7.2,
-            "max": 10
+            "max": 10.0,
+            "available": true
           }
         ],
         "highlights": [
@@ -6128,8 +6294,24 @@
           "近5年估值综合分位处于底部区（约 9%）"
         ],
         "risks": [
-          "重点动态/公告：《每日卖空追踪 | 中国民航信息网络 12月30日卖空量成交18.2万股，》(2026-12-30)",
           "均线呈「空头排列」，短期上方均线压制明显"
+        ]
+      },
+      "delta": {
+        "score_delta": 3.5,
+        "pe_pct_delta": 0.1,
+        "prev_ma_align": "偏弱调整",
+        "anomalies": [
+          {
+            "kind": "ma_flip",
+            "level": "warn",
+            "text": "均线形态切换：偏弱调整 → 空头排列"
+          },
+          {
+            "kind": "val_low",
+            "level": "ok",
+            "text": "5年PE低估预警：11.5% ≤ 20%"
+          }
         ]
       },
       "history_snapshots": [
@@ -6149,8 +6331,8 @@
           "sum_5d_wan": null,
           "profit_ratio_pct": 63.9,
           "ma_align": "空头排列",
-          "score": 69.6,
-          "verdict": "中性持有/观察",
+          "score": 75.3,
+          "verdict": "偏强关注",
           "market": "hk"
         },
         {
@@ -6299,13 +6481,21 @@
       "id": "hk_02669",
       "code": "02669",
       "market": "hk",
+      "style": "dividend",
       "tags": [
-        "港股",
         "央企物管",
-        "现金流",
+        "高股息",
         "低估值"
       ],
+      "alerts": {
+        "buy_price": null,
+        "sell_price": null,
+        "buy_pe_pct": 20,
+        "sell_pe_pct": 80
+      },
       "note": "重点跟踪：在管面积与第三方外拓增速、收缴率与应收账款质量、关联地产影响及派息比例",
+      "is_delayed": false,
+      "delay_reason": "",
       "quote": {
         "code": "02669",
         "market": "hk",
@@ -9027,7 +9217,7 @@
           "date": "2026-12-30",
           "inst": "市场透视",
           "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261230163526a451f040&s=b",
-          "is_key": true
+          "is_key": false
         },
         {
           "title": "中海物业12月30日主力净流入364.7万元 散户资金抛售",
@@ -9055,7 +9245,7 @@
           "date": "2026-12-29",
           "inst": "市场透视",
           "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261229163903a4504937&s=b",
-          "is_key": true
+          "is_key": false
         },
         {
           "title": "中海物业，卖了个高价",
@@ -9080,34 +9270,44 @@
         }
       ],
       "score": {
-        "total": 78.2,
+        "total": 84.0,
+        "raw_total": 73.9,
+        "raw_max": 88.0,
+        "normalized": true,
+        "style": "dividend",
+        "style_label": "红利防御",
         "verdict": "偏强关注",
         "verdict_key": "strong",
         "breakdown": [
           {
             "label": "估值安全垫",
-            "score": 26.6,
-            "max": 30
+            "score": 33.9,
+            "max": 36.0,
+            "available": true
           },
           {
             "label": "趋势与技术",
-            "score": 21.5,
-            "max": 25
+            "score": 15.5,
+            "max": 18.0,
+            "available": true
           },
           {
             "label": "基本面与质量",
-            "score": 14.0,
-            "max": 20
+            "score": 15.9,
+            "max": 24.0,
+            "available": true
           },
           {
             "label": "主力资金流",
-            "score": 7.5,
-            "max": 15
+            "score": 0.0,
+            "max": 12.0,
+            "available": false
           },
           {
             "label": "行业位置",
             "score": 8.6,
-            "max": 10
+            "max": 10.0,
+            "available": true
           }
         ],
         "highlights": [
@@ -9117,7 +9317,24 @@
           "近5年估值综合分位处于底部区（约 8%）"
         ],
         "risks": [
-          "重点动态/公告：《每日卖空追踪 | 中海物业 12月30日卖空量成交59万股，卖空比例为6》(2026-12-30)"
+          "重点动态/公告：《中海物业突破60日新高，市盈率7.54倍股息率5.83%》(2026-12-29)"
+        ]
+      },
+      "delta": {
+        "score_delta": 2.1,
+        "pe_pct_delta": 1.9,
+        "prev_ma_align": "多头排列",
+        "anomalies": [
+          {
+            "kind": "val_low",
+            "level": "ok",
+            "text": "5年PE低估预警：9.3% ≤ 20%"
+          },
+          {
+            "kind": "new_ann",
+            "level": "warn",
+            "text": "新重点动态(12-29)：中海物业突破60日新高，市盈率7.54倍股息率5.8"
+          }
         ]
       },
       "history_snapshots": [
@@ -9137,7 +9354,7 @@
           "sum_5d_wan": null,
           "profit_ratio_pct": 98.7,
           "ma_align": "多头排列",
-          "score": 78.2,
+          "score": 84.0,
           "verdict": "偏强关注",
           "market": "hk"
         },
@@ -9287,12 +9504,21 @@
       "id": "a_603596",
       "code": "603596",
       "market": "a",
+      "style": "growth",
       "tags": [
         "线控制动",
         "汽零龙头",
         "出海成长"
       ],
+      "alerts": {
+        "buy_price": null,
+        "sell_price": null,
+        "buy_pe_pct": 20,
+        "sell_pe_pct": 80
+      },
       "note": "重点跟踪：WCBS线控制动与轻量化订单放量、海外墨西哥基地产能爬坡、下游整车降价对毛利率的传导",
+      "is_delayed": false,
+      "delay_reason": "",
       "quote": {
         "code": "603596",
         "market": "a",
@@ -10840,8 +11066,8 @@
             "chg_pct": -1.35
           },
           {
-            "name": "沪股通",
-            "chg_pct": -0.87
+            "name": "人工智能",
+            "chg_pct": -1.9
           },
           {
             "name": "标普道琼斯中国",
@@ -10860,8 +11086,8 @@
             "chg_pct": -2.48
           },
           {
-            "name": "人工智能",
-            "chg_pct": -1.9
+            "name": "沪股通",
+            "chg_pct": -0.87
           },
           {
             "name": "无人驾驶",
@@ -12349,34 +12575,44 @@
         }
       ],
       "score": {
-        "total": 73.8,
+        "total": 76.1,
+        "raw_total": 76.1,
+        "raw_max": 100.0,
+        "normalized": false,
+        "style": "growth",
+        "style_label": "成长趋势",
         "verdict": "偏强关注",
         "verdict_key": "strong",
         "breakdown": [
           {
             "label": "估值安全垫",
-            "score": 24.3,
-            "max": 30
+            "score": 21.4,
+            "max": 24.0,
+            "available": true
           },
           {
             "label": "趋势与技术",
-            "score": 19.0,
-            "max": 25
+            "score": 21.3,
+            "max": 28.0,
+            "available": true
           },
           {
             "label": "基本面与质量",
-            "score": 17.0,
-            "max": 20
+            "score": 20.4,
+            "max": 24.0,
+            "available": true
           },
           {
             "label": "主力资金流",
-            "score": 6.5,
-            "max": 15
+            "score": 6.0,
+            "max": 14.0,
+            "available": true
           },
           {
             "label": "行业位置",
             "score": 7.0,
-            "max": 10
+            "max": 10.0,
+            "available": true
           }
         ],
         "highlights": [
@@ -12388,6 +12624,28 @@
         "risks": [
           "重点动态/公告：《伯特利关于收购浙江万达汽车方向机有限公司20%股权暨关联交易的进展公告》(2026-12-30)",
           "近5日主力累计净流出 -13229 万元（连续1日净流入）"
+        ]
+      },
+      "delta": {
+        "score_delta": 3.3,
+        "pe_pct_delta": -0.1,
+        "prev_ma_align": "偏多震荡",
+        "anomalies": [
+          {
+            "kind": "macd_cross",
+            "level": "warn",
+            "text": "技术信号：MACD 刚刚死叉"
+          },
+          {
+            "kind": "val_low",
+            "level": "ok",
+            "text": "5年PE低估预警：5.6% ≤ 20%"
+          },
+          {
+            "kind": "new_ann",
+            "level": "warn",
+            "text": "新重点动态(12-30)：伯特利关于收购浙江万达汽车方向机有限公司20%股权暨"
+          }
         ]
       },
       "history_snapshots": [
@@ -12407,7 +12665,7 @@
           "sum_5d_wan": -13229.3,
           "profit_ratio_pct": 63.7,
           "ma_align": "偏多震荡",
-          "score": 73.8,
+          "score": 76.1,
           "verdict": "偏强关注",
           "market": "a"
         },
@@ -12577,12 +12835,21 @@
       "id": "a_600143",
       "code": "600143",
       "market": "a",
+      "style": "cyclical",
       "tags": [
         "改性塑料龙头",
         "新材料",
         "出海"
       ],
+      "alerts": {
+        "buy_price": null,
+        "sell_price": null,
+        "buy_pe_pct": 20,
+        "sell_pe_pct": 80
+      },
       "note": "重点跟踪：改性塑料单吨盈利与原材料价格差、绿色石化项目减亏进度、特种工程塑料及人形机器人材料应用",
+      "is_delayed": false,
+      "delay_reason": "",
       "quote": {
         "code": "600143",
         "market": "a",
@@ -14122,6 +14389,10 @@
         ],
         "concepts": [
           {
+            "name": "锂电池概念",
+            "chg_pct": -1.18
+          },
+          {
             "name": "融资融券",
             "chg_pct": -0.99
           },
@@ -14134,20 +14405,12 @@
             "chg_pct": -0.87
           },
           {
-            "name": "储能概念",
-            "chg_pct": -1.61
-          },
-          {
             "name": "创投",
             "chg_pct": -1.6
           },
           {
             "name": "新材料",
             "chg_pct": -1.66
-          },
-          {
-            "name": "锂电池概念",
-            "chg_pct": -1.18
           },
           {
             "name": "太阳能概念",
@@ -14168,6 +14431,10 @@
           {
             "name": "医疗器械概念",
             "chg_pct": -2.0
+          },
+          {
+            "name": "病毒防治",
+            "chg_pct": -1.53
           }
         ],
         "area": "广东"
@@ -15646,34 +15913,44 @@
         }
       ],
       "score": {
-        "total": 56.6,
+        "total": 51.8,
+        "raw_total": 51.8,
+        "raw_max": 100.0,
+        "normalized": false,
+        "style": "cyclical",
+        "style_label": "周期装备",
         "verdict": "谨慎观望",
         "verdict_key": "caution",
         "breakdown": [
           {
             "label": "估值安全垫",
-            "score": 19.0,
-            "max": 30
+            "score": 16.3,
+            "max": 30.0,
+            "available": true
           },
           {
             "label": "趋势与技术",
-            "score": 14.5,
-            "max": 25
+            "score": 13.9,
+            "max": 24.0,
+            "available": true
           },
           {
             "label": "基本面与质量",
-            "score": 13.0,
-            "max": 20
+            "score": 8.5,
+            "max": 18.0,
+            "available": true
           },
           {
             "label": "主力资金流",
-            "score": 2.0,
-            "max": 15
+            "score": 1.7,
+            "max": 14.0,
+            "available": true
           },
           {
             "label": "行业位置",
-            "score": 8.1,
-            "max": 10
+            "score": 11.4,
+            "max": 14.0,
+            "available": true
           }
         ],
         "highlights": [],
@@ -15683,6 +15960,23 @@
           "股价低于120日筹码平均成本 (¥13.059)，上方套牢盘待消化",
           "近5日主力累计净流出 -6776 万元（连续9日净流出）",
           "最新 2026Q3 归母净利润同比 -20.1%，关注盈利拐点"
+        ]
+      },
+      "delta": {
+        "score_delta": -7.9,
+        "pe_pct_delta": -0.4,
+        "prev_ma_align": "偏弱调整",
+        "anomalies": [
+          {
+            "kind": "score_down",
+            "level": "warn",
+            "text": "评分单日明显回落 -7.9（59.7 → 51.8）"
+          },
+          {
+            "kind": "macd_cross",
+            "level": "warn",
+            "text": "技术信号：MACD 刚刚死叉"
+          }
         ]
       },
       "history_snapshots": [
@@ -15702,7 +15996,7 @@
           "sum_5d_wan": -6776.3,
           "profit_ratio_pct": 9.2,
           "ma_align": "偏弱调整",
-          "score": 56.6,
+          "score": 51.8,
           "verdict": "谨慎观望",
           "market": "a"
         },
@@ -15872,13 +16166,21 @@
       "id": "a_600875",
       "code": "600875",
       "market": "a",
+      "style": "cyclical",
       "tags": [
         "能源装备",
         "水电/火电/核电",
-        "央企",
-        "A+H"
+        "央企"
       ],
+      "alerts": {
+        "buy_price": null,
+        "sell_price": null,
+        "buy_pe_pct": 20,
+        "sell_pe_pct": 80
+      },
       "note": "重点跟踪：新增订单与在手订单结构（核电/水电/抽蓄/燃气轮机）、毛利率修复节奏及A/H溢价变化",
+      "is_delayed": false,
+      "delay_reason": "",
       "quote": {
         "code": "600875",
         "market": "a",
@@ -15914,9 +16216,9 @@
           "hk_price_hkd": 14.37,
           "hk_change_pct": -0.35,
           "hk_pe_ttm": 11.72,
-          "hkdcny": 0.8493,
-          "hk_price_cny": 12.204,
-          "ah_premium_pct": 63.22
+          "hkdcny": 0.8492,
+          "hk_price_cny": 12.203,
+          "ah_premium_pct": 63.24
         }
       },
       "tech": {
@@ -18936,34 +19238,44 @@
         }
       ],
       "score": {
-        "total": 64.2,
+        "total": 62.7,
+        "raw_total": 62.7,
+        "raw_max": 100.0,
+        "normalized": false,
+        "style": "cyclical",
+        "style_label": "周期装备",
         "verdict": "中性持有/观察",
         "verdict_key": "neutral",
         "breakdown": [
           {
             "label": "估值安全垫",
-            "score": 23.0,
-            "max": 30
+            "score": 21.1,
+            "max": 30.0,
+            "available": true
           },
           {
             "label": "趋势与技术",
-            "score": 16.0,
-            "max": 25
+            "score": 15.4,
+            "max": 24.0,
+            "available": true
           },
           {
             "label": "基本面与质量",
-            "score": 15.0,
-            "max": 20
+            "score": 13.0,
+            "max": 18.0,
+            "available": true
           },
           {
             "label": "主力资金流",
-            "score": 2.0,
-            "max": 15
+            "score": 1.7,
+            "max": 14.0,
+            "available": true
           },
           {
             "label": "行业位置",
-            "score": 8.2,
-            "max": 10
+            "score": 11.5,
+            "max": 14.0,
+            "available": true
           }
         ],
         "highlights": [
@@ -18975,6 +19287,18 @@
           "股价低于120日筹码平均成本 (¥23.449)，上方套牢盘待消化",
           "近5日主力累计净流出 -11748 万元（连续7日净流出）",
           "A股较H股溢价 63.2%（港股 14.37 HKD）"
+        ]
+      },
+      "delta": {
+        "score_delta": -1.5,
+        "pe_pct_delta": 0.4,
+        "prev_ma_align": "空头排列",
+        "anomalies": [
+          {
+            "kind": "val_low",
+            "level": "ok",
+            "text": "5年PE低估预警：18.2% ≤ 20%"
+          }
         ]
       },
       "history_snapshots": [
@@ -18994,7 +19318,7 @@
           "sum_5d_wan": -11748.2,
           "profit_ratio_pct": 4.6,
           "ma_align": "空头排列",
-          "score": 64.2,
+          "score": 62.7,
           "verdict": "中性持有/观察",
           "market": "a"
         },
@@ -19164,12 +19488,21 @@
       "id": "a_300866",
       "code": "300866",
       "market": "a",
+      "style": "growth",
       "tags": [
         "消费电子出海",
         "品牌龙头",
         "成长"
       ],
+      "alerts": {
+        "buy_price": null,
+        "sell_price": null,
+        "buy_pe_pct": 20,
+        "sell_pe_pct": 80
+      },
       "note": "重点跟踪：充电/储能/智能安防三大品类增速、关税与海运成本扰动、亚马逊及独立站渠道费率与毛利率变化",
+      "is_delayed": false,
+      "delay_reason": "",
       "quote": {
         "code": "300866",
         "market": "a",
@@ -22112,7 +22445,64 @@
           "desc": "10派8元(含税)"
         }
       ],
-      "reports": [],
+      "reports": [
+        {
+          "title": "安克创新(300866)深度研究：充电储能筑牢基本盘 AI赋能打开全场景增长天花板",
+          "type": "创业板",
+          "date": "2026-12-29",
+          "inst": "太平洋证券股份有限公司",
+          "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/851912228450/index.phtml"
+        },
+        {
+          "title": "安克创新(300866)：中国首店开业 看好国内增长前景",
+          "type": "创业板",
+          "date": "2026-12-21",
+          "inst": "华创证券有限责任公司",
+          "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/851169485723/index.phtml"
+        },
+        {
+          "title": "安克创新(300866)：26Q3稳健增长 品牌归一创新驱动",
+          "type": "创业板",
+          "date": "2026-12-16",
+          "inst": "浙商证券股份有限公司",
+          "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/850752124713/index.phtml"
+        },
+        {
+          "title": "安克创新(300866)业务线深度拆解(二)：储能&阳台光储",
+          "type": "创业板",
+          "date": "2026-12-04",
+          "inst": "东吴证券股份有限公司",
+          "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849716522829/index.phtml"
+        },
+        {
+          "title": "安克创新(300866)：Q3扣非净利增长61% 势能依旧强劲",
+          "type": "创业板",
+          "date": "2026-11-16",
+          "inst": "东方证券股份有限公司",
+          "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/848164539280/index.phtml"
+        },
+        {
+          "title": "安克创新(300866)：非经扰动表观利润 扣非同比实现高增",
+          "type": "创业板",
+          "date": "2026-11-11",
+          "inst": "天风证券股份有限公司",
+          "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847725426096/index.phtml"
+        },
+        {
+          "title": "安克创新(300866)：主业盈利能力持续改善 渠道结构优化与新品类拓展驱动长期成长",
+          "type": "创业板",
+          "date": "2026-11-10",
+          "inst": "华福证券股份有限公司",
+          "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847645279753/index.phtml"
+        },
+        {
+          "title": "安克创新(300866)26Q3点评：经营生态稳健",
+          "type": "创业板",
+          "date": "2026-11-08",
+          "inst": "华安证券股份有限公司",
+          "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847489457580/index.phtml"
+        }
+      ],
       "announcements": [
         {
           "title": "北京市海问律师事务所关于安克创新科技股份有限公司2026年第四次临时股东会的法律意见书",
@@ -22176,34 +22566,44 @@
         }
       ],
       "score": {
-        "total": 74.3,
+        "total": 75.6,
+        "raw_total": 75.6,
+        "raw_max": 100.0,
+        "normalized": false,
+        "style": "growth",
+        "style_label": "成长趋势",
         "verdict": "偏强关注",
         "verdict_key": "strong",
         "breakdown": [
           {
             "label": "估值安全垫",
-            "score": 17.2,
-            "max": 30
+            "score": 13.1,
+            "max": 24.0,
+            "available": true
           },
           {
             "label": "趋势与技术",
-            "score": 21.5,
-            "max": 25
+            "score": 24.1,
+            "max": 28.0,
+            "available": true
           },
           {
             "label": "基本面与质量",
-            "score": 17.0,
-            "max": 20
+            "score": 20.4,
+            "max": 24.0,
+            "available": true
           },
           {
             "label": "主力资金流",
-            "score": 11.0,
-            "max": 15
+            "score": 10.4,
+            "max": 14.0,
+            "available": true
           },
           {
             "label": "行业位置",
             "score": 7.6,
-            "max": 10
+            "max": 10.0,
+            "available": true
           }
         ],
         "highlights": [
@@ -22214,6 +22614,23 @@
         ],
         "risks": [
           "重点动态/公告：《中国国际金融股份有限公司关于安克创新科技股份有限公司收购控股子公司少数股》(2026-12-05)"
+        ]
+      },
+      "delta": {
+        "score_delta": 6.0,
+        "pe_pct_delta": 4.1,
+        "prev_ma_align": "多头排列",
+        "anomalies": [
+          {
+            "kind": "score_up",
+            "level": "ok",
+            "text": "评分单日大幅上升 +6.0（69.6 → 75.6）"
+          },
+          {
+            "kind": "macd_cross",
+            "level": "warn",
+            "text": "技术信号：MACD 刚刚死叉"
+          }
         ]
       },
       "history_snapshots": [
@@ -22233,7 +22650,7 @@
           "sum_5d_wan": 321.1,
           "profit_ratio_pct": 88.3,
           "ma_align": "多头排列",
-          "score": 74.3,
+          "score": 75.6,
           "verdict": "偏强关注",
           "market": "a"
         },

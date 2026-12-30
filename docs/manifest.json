@@ -1,0 +1,20 @@
+{
+  "name": "A股复盘监控台 · Antigravity-SIMI",
+  "short_name": "A股复盘",
+  "start_url": "./stocks.html",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -2,10 +2,13 @@ name: Weekly A-Share Friday Review Auto Update
 
 on:
   schedule:
-    # 北京时间每周五 19:30 自动运行（UTC 周五 11:30）
-    - cron: "30 11 * * 5"
-  # 支持随时在 GitHub 网页点 "Run workflow" 手动触发
+    # 北京时间每周六 09:00 自动运行（UTC 周六 01:00），确保申万与蛋卷双源均已结算周五收盘
+    - cron: "0 1 * * 6"
   workflow_dispatch:
+
+concurrency:
+  group: repo-data-push
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -15,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
           cache: "pip"
@@ -28,20 +31,39 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Fetch latest A-share data and generate Friday review site
+      - name: Fetch weekly industry data, generate report, and sync stocks linkage
         run: |
           python fetch_data.py
           python generate_report.py
+          python fetch_stocks.py --refresh-industry-only
+          python generate_stocks_report.py
 
-      - name: Commit and push updated site & archive
+      - name: Commit and push updated weekly site & synced stocks
+        id: commit_step
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/sw_l1_history.csv data/latest_valuation_data.json docs/ output/latest_prompt.md
+          git add data/sw_l1_history.csv data/latest_valuation_data.json data/stocks_daily_data.json docs/ output/latest_prompt.md output/stocks_latest_prompt.md
           if git diff --staged --quiet; then
             echo "No changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             DATE_STR=$(date -u -d "+8 hours" +"%Y-%m-%d")
-            git commit -m "chore: update A-share Friday weekly review (${DATE_STR})"
+            git commit -m "chore: update A-share weekly review (${DATE_STR})"
+            git pull --rebase --autostash origin main
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Send optional weekly notification (if Secrets configured)
+        if: steps.commit_step.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_SMTP: ${{ secrets.EMAIL_SMTP }}
+          EMAIL_PORT: ${{ secrets.EMAIL_PORT }}
+        run: python notify.py weekly

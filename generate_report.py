@@ -419,6 +419,8 @@ def build_html(data: dict, archive_dates: list[str] | None = None, is_archive_pa
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="A股复盘" />
 <meta name="theme-color" content="#0f172a" />
+<link rel="manifest" href="{'../manifest.json' if is_archive_page else './manifest.json'}" />
+<link rel="apple-touch-icon" href="{'../apple-touch-icon.png' if is_archive_page else './apple-touch-icon.png'}" />
 <title>A股行业与指数估值周报 · {data_date}</title>
 <style>
   :root {{
@@ -1201,7 +1203,7 @@ def build_html(data: dict, archive_dates: list[str] | None = None, is_archive_pa
         </div>
         <div class="hero-sub">申万31个一级行业近10年估值百分位 · 流通市值历史权重演化 · 宽基与红利策略全景</div>
         <div class="hero-pills">
-          <span class="hero-pill">数据截面：{data_date}</span>
+          <span class="hero-pill">申万行业截面：{data_date}{f" · 宽基截面：{data.get('danjuan_date')}" if data.get('danjuan_date') and data.get('danjuan_date') != data_date else ""}</span>
           <span class="hero-pill">历史跨度：{data['sw_meta']['history_start']} ~ {data_date} ({data['sw_meta']['total_snapshots']}期)</span>
           <span class="hero-pill">零付费 API：申万宏源研究(AKShare) + 雪球蛋卷公开接口</span>
         </div>

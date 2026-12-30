@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-A股 & 港股自选个股每日跟踪看板 - HTML / Markdown Prompt 生成模块
-输出：
-- docs/stocks.html （含「全部自选股全景对比总表」+ 切换卡片 + 单股深度面板，零外部 CDN 依赖）
-- output/stocks_latest_prompt.md （可直接粘贴到免费 Gemini 网页版 / WorkBuddy 的全部自选股复盘底稿）
-- output/stocks_daily_YYYY-MM-DD.png （本地有 Chrome 时导出首页总览与首只个股截图）
+A股 & 港股自选个股每日跟踪看板 - 交互式网页与复盘 Prompt 生成模块
+特性：
+- 今日异动与预警雷达（评分大幅波动 / 均线切换 / MACD 金叉死叉 / 近2日重点公告 / 自定义价格与估值预警）
+- 自选股全景对比总表（支持列头点击升降序、A股/港股/低估/偏强筛选、首列固定横滑、Δ评分显示）
+- 单股深度面板（URL Hash 记忆当前标的、公平归一化风格评分、120日交互触摸K线+自定义观察价线、5年PE/PB温度带、筹码与资金流、多日轨迹趋势双轴图）
+- 移动端原生 PWA 适配（manifest + apple-touch-icon + 吸顶导航）
 """
 
 import os
+import re
 import json
 import html
-import shutil
-import subprocess
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -90,11 +90,12 @@ def build_stock_prompt(s: dict, data_date: str) -> str:
         s["valuation"], s["consensus"], s["financials"], s["score"],
     )
     sw = s.get("sw_industry") or {}
+    delta = s.get("delta") or {}
     mkt_cn = "港股" if s["market"] == "hk" else "A股"
     cs = q["currency"]
 
     lines = [
-        f"请作为我的{mkt_cn}投研分析师，基于以下真实收盘数据（数据日期：{q['quote_date']}），对【{q['name']}（{q['code']} · {mkt_cn}）】做一份深度每日复盘：",
+        f"请作为我的{mkt_cn}投研分析师，基于以下真实收盘数据（数据日期：{q['quote_date']}），对【{q['name']}（{q['code']} · {mkt_cn} · {sc.get('style_label','')}）】做一份深度每日复盘：",
         "",
         "【一、行情与区间表现】",
         f"- 收盘价：{cs}{q['price']}（当日 {fmt_signed(q['change_pct'])}），换手 {fmt(q['turnover_pct'], '%')}，成交额 {fmt(q.get('amount_yi'))}{q.get('unit_yi','亿')}，量比 {fmt(q['vol_ratio'])}",
@@ -139,14 +140,40 @@ def build_stock_prompt(s: dict, data_date: str) -> str:
     for a in s.get("announcements", [])[:4]:
         lines.append(f"- 动态({a['date']})：{a['title']}")
 
+    sd = delta.get("score_delta")
+    sd_txt = f"（较昨日 {sd:+.1f}）" if sd is not None else ""
     lines.extend([
         "",
-        f"- 本站规则评分：{sc['total']}/100（{sc['verdict']}）",
+        f"- 本站规则评分：{sc['total']}/100{sd_txt}（{sc['verdict']} · {sc.get('style_label','')}口径）",
         "",
         "请给出简洁、犀利、可跟踪的 4 段式分析（仅作投研框架推演，非投资建议）：",
         "1. 当下定价核心矛盾；2. 估值与筹码性价比；3. 关键价位与量价触发信号；4. 未来1-3个月3个核心催化或风险。",
     ])
     return "\n".join(lines)
+
+
+def render_anomaly_radar(anomalies: list[dict]) -> str:
+    if not anomalies:
+        return """
+        <div class="radar-banner radar-calm">
+          <span class="rb-badge">异动雷达</span>
+          <span class="rb-calm-txt">今日自选池整体平稳，暂无均线多空切换、MACD 新交叉或阈值预警触发。</span>
+        </div>"""
+    chips = "".join(
+        f'<button class="an-chip an-{html.escape(a["level"])}{" an-extra" if idx >= 6 else ""}" onclick="selectStockById(\'{html.escape(a["id"])}\', true)"><strong>{html.escape(a["name"])}</strong> {html.escape(a["text"])}</button>'
+        for idx, a in enumerate(anomalies)
+    )
+    extra_cnt = max(0, len(anomalies) - 6)
+    toggle_btn = f'<button class="rb-toggle" onclick="toggleRadar(this, {extra_cnt})">展开其余 {extra_cnt} 条 ▾</button>' if extra_cnt > 0 else ""
+    return f"""
+    <div class="radar-banner" id="radar-banner">
+      <div class="rb-head">
+        <span class="rb-badge">今日异动与预警</span>
+        <span class="rb-sub">共触发 <strong>{len(anomalies)}</strong> 条信号（点击直达对应个股）</span>
+        {toggle_btn}
+      </div>
+      <div class="an-list">{chips}</div>
+    </div>"""
 
 
 def render_overview_table(stocks: list[dict]) -> str:
@@ -155,61 +182,91 @@ def render_overview_table(stocks: list[dict]) -> str:
     for s in sorted_s:
         sid = s["id"]
         q, t, v, ff, sc = s["quote"], s["tech"], s["valuation"], s["fund_flow"], s["score"]
+        delta = s.get("delta") or {}
         cs = q["currency"]
         chg_c = "delta-up" if (q["change_pct"] or 0) > 0 else ("delta-down" if (q["change_pct"] or 0) < 0 else "")
         r5_c = "delta-up" if (t["ret_5d_pct"] or 0) > 0 else ("delta-down" if (t["ret_5d_pct"] or 0) < 0 else "")
         r20_c = "delta-up" if (t["ret_20d_pct"] or 0) > 0 else ("delta-down" if (t["ret_20d_pct"] or 0) < 0 else "")
         ytd_c = "delta-up" if (t["ret_ytd_pct"] or 0) > 0 else ("delta-down" if (t["ret_ytd_pct"] or 0) < 0 else "")
         ah_str = f"{q['ah_info']['ah_premium_pct']:+.1f}%" if q.get("ah_info") else "—"
-        ff5_str = fmt_wan(ff.get("sum_5d_wan")) if ff.get("available") else "—"
-        ff5_c = "delta-up" if (ff.get("available") and (ff.get("sum_5d_wan") or 0) > 0) else ("delta-down" if (ff.get("available") and (ff.get("sum_5d_wan") or 0) < 0) else "")
+        ff5_val = ff.get("sum_5d_wan") if ff.get("available") else None
+        ff5_str = fmt_wan(ff5_val) if ff5_val is not None else "—"
+        ff5_c = "delta-up" if (ff5_val is not None and ff5_val > 0) else ("delta-down" if (ff5_val is not None and ff5_val < 0) else "")
         sw = s.get("sw_industry")
         sw_str = f"{sw['name']} ({sw['primary_pct']:.0f}%)" if sw and sw.get("primary_pct") is not None else "—"
+        pe_pct = v["pe"].get("pct")
+        pb_pct = v["pb"].get("pct")
+        is_low = "1" if ((pe_pct is not None and pe_pct < 20) or (pb_pct is not None and pb_pct < 20)) else "0"
+        sd = delta.get("score_delta")
+        sd_html = ""
+        if sd is not None and abs(sd) >= 0.1:
+            sd_cls = "delta-up" if sd > 0 else "delta-down"
+            sd_html = f'<span class="sd-tag {sd_cls}">{sd:+.1f}</span>'
+        delayed_tag = '<span class="delay-tag">延迟</span>' if s.get("is_delayed") else ""
+
         rows.append(f"""
-        <tr class="ov-row" onclick="selectStockById('{sid}', true)">
+        <tr class="ov-row"
+            data-market="{s['market']}"
+            data-low="{is_low}"
+            data-score="{sc['total']}"
+            data-chg="{q['change_pct'] if q['change_pct'] is not None else -999}"
+            data-r5="{t['ret_5d_pct'] if t['ret_5d_pct'] is not None else -999}"
+            data-r20="{t['ret_20d_pct'] if t['ret_20d_pct'] is not None else -999}"
+            data-ytd="{t['ret_ytd_pct'] if t['ret_ytd_pct'] is not None else -999}"
+            data-pepct="{pe_pct if pe_pct is not None else 999}"
+            data-pbpct="{pb_pct if pb_pct is not None else 999}"
+            data-dy="{q['dividend_yield_pct'] if q['dividend_yield_pct'] is not None else -1}"
+            data-ff5="{ff5_val if ff5_val is not None else -1e9}"
+            onclick="selectStockById('{sid}', true)">
           <td class="td-left">
-            <div class="ov-name">{html.escape(q['name'])} {market_badge(s)}</div>
-            <div class="sub-tiny">{html.escape(q['symbol'].upper())} · 联动 {html.escape(sw_str)}</div>
+            <div class="ov-name">{html.escape(q['name'])} {market_badge(s)}{delayed_tag}</div>
+            <div class="sub-tiny">{html.escape(q['symbol'].upper())} · {html.escape(sc.get('style_label',''))} · {html.escape(sw_str)}</div>
           </td>
           <td><strong>{cs}{q['price']:.2f}</strong><div class="sub-tiny {chg_c}">{fmt_signed(q['change_pct'])}</div></td>
           <td class="{r5_c}">{fmt_signed(t['ret_5d_pct'], '%', 1)}</td>
           <td class="{r20_c}">{fmt_signed(t['ret_20d_pct'], '%', 1)}</td>
           <td class="{ytd_c}">{fmt_signed(t['ret_ytd_pct'], '%', 1)}</td>
-          <td><strong>{fmt(q['pe_ttm'], '', 1)}</strong><div class="sub-tiny">{status_pill(v['pe']['status_label'], v['pe']['status_key'])} {fmt(v['pe'].get('pct'), '%', 0)}</div></td>
-          <td><strong>{fmt(q['pb'], '', 2)}</strong><div class="sub-tiny">{status_pill(v['pb']['status_label'], v['pb']['status_key'])} {fmt(v['pb'].get('pct'), '%', 0)}</div></td>
+          <td><strong>{fmt(q['pe_ttm'], '', 1)}</strong><div class="sub-tiny">{status_pill(v['pe']['status_label'], v['pe']['status_key'])} {fmt(pe_pct, '%', 0)}</div></td>
+          <td><strong>{fmt(q['pb'], '', 2)}</strong><div class="sub-tiny">{status_pill(v['pb']['status_label'], v['pb']['status_key'])} {fmt(pb_pct, '%', 0)}</div></td>
           <td>{fmt(q['dividend_yield_pct'], '%', 2)}</td>
           <td>{ah_str}</td>
           <td>{html.escape(t['ma_align'])}</td>
           <td class="{ff5_c}">{ff5_str}</td>
-          <td><span class="ov-score score-bg-{sc['verdict_key']}">{sc['total']:.1f}</span><div class="sub-tiny">{html.escape(sc['verdict'])}</div></td>
+          <td><span class="ov-score score-bg-{sc['verdict_key']}">{sc['total']:.1f}</span> {sd_html}<div class="sub-tiny">{html.escape(sc['verdict'])}</div></td>
         </tr>""")
 
     return f"""
     <div class="panel-card">
       <div class="card-head">
         <div>
-          <span class="card-title">自选股全景对比总表（按综合评分排序）</span>
-          <span class="card-sub">点击任意一行直达下方深度看板 · 港股以港元计价 · 行业括号内为近10年估值分位</span>
+          <span class="card-title">自选股全景对比总表</span>
+          <span class="card-sub">点击列头自由排序 · 点击行直达详情 · 已按有效维度公平折算 100 分</span>
         </div>
-        <span class="tag-mini">共 {len(stocks)} 只（A股 {sum(1 for x in stocks if x['market']=='a')} / 港股 {sum(1 for x in stocks if x['market']=='hk')}）</span>
-        <span class="scroll-hint">左右滑动表格 →</span>
+        <div class="ov-filters">
+          <button class="flt-btn active" onclick="filterOverview('all', this)">全部({len(stocks)})</button>
+          <button class="flt-btn" onclick="filterOverview('a', this)">A股({sum(1 for x in stocks if x['market']=='a')})</button>
+          <button class="flt-btn" onclick="filterOverview('hk', this)">港股({sum(1 for x in stocks if x['market']=='hk')})</button>
+          <button class="flt-btn" onclick="filterOverview('low', this)">5Y低估</button>
+          <button class="flt-btn" onclick="filterOverview('strong', this)">偏强≥72</button>
+          <span class="scroll-hint">左右滑动 →</span>
+        </div>
       </div>
       <div class="tbl-scroll">
-        <table class="mini-table ov-table">
+        <table class="mini-table ov-table" id="overview-table">
           <thead>
             <tr>
-              <th class="td-left">标的 / 联动行业</th>
-              <th>现价 / 日涨跌</th>
-              <th>5日</th>
-              <th>20日</th>
-              <th>年内</th>
-              <th>PE (5Y分位)</th>
-              <th>PB (5Y分位)</th>
-              <th>股息率</th>
+              <th class="td-left">标的 / 风格 / 行业</th>
+              <th class="sortable-th" onclick="sortOverview('chg', this)">现价/日涨跌</th>
+              <th class="sortable-th" onclick="sortOverview('r5', this)">5日</th>
+              <th class="sortable-th" onclick="sortOverview('r20', this)">20日</th>
+              <th class="sortable-th" onclick="sortOverview('ytd', this)">年内</th>
+              <th class="sortable-th" onclick="sortOverview('pepct', this)">PE(5Y分位)</th>
+              <th class="sortable-th" onclick="sortOverview('pbpct', this)">PB(5Y分位)</th>
+              <th class="sortable-th" onclick="sortOverview('dy', this)">股息率</th>
               <th>A/H溢价</th>
               <th>均线状态</th>
-              <th>5日主力</th>
-              <th>综合评分</th>
+              <th class="sortable-th" onclick="sortOverview('ff5', this)">5日主力</th>
+              <th class="sortable-th sort-desc" onclick="sortOverview('score', this)">综合评分</th>
             </tr>
           </thead>
           <tbody>{''.join(rows)}</tbody>
@@ -224,13 +281,14 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
         s["quote"], s["tech"], s["chip"], s["fund_flow"],
         s["valuation"], s["consensus"], s["financials"], s["score"],
     )
+    delta = s.get("delta") or {}
     sw = s.get("sw_industry")
     divs, reports, anns, hist = s.get("dividends", []), s.get("reports", []), s.get("announcements", []), s.get("history_snapshots", [])
     cs = q["currency"]
     unit_yi = q.get("unit_yi", "亿")
 
     chg_cls = "delta-up" if (q["change_pct"] or 0) > 0 else ("delta-down" if (q["change_pct"] or 0) < 0 else "delta-flat")
-    tags_html = "".join(f'<span class="tag-chip">{html.escape(tg)}</span>' for tg in s.get("tags", []))
+    tags_html = "".join(f'<span class="tag-chip">{html.escape(tg)}</span>' for tg in s.get("tags", []) if tg != sc.get("style_label"))
     concepts_html = " · ".join(html.escape(x["name"]) for x in (s.get("boards", {}).get("concepts") or [])[:8])
     hk_ind_str = " · ".join(html.escape(x["name"]) for x in (s.get("boards", {}).get("industries") or [])[:3])
 
@@ -240,10 +298,21 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
         p_cls = "ah-high" if ah["ah_premium_pct"] >= 30 else "ah-normal"
         ah_html = f'<div class="ah-pill {p_cls}">港股 {ah["hk_code"]}：<strong>{ah["hk_price_hkd"]} HKD</strong> ({fmt_signed(ah["hk_change_pct"])}) · 折¥{ah["hk_price_cny"]} · A/H溢价 <strong>{ah["ah_premium_pct"]:+.1f}%</strong></div>'
 
-    bd_html = "".join(
-        f'<div class="bd-row"><span class="bd-lbl">{html.escape(b["label"])}</span><div class="bd-track"><div class="bd-fill" style="width:{b["score"]/b["max"]*100:.0f}%"></div></div><span class="bd-val">{b["score"]:.1f}/{b["max"]}</span></div>'
-        for b in sc["breakdown"]
-    )
+    delayed_banner = f'<div class="delay-banner">⚠️ 今日该股上游接口临时抖动，已自动保留上一交易日快照（{html.escape(s.get("delay_reason",""))}）</div>' if s.get("is_delayed") else ""
+
+    bd_rows = []
+    for b in sc["breakdown"]:
+        if b.get("available", True):
+            pct_w = b["score"] / max(1e-6, b["max"]) * 100
+            bd_rows.append(f'<div class="bd-row"><span class="bd-lbl">{html.escape(b["label"])}</span><div class="bd-track"><div class="bd-fill" style="width:{pct_w:.0f}%"></div></div><span class="bd-val">{b["score"]:.1f}/{b["max"]:.0f}</span></div>')
+        else:
+            bd_rows.append(f'<div class="bd-row bd-na"><span class="bd-lbl">{html.escape(b["label"])}</span><div class="bd-track"></div><span class="bd-val">未计入</span></div>')
+    bd_html = "".join(bd_rows)
+
+    norm_note = f'<div class="norm-note">口径：{html.escape(sc.get("style_label",""))} · 有效满分 {sc.get("raw_max",100):.0f} 已归一化折算 100 分</div>' if sc.get("normalized") else f'<div class="norm-note">评分风格：{html.escape(sc.get("style_label","均衡配置"))}</div>'
+    sd = delta.get("score_delta")
+    sd_badge = f'<span class="sd-hero {"delta-up" if sd>0 else "delta-down"}">较昨日 {sd:+.1f}</span>' if (sd is not None and abs(sd) >= 0.1) else ""
+
     hl_html = "".join(f'<li><span class="li-dot li-ok"></span>{html.escape(x)}</li>' for x in sc["highlights"]) or "<li>暂无明显加分信号</li>"
     rk_html = "".join(f'<li><span class="li-dot li-warn"></span>{html.escape(x)}</li>' for x in sc["risks"]) or "<li>暂无明显风险提示</li>"
 
@@ -275,9 +344,15 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
         <div class="ff-chart-box" id="ff-chart-{sid}"></div>
         <div class="ff-note">{html.escape(ff.get('summary_text') or '腾讯口径：主力 = 超大单(≥20万/6万股) + 大单')}</div>"""
     else:
-        ff_summary = f'<div class="empty-tip">{html.escape(ff.get("reason", "暂无资金流数据"))}<br><br>可重点关注上方「港股动态」中的大行持仓与卖空比例变动。</div>'
+        ff_summary = f'<div class="empty-tip">{html.escape(ff.get("reason", "暂无资金流数据"))}<br><br>评分已自动排除此项并按可用维度折算 100 分；港股资金可重点看下方大行持仓与卖空追踪。</div>'
 
     if c:
+        alerts = s.get("alerts") or {}
+        buy_p = alerts.get("buy_price")
+        sell_p = alerts.get("sell_price")
+        alert_line = (f'<div class="anchor-row"><span>自定义低吸 / 止盈线</span><strong>{cs+str(buy_p) if buy_p else "未设"} / {cs+str(sell_p) if sell_p else "未设"}</strong></div>'
+                      if (buy_p or sell_p) else
+                      f'<div class="anchor-row"><span>估值预警阈值 (PE分位)</span><strong>≤{alerts.get("buy_pe_pct","—")}% / ≥{alerts.get("sell_pe_pct","—")}%</strong></div>')
         chip_html = f"""
         <div class="chip-profit-wrap">
           <div class="chip-profit-head"><span>获利盘比例（近120日筹码估算）</span><strong class="{'delta-up' if c['profit_ratio_pct']>=50 else 'delta-down'}">{c['profit_ratio_pct']:.1f}%</strong></div>
@@ -292,10 +367,11 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
           <div class="kv-item kv-wide"><span>90% 成本区间</span><strong>{cs}{c['range_90'][0]:.3f} ~ {cs}{c['range_90'][1]:.3f}</strong></div>
         </div>
         <div class="anchor-box">
-          <div class="anchor-title">关键价位锚点（仅供复盘观察，非买卖建议）</div>
+          <div class="anchor-title">关键价位锚点与预警线（仅供复盘参考）</div>
           <div class="anchor-row"><span>20日 / 60日支撑</span><strong>{fmt(t['support_20d'], '', 3)} / {fmt(t['support_60d'], '', 3)}</strong></div>
           <div class="anchor-row"><span>MA20 / 筹码成本</span><strong>{fmt(t['ma20'], '', 3)} / {c['avg_cost']:.3f}</strong></div>
           <div class="anchor-row"><span>20日 / 52周压力</span><strong>{fmt(t['resistance_20d'], '', 3)} / {fmt(t['high_52w'], '', 3)}</strong></div>
+          {alert_line}
         </div>"""
     else:
         chip_html = '<div class="empty-tip">样本不足</div>'
@@ -354,17 +430,19 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
 
     hist_rows = "".join(
         f'<tr><td class="td-left">{html.escape(str(h["date"]))}</td><td><strong>{cs}{fmt(h.get("close"))}</strong></td><td class="{"delta-up" if (h.get("change_pct") or 0)>0 else ("delta-down" if (h.get("change_pct") or 0)<0 else "")}">{fmt_signed(h.get("change_pct"))}</td><td>{fmt(h.get("pe_ttm"))} ({fmt(h.get("pe_5y_pct"), "%", 1)})</td><td>{fmt(h.get("pb"))} ({fmt(h.get("pb_5y_pct"), "%", 1)})</td><td>{fmt(h.get("dy_pct"), "%", 2)}</td><td class="{"delta-up" if (h.get("main_net_wan") or 0)>0 else ("delta-down" if (h.get("main_net_wan") or 0)<0 else "")}">{fmt_wan(h.get("main_net_wan"))}</td><td>{fmt(h.get("profit_ratio_pct"), "%", 1)}</td><td><strong>{fmt(h.get("score"), "", 1)}</strong> · {html.escape(str(h.get("verdict") or "—"))}</td></tr>'
-        for h in hist
+        for h in hist[:15]
     )
 
     return f"""
     <section class="stock-panel" id="stock-{sid}" style="{'display:none;' if idx > 0 else ''}">
+      {delayed_banner}
       <div class="stock-hero">
         <div class="sh-left">
           <div class="sh-title-row">
             <h2 class="sh-name">{html.escape(q['name'])}</h2>
             {market_badge(s)}
             <span class="sh-code">{html.escape(q['symbol'].upper())}</span>
+            <span class="style-chip">{html.escape(sc.get('style_label','均衡配置'))}</span>
             {tags_html}
           </div>
           <div class="sh-price-row">
@@ -373,14 +451,15 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
             <span class="sh-meta">数据日 {q['quote_date']} {q['quote_time']} · 成交 {fmt(q.get('amount_yi'))}{unit_yi} · 换手 {fmt(q['turnover_pct'], '%')} · 量比 {fmt(q['vol_ratio'])}</span>
           </div>
           {ah_html}
-          {f'<div class="sh-note"><strong>跟踪要点：</strong>{html.escape(s["note"])}</div>' if s.get("note") else ''}
+          {f'<div class="sh-note"><strong>跟踪要点：</strong>{html.escape(re.sub(r"^(重点跟踪|跟踪要点)[：:]\s*", "", s["note"]))}</div>' if s.get("note") else ''}
           {f'<div class="sh-concepts"><strong>所属行业/概念：</strong>{html.escape(hk_ind_str)}{(" · " + concepts_html) if concepts_html else ""}</div>' if (hk_ind_str or concepts_html) else ''}
         </div>
         <div class="sh-right">
           <div class="score-card score-{sc['verdict_key']}">
             <div class="score-top"><span class="score-lbl">规则综合评分</span><span class="score-verdict">{html.escape(sc['verdict'])}</span></div>
-            <div class="score-num">{sc['total']:.1f}<span>/100</span></div>
+            <div class="score-num">{sc['total']:.1f}<span>/100</span> {sd_badge}</div>
             <div class="bd-list">{bd_html}</div>
+            {norm_note}
           </div>
           <button class="ai-copy-btn" onclick="copyStockPrompt('{sid}', this)">一键复制个股深度复盘 Prompt</button>
         </div>
@@ -403,7 +482,7 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
       <div class="charts-grid">
         <div class="chart-card">
           <div class="card-head">
-            <div><span class="card-title">近 120 日前复权 K 线 &amp; 均线</span><span class="card-sub">MA5(蓝) · MA20(橙) · MA60(紫)</span></div>
+            <div><span class="card-title">近 120 日前复权 K 线 &amp; 均线</span><span class="card-sub">MA5(蓝) · MA20(橙) · MA60(紫) · 支持触摸查看</span></div>
             <span class="tag-mini">{html.escape(t['ma_align'])}</span>
           </div>
           <div class="svg-host" id="kline-chart-{sid}"></div>
@@ -446,7 +525,7 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
 
       <div class="fin-grid">
         <div class="panel-card">
-          <div class="card-head"><span class="card-title">核心财报指标（近 6 期）</span><span class="card-sub">{html.escape(fin.get('source',''))} · 括号/下行为同比增速</span></div>
+          <div class="card-head"><span class="card-title">核心财报指标（近 6 期）</span><span class="card-sub">{html.escape(fin.get('source',''))} · 5天缓存 · 下行为同比</span></div>
           <div class="tbl-scroll"><table class="mini-table"><thead><tr><th class="td-left">报告期</th><th>营收(同比)</th><th>归母净利(同比)</th><th>扣非净利</th><th>经营现金流</th><th>ROE</th><th>毛利/净利</th><th>负债率</th></tr></thead><tbody>{fin_rows_html}</tbody></table></div>
         </div>
         <div class="panel-card"><div class="card-head"><span class="card-title">机构一致预期与分红记录</span></div>{cons_block}<div class="div-divider"></div>{div_block}</div>
@@ -458,7 +537,10 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
       </div>
 
       <div class="panel-card">
-        <div class="card-head"><span class="card-title">每日跟踪轨迹快照</span><span class="card-sub">每个交易日自动追加沉淀</span></div>
+        <div class="card-head">
+          <div><span class="card-title">每日跟踪轨迹趋势与快照（近 {len(hist)} 期）</span><span class="card-sub">蓝线=收盘价({cs}) · 橙线=综合评分(0-100)</span></div>
+        </div>
+        <div class="hist-chart-host" id="hist-chart-{sid}"></div>
         <div class="tbl-scroll"><table class="mini-table"><thead><tr><th class="td-left">日期</th><th>收盘价</th><th>涨跌</th><th>PE (5Y分位)</th><th>PB (5Y分位)</th><th>股息率</th><th>当日主力</th><th>获利盘</th><th>评分 / 结论</th></tr></thead><tbody>{hist_rows}</tbody></table></div>
       </div>
 
@@ -485,14 +567,21 @@ def build_stocks_html(data: dict) -> str:
         for i, s in enumerate(stocks)
     )
 
+    radar_html = render_anomaly_radar(data.get("anomalies", []))
     overview_html = render_overview_table(stocks)
     panels_html = "\n".join(render_stock_section(s, i, data_date) for i, s in enumerate(stocks))
 
     client_payload = {
         s["id"]: {
             "bars": s["chart_bars"],
+            "alerts": s.get("alerts") or {},
             "val": {"pe": s["valuation"]["pe"], "pb": s["valuation"]["pb"]},
             "ff": (s["fund_flow"].get("series_20d") or []) if s["fund_flow"].get("available") else [],
+            "hist": [
+                {"d": h["date"], "c": h.get("close"), "s": h.get("score")}
+                for h in reversed(s.get("history_snapshots", []))
+                if h.get("close") is not None and h.get("score") is not None
+            ],
         }
         for s in stocks
     }
@@ -506,13 +595,15 @@ def build_stocks_html(data: dict) -> str:
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="A股复盘" />
 <meta name="theme-color" content="#0f172a" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <title>A股 &amp; 港股自选个股每日跟踪看板 · {data_date}</title>
 <style>
   :root {{ --bg:#f3f5f9; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#e5eaf2; --blue:#2563eb; --up:#dc2626; --down:#16a34a; }}
   * {{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }}
   html, body {{ max-width:100%; overflow-x:hidden; }}
   body {{ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); font-size:13px; line-height:1.45; padding:14px 12px calc(28px + env(safe-area-inset-bottom)); }}
-  .page {{ max-width:1180px; width:100%; margin:0 auto; display:flex; flex-direction:column; gap:13px; min-width:0; }}
+  .page {{ max-width:1180px; width:100%; margin:0 auto; display:flex; flex-direction:column; gap:12px; min-width:0; }}
   .page > * {{ min-width:0; max-width:100%; }}
 
   .site-nav {{ display:flex; justify-content:space-between; align-items:center; background:#0f172a; color:#e2e8f0; padding:8px 14px; border-radius:12px; flex-wrap:wrap; gap:8px; }}
@@ -524,10 +615,38 @@ def build_stocks_html(data: dict) -> str:
   .nav-tab.active {{ background:#2563eb; color:#fff; }}
   .nav-meta {{ font-size:11.5px; color:#94a3b8; font-variant-numeric:tabular-nums; }}
 
+  /* Anomaly Radar Banner */
+  .radar-banner {{ background:linear-gradient(90deg,#fff7ed 0%,#ffffff 55%,#f8fafc 100%); border:1px solid #fed7aa; border-left:4px solid #ea580c; border-radius:11px; padding:9px 13px; display:flex; flex-direction:column; gap:7px; }}
+  .radar-calm {{ background:#f8fafc; border-color:var(--border); border-left-color:#64748b; flex-direction:row; align-items:center; gap:10px; }}
+  .rb-head {{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }}
+  .rb-badge {{ background:#ea580c; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:5px; }}
+  .radar-calm .rb-badge {{ background:#475569; }}
+  .rb-sub, .rb-calm-txt {{ font-size:11.8px; color:#475569; }}
+  .an-list {{ display:flex; flex-wrap:wrap; gap:6px; }}
+  .an-chip {{ border:1px solid #cbd5e1; background:#fff; color:#1e293b; font-size:11.2px; padding:3px 9px; border-radius:7px; cursor:pointer; text-align:left; transition:all 0.12s; }}
+  .an-chip:hover {{ transform:translateY(-1px); box-shadow:0 2px 6px rgba(15,23,42,0.08); }}
+  .an-ok {{ border-color:#86efac; background:#f0fdf4; color:#166534; }}
+  .an-warn {{ border-color:#fcd34d; background:#fffbeb; color:#92400e; }}
+  .an-danger {{ border-color:#fca5a5; background:#fef2f2; color:#991b1b; }}
+  .radar-banner:not(.expanded) .an-extra {{ display:none; }}
+  .rb-toggle {{ margin-left:auto; border:1px solid #fdba74; background:#fff; color:#c2410c; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; cursor:pointer; }}
+  .rb-toggle:hover {{ background:#fff7ed; }}
+
   .mkt-badge {{ font-size:10px; font-weight:800; padding:1px 5px; border-radius:4px; vertical-align:middle; }}
   .mkt-a {{ background:#dbeafe; color:#1d4ed8; }}
   .mkt-hk {{ background:#f3e8ff; color:#7e22ce; }}
   .mkt-ah {{ background:#fef3c7; color:#b45309; }}
+  .style-chip {{ font-size:10.5px; font-weight:700; color:#0f766e; background:#ccfbf1; padding:2px 7px; border-radius:6px; }}
+  .delay-tag {{ font-size:9.5px; font-weight:800; background:#fee2e2; color:#b91c1c; padding:1px 4px; border-radius:4px; margin-left:3px; }}
+  .delay-banner {{ background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; font-size:12px; padding:8px 12px; border-radius:9px; }}
+
+  .ov-filters {{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; }}
+  .flt-btn {{ border:1px solid #cbd5e1; background:#fff; color:#475569; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; cursor:pointer; }}
+  .flt-btn.active {{ background:#0f172a; color:#fff; border-color:#0f172a; }}
+  .sortable-th {{ cursor:pointer; user-select:none; }}
+  .sortable-th:hover {{ color:#0f172a; background:#eef2f7 !important; }}
+  .sortable-th.sort-asc::after {{ content:" ▲"; font-size:9px; color:#2563eb; }}
+  .sortable-th.sort-desc::after {{ content:" ▼"; font-size:9px; color:#2563eb; }}
 
   .switcher-bar {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }}
   .sw-card {{ border:1px solid #cbd5e1; background:#f8fafc; border-radius:9px; padding:7px 10px; cursor:pointer; text-align:left; font-variant-numeric:tabular-nums; transition:all 0.15s; }}
@@ -542,14 +661,16 @@ def build_stocks_html(data: dict) -> str:
   .ov-table tbody tr.ov-row:hover {{ background:#eff6ff; }}
   .ov-name {{ font-weight:700; color:#0f172a; font-size:12.5px; }}
   .ov-score {{ display:inline-block; font-weight:800; font-size:12px; padding:2px 8px; border-radius:999px; color:#fff; }}
+  .sd-tag {{ font-size:10.5px; font-weight:800; margin-left:2px; }}
+  .sd-hero {{ font-size:12px; font-weight:800; margin-left:6px; }}
   .score-bg-strong {{ background:#16a34a; }}
   .score-bg-neutral {{ background:#2563eb; }}
   .score-bg-caution {{ background:#d97706; }}
   .score-bg-weak {{ background:#dc2626; }}
 
-  .stock-panel {{ display:flex; flex-direction:column; gap:13px; }}
-  .stock-hero {{ background:linear-gradient(135deg,#fff 0%,#f8fafc 60%,#eff6ff 100%); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:1fr 290px; gap:18px; box-shadow:0 2px 10px rgba(15,23,42,0.04); }}
-  .sh-title-row {{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }}
+  .stock-panel {{ display:flex; flex-direction:column; gap:12px; }}
+  .stock-hero {{ background:linear-gradient(135deg,#fff 0%,#f8fafc 60%,#eff6ff 100%); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:1fr 300px; gap:18px; box-shadow:0 2px 10px rgba(15,23,42,0.04); }}
+  .sh-title-row {{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; }}
   .sh-name {{ font-size:24px; font-weight:800; color:#0f172a; }}
   .sh-code {{ font-size:12.5px; font-weight:700; color:var(--muted); background:#f1f5f9; padding:2px 8px; border-radius:6px; }}
   .tag-chip {{ font-size:11px; font-weight:700; color:#1d4ed8; background:#dbeafe; padding:2px 8px; border-radius:999px; }}
@@ -572,13 +693,15 @@ def build_stocks_html(data: dict) -> str:
   .score-top {{ display:flex; justify-content:space-between; align-items:center; }}
   .score-lbl {{ font-size:11.5px; color:var(--muted); font-weight:700; }}
   .score-verdict {{ font-size:11.5px; font-weight:800; padding:1px 8px; border-radius:999px; background:#f1f5f9; color:#0f172a; }}
-  .score-num {{ font-size:28px; font-weight:800; color:#0f172a; font-variant-numeric:tabular-nums; margin:2px 0 8px; }}
-  .score-num span {{ font-size:13px; color:var(--muted); font-weight:600; margin-left:2px; }}
+  .score-num {{ font-size:28px; font-weight:800; color:#0f172a; font-variant-numeric:tabular-nums; margin:2px 0 8px; display:flex; align-items:baseline; }}
+  .score-num > span:first-child {{ font-size:13px; color:var(--muted); font-weight:600; margin-left:2px; }}
   .bd-row {{ display:grid; grid-template-columns:74px 1fr 48px; align-items:center; gap:6px; margin-bottom:4px; font-size:11px; font-variant-numeric:tabular-nums; }}
+  .bd-na {{ opacity:0.5; }}
   .bd-lbl {{ color:#475569; }}
   .bd-track {{ height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden; }}
   .bd-fill {{ height:100%; background:linear-gradient(90deg,#3b82f6,#1d4ed8); border-radius:3px; }}
   .bd-val {{ text-align:right; color:#334155; font-weight:700; }}
+  .norm-note {{ margin-top:6px; font-size:10.3px; color:#64748b; border-top:1px dashed #e2e8f0; padding-top:5px; }}
   .ai-copy-btn {{ width:100%; border:1px solid #2563eb; background:#eff6ff; color:#1d4ed8; font-size:12px; font-weight:700; padding:7px 10px; border-radius:8px; cursor:pointer; }}
   .ai-copy-btn:hover {{ background:#2563eb; color:#fff; }}
 
@@ -615,7 +738,8 @@ def build_stocks_html(data: dict) -> str:
   .mt-btn.active {{ background:#0f172a; color:#fff; border-color:#0f172a; }}
 
   .svg-host {{ width:100%; min-height:230px; position:relative; }}
-  .svg-host svg {{ width:100%; height:auto; display:block; }}
+  .svg-host svg, .hist-chart-host svg {{ width:100%; height:auto; display:block; }}
+  .hist-chart-host {{ width:100%; margin-bottom:10px; }}
   .chart-tip {{ position:absolute; pointer-events:none; background:rgba(15,23,42,0.92); color:#fff; font-size:11px; padding:6px 9px; border-radius:7px; line-height:1.45; white-space:nowrap; z-index:10; display:none; font-variant-numeric:tabular-nums; }}
 
   .val-gauge-row {{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px; }}
@@ -715,6 +839,9 @@ def build_stocks_html(data: dict) -> str:
     .nav-tab {{ text-align:center; padding:7px 8px; font-size:12.5px; }}
     .nav-meta {{ width:100%; font-size:10.5px; text-align:center; }}
 
+    .radar-banner {{ padding:8px 10px; }}
+    .an-chip {{ font-size:10.8px; padding:3px 7px; }}
+
     .panel-card, .chart-card {{ padding:11px 11px; border-radius:11px; }}
     .card-head {{ gap:5px; margin-bottom:7px; }}
     .card-title {{ font-size:13px; }}
@@ -770,9 +897,10 @@ def build_stocks_html(data: dict) -> str:
       <a href="index.html" class="nav-tab">行业估值周报</a>
       <a href="stocks.html" class="nav-tab active">自选个股日报</a>
     </div>
-    <div class="nav-meta">数据截面 {data_date} · 北京时间 {gen_at} 更新 · 均分 {avg_score}</div>
+    <div class="nav-meta">数据截面 {data_date} · 北京时间 {gen_at} · 均分 {avg_score}</div>
   </nav>
 
+  {radar_html}
   {overview_html}
 
   <div class="switcher-bar">
@@ -782,7 +910,7 @@ def build_stocks_html(data: dict) -> str:
   {panels_html}
 
   <div class="footer">
-    <div><strong>A股 &amp; 港股自选个股每日跟踪看板</strong> · 100% 免费开源（腾讯 + 百度 + 新浪 + 同花顺 + 巨潮 + 东财港股缓存兜底，零付费 API Key）</div>
+    <div><strong>A股 &amp; 港股自选个股每日跟踪看板</strong> · 零付费 API（5日智能缓存 + 单股容错 + 公平归一化评分）</div>
     <div>所有数据与规则评分仅供参考复盘，不构成任何投资建议</div>
   </div>
 
@@ -792,19 +920,55 @@ def build_stocks_html(data: dict) -> str:
 const STOCK_DATA = {client_json};
 if (window.location.search.includes('export=1')) document.body.classList.add('export-mode');
 
-function selectStockById(sid, shouldScroll) {{
-  document.querySelectorAll('.stock-panel').forEach(p => p.style.display = 'none');
+function selectStockById(sid, shouldScroll, updateHash = true) {{
   const target = document.getElementById('stock-' + sid);
-  if (target) target.style.display = 'flex';
+  if (!target) return;
+  document.querySelectorAll('.stock-panel').forEach(p => p.style.display = 'none');
+  target.style.display = 'flex';
   document.querySelectorAll('.sw-card').forEach(b => b.classList.remove('active'));
   const btn = document.getElementById('btn-' + sid);
   if (btn) {{
     btn.classList.add('active');
     if (btn.scrollIntoView) btn.scrollIntoView({{ behavior:'smooth', inline:'center', block:'nearest' }});
   }}
-  if (shouldScroll && target && window.innerWidth <= 768) {{
-    target.scrollIntoView({{ behavior:'smooth', block:'start' }});
-  }}
+  if (updateHash && history.replaceState) history.replaceState(null, '', '#' + sid);
+  if (shouldScroll) target.scrollIntoView({{ behavior:'smooth', block:'start' }});
+}}
+
+// Interactive Overview Table Sorting & Filtering
+let currentSort = {{ key: 'score', dir: 'desc' }};
+function sortOverview(key, thEl) {{
+  if (currentSort.key === key) currentSort.dir = currentSort.dir === 'desc' ? 'asc' : 'desc';
+  else currentSort = {{ key, dir: (key === 'pepct' || key === 'pbpct') ? 'asc' : 'desc' }};
+  document.querySelectorAll('#overview-table th.sortable-th').forEach(th => th.classList.remove('sort-asc', 'sort-desc'));
+  if (thEl) thEl.classList.add(currentSort.dir === 'asc' ? 'sort-asc' : 'sort-desc');
+  const tbody = document.querySelector('#overview-table tbody');
+  const rows = Array.from(tbody.querySelectorAll('tr.ov-row'));
+  rows.sort((a, b) => {{
+    const va = parseFloat(a.dataset[key] ?? 0), vb = parseFloat(b.dataset[key] ?? 0);
+    return currentSort.dir === 'asc' ? va - vb : vb - va;
+  }});
+  rows.forEach(r => tbody.appendChild(r));
+}}
+
+function filterOverview(mode, btn) {{
+  document.querySelectorAll('.ov-filters .flt-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#overview-table tbody tr.ov-row').forEach(tr => {{
+    let show = true;
+    if (mode === 'a') show = tr.dataset.market === 'a';
+    else if (mode === 'hk') show = tr.dataset.market === 'hk';
+    else if (mode === 'low') show = tr.dataset.low === '1';
+    else if (mode === 'strong') show = parseFloat(tr.dataset.score || 0) >= 72;
+    tr.style.display = show ? '' : 'none';
+  }});
+}}
+
+function toggleRadar(btn, extraCnt) {{
+  const box = document.getElementById('radar-banner');
+  if (!box) return;
+  const open = box.classList.toggle('expanded');
+  btn.textContent = open ? '收起多余信号 ▴' : `展开其余 ${{extraCnt}} 条 ▾`;
 }}
 
 function copyStockPrompt(sid, btn) {{
@@ -817,10 +981,15 @@ function copyStockPrompt(sid, btn) {{
 
 function renderKlineChart(sid) {{
   const host = document.getElementById('kline-chart-' + sid);
-  const bars = (STOCK_DATA[sid] || {{}}).bars || [];
+  const entry = STOCK_DATA[sid] || {{}};
+  const bars = entry.bars || [];
+  const alerts = entry.alerts || {{}};
   if (!host || bars.length < 5) return;
   const W = 620, H = 250, PL = 44, PR = 12, PT = 14, PV = 180, VB = 232;
-  const lo = Math.min(...bars.map(b => b.l)), hi = Math.max(...bars.map(b => b.h));
+  const lows = bars.map(b => b.l), highs = bars.map(b => b.h);
+  if (alerts.buy_price) lows.push(alerts.buy_price);
+  if (alerts.sell_price) highs.push(alerts.sell_price);
+  const lo = Math.min(...lows), hi = Math.max(...highs);
   const pad = (hi - lo) * 0.08 || 0.1, minP = lo - pad, maxP = hi + pad;
   const maxV = Math.max(...bars.map(b => b.v)) || 1;
   const xAt = i => PL + (i + 0.5) / bars.length * (W - PL - PR);
@@ -832,6 +1001,15 @@ function renderKlineChart(sid) {{
     const p = minP + (maxP - minP) * (i / 4), y = yP(p);
     grid += `<line x1="${{PL}}" y1="${{y}}" x2="${{W-PR}}" y2="${{y}}" stroke="#eef2f7" stroke-dasharray="3,3"/>`;
     grid += `<text x="${{PL-5}}" y="${{y+3}}" text-anchor="end" font-size="9.5" fill="#94a3b8">${{p.toFixed(2)}}</text>`;
+  }}
+  let alertSvg = '';
+  if (alerts.buy_price) {{
+    const y = yP(alerts.buy_price);
+    alertSvg += `<line x1="${{PL}}" y1="${{y}}" x2="${{W-PR}}" y2="${{y}}" stroke="#16a34a" stroke-dasharray="5,3" stroke-width="1.2"/><text x="${{W-PR-2}}" y="${{y-3}}" text-anchor="end" font-size="9" font-weight="700" fill="#16a34a">低吸观察 ${{alerts.buy_price}}</text>`;
+  }}
+  if (alerts.sell_price) {{
+    const y = yP(alerts.sell_price);
+    alertSvg += `<line x1="${{PL}}" y1="${{y}}" x2="${{W-PR}}" y2="${{y}}" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="1.2"/><text x="${{W-PR-2}}" y="${{y-3}}" text-anchor="end" font-size="9" font-weight="700" fill="#dc2626">止盈观察 ${{alerts.sell_price}}</text>`;
   }}
   let candles = '', vols = '';
   bars.forEach((b, i) => {{
@@ -851,7 +1029,7 @@ function renderKlineChart(sid) {{
     `<text x="${{xAt(i)}}" y="${{H-3}}" text-anchor="${{i===0?'start':(i===bars.length-1?'end':'middle')}}" font-size="9.5" fill="#94a3b8">${{bars[i].d}}</text>`
   ).join('');
 
-  host.innerHTML = `<svg viewBox="0 0 ${{W}} ${{H}}">${{grid}}<line x1="${{PL}}" y1="${{PV}}" x2="${{W-PR}}" y2="${{PV}}" stroke="#e2e8f0" stroke-width="1"/>${{candles}}${{vols}}${{maPath('m5','#2563eb')}}${{maPath('m20','#d97706')}}${{maPath('m60','#7c3aed')}}${{dLabels}}<line id="kl-cx-${{sid}}" y1="${{PT}}" y2="${{VB}}" stroke="#64748b" stroke-dasharray="3,2" visibility="hidden"/></svg><div class="chart-tip" id="kl-tip-${{sid}}"></div>`;
+  host.innerHTML = `<svg viewBox="0 0 ${{W}} ${{H}}">${{grid}}<line x1="${{PL}}" y1="${{PV}}" x2="${{W-PR}}" y2="${{PV}}" stroke="#e2e8f0" stroke-width="1"/>${{alertSvg}}${{candles}}${{vols}}${{maPath('m5','#2563eb')}}${{maPath('m20','#d97706')}}${{maPath('m60','#7c3aed')}}${{dLabels}}<line id="kl-cx-${{sid}}" y1="${{PT}}" y2="${{VB}}" stroke="#64748b" stroke-dasharray="3,2" visibility="hidden"/></svg><div class="chart-tip" id="kl-tip-${{sid}}"></div>`;
   const svg = host.querySelector('svg'), tip = document.getElementById('kl-tip-' + sid), cx = document.getElementById('kl-cx-' + sid);
   const showTipAt = clientX => {{
     const rect = svg.getBoundingClientRect(), mx = (clientX - rect.left) / rect.width * W;
@@ -894,7 +1072,51 @@ function renderFundFlowChart(sid) {{
   host.innerHTML = `<svg viewBox="0 0 ${{W}} ${{H}}"><line x1="2" y1="${{midY}}" x2="${{W-2}}" y2="${{midY}}" stroke="#cbd5e1" stroke-width="1"/>${{bars}}<text x="4" y="${{H-3}}" font-size="8.5" fill="#94a3b8">${{ser[0].date.slice(5)}}</text><text x="${{W-4}}" y="${{H-3}}" text-anchor="end" font-size="8.5" fill="#94a3b8">${{ser[ser.length-1].date.slice(5)}}</text></svg>`;
 }}
 
-Object.keys(STOCK_DATA).forEach(sid => {{ renderKlineChart(sid); renderValChart(sid, 'pe'); renderFundFlowChart(sid); }});
+function renderHistoryTrend(sid) {{
+  const host = document.getElementById('hist-chart-' + sid);
+  const ser = (STOCK_DATA[sid] || {{}}).hist || [];
+  if (!host || ser.length < 2) {{ if (host) host.style.display = 'none'; return; }}
+  const W = 860, H = 135, PL = 46, PR = 42, PT = 14, PB = 22;
+  const cs = ser.map(x => x.c), ss = ser.map(x => x.s);
+  const minC = Math.min(...cs) * 0.985, maxC = Math.max(...cs) * 1.015;
+  const minS = Math.max(0, Math.min(...ss) - 8), maxS = Math.min(100, Math.max(...ss) + 8);
+  const xAt = i => PL + i / (ser.length - 1) * (W - PL - PR);
+  const yC = v => PT + (maxC - v) / Math.max(1e-6, maxC - minC) * (H - PT - PB);
+  const yS = v => PT + (maxS - v) / Math.max(1e-6, maxS - minS) * (H - PT - PB);
+  const pC = ser.map((p, i) => `${{i===0?'M':'L'}} ${{xAt(i).toFixed(1)}} ${{yC(p.c).toFixed(1)}}`).join(' ');
+  const pS = ser.map((p, i) => `${{i===0?'M':'L'}} ${{xAt(i).toFixed(1)}} ${{yS(p.s).toFixed(1)}}`).join(' ');
+  const dotsC = ser.map((p, i) => `<circle cx="${{xAt(i).toFixed(1)}}" cy="${{yC(p.c).toFixed(1)}}" r="3" fill="#2563eb"><title>${{p.d}} 收盘 ${{p.c}} / 评分 ${{p.s}}</title></circle>`).join('');
+  const dotsS = ser.map((p, i) => `<circle cx="${{xAt(i).toFixed(1)}}" cy="${{yS(p.s).toFixed(1)}}" r="2.8" fill="#ea580c"><title>${{p.d}} 评分 ${{p.s}}</title></circle>`).join('');
+  const xTicks = ser.map((p, i) => (i === 0 || i === ser.length - 1 || i === Math.floor(ser.length / 2))
+    ? `<text x="${{xAt(i)}}" y="${{H-5}}" text-anchor="${{i===0?'start':(i===ser.length-1?'end':'middle')}}" font-size="9.5" fill="#94a3b8">${{p.d.slice(5)}}</text>` : '').join('');
+  host.innerHTML = `<svg viewBox="0 0 ${{W}} ${{H}}">
+    <line x1="${{PL}}" y1="${{PT}}" x2="${{W-PR}}" y2="${{PT}}" stroke="#f1f5f9"/>
+    <line x1="${{PL}}" y1="${{(PT+H-PB)/2}}" x2="${{W-PR}}" y2="${{(PT+H-PB)/2}}" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+    <line x1="${{PL}}" y1="${{H-PB}}" x2="${{W-PR}}" y2="${{H-PB}}" stroke="#e2e8f0"/>
+    <text x="${{PL-5}}" y="${{PT+4}}" text-anchor="end" font-size="9.5" fill="#2563eb">${{maxC.toFixed(2)}}</text>
+    <text x="${{PL-5}}" y="${{H-PB+3}}" text-anchor="end" font-size="9.5" fill="#2563eb">${{minC.toFixed(2)}}</text>
+    <text x="${{W-PR+5}}" y="${{PT+4}}" text-anchor="start" font-size="9.5" fill="#ea580c">${{maxS.toFixed(0)}}分</text>
+    <text x="${{W-PR+5}}" y="${{H-PB+3}}" text-anchor="start" font-size="9.5" fill="#ea580c">${{minS.toFixed(0)}}分</text>
+    <path d="${{pC}}" fill="none" stroke="#2563eb" stroke-width="2"/>
+    <path d="${{pS}}" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2"/>
+    ${{dotsC}}${{dotsS}}${{xTicks}}
+  </svg>`;
+}}
+
+Object.keys(STOCK_DATA).forEach(sid => {{
+  renderKlineChart(sid);
+  renderValChart(sid, 'pe');
+  renderFundFlowChart(sid);
+  renderHistoryTrend(sid);
+}});
+
+// Restore stock from URL Hash (#hk_02669)
+function applyHash() {{
+  const h = (window.location.hash || '').replace(/^#/, '');
+  if (h && STOCK_DATA[h]) selectStockById(h, false, false);
+}}
+applyHash();
+window.addEventListener('hashchange', applyHash);
 </script>
 </body>
 </html>
