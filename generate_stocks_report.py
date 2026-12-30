@@ -433,6 +433,10 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
         for h in hist[:15]
     )
 
+    note_clean = re.sub(r"^(重点跟踪|跟踪要点)[：:]\s*", "", s.get("note", "")) if s.get("note") else ""
+    note_html = f'<div class="sh-note"><strong>跟踪要点：</strong>{html.escape(note_clean)}</div>' if note_clean else ""
+    concepts_box = f'<div class="sh-concepts"><strong>所属行业/概念：</strong>{html.escape(hk_ind_str)}{(" · " + concepts_html) if concepts_html else ""}</div>' if (hk_ind_str or concepts_html) else ""
+
     return f"""
     <section class="stock-panel" id="stock-{sid}" style="{'display:none;' if idx > 0 else ''}">
       {delayed_banner}
@@ -451,8 +455,8 @@ def render_stock_section(s: dict, idx: int, data_date: str) -> str:
             <span class="sh-meta">数据日 {q['quote_date']} {q['quote_time']} · 成交 {fmt(q.get('amount_yi'))}{unit_yi} · 换手 {fmt(q['turnover_pct'], '%')} · 量比 {fmt(q['vol_ratio'])}</span>
           </div>
           {ah_html}
-          {f'<div class="sh-note"><strong>跟踪要点：</strong>{html.escape(re.sub(r"^(重点跟踪|跟踪要点)[：:]\s*", "", s["note"]))}</div>' if s.get("note") else ''}
-          {f'<div class="sh-concepts"><strong>所属行业/概念：</strong>{html.escape(hk_ind_str)}{(" · " + concepts_html) if concepts_html else ""}</div>' if (hk_ind_str or concepts_html) else ''}
+          {note_html}
+          {concepts_box}
         </div>
         <div class="sh-right">
           <div class="score-card score-{sc['verdict_key']}">
