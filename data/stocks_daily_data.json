@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-30 20:59:11",
+  "generated_at": "2026-12-31 18:14:22",
   "timezone": "Asia/Shanghai (北京时间)",
-  "data_date": "2026-12-30",
+  "data_date": "2026-12-31",
   "sw_date": "2026-12-25",
   "stock_count": 7,
-  "has_new_market_data": false,
+  "has_new_market_data": true,
   "anomalies": [
     {
       "id": "a_003816",
@@ -31,29 +31,29 @@
       "id": "hk_00696",
       "name": "中国民航信息网络",
       "market": "hk",
-      "level": "warn",
-      "text": "均线形态切换：偏弱调整 → 空头排列"
+      "level": "ok",
+      "text": "技术信号：MACD 刚刚金叉"
     },
     {
       "id": "hk_00696",
       "name": "中国民航信息网络",
       "market": "hk",
       "level": "ok",
-      "text": "5年PE低估预警：11.5% ≤ 20%"
+      "text": "5年PE低估预警：12.1% ≤ 20%"
     },
     {
       "id": "hk_02669",
       "name": "中海物业",
       "market": "hk",
       "level": "ok",
-      "text": "5年PE低估预警：9.3% ≤ 20%"
+      "text": "5年PE低估预警：9.4% ≤ 20%"
     },
     {
       "id": "hk_02669",
       "name": "中海物业",
       "market": "hk",
       "level": "warn",
-      "text": "新重点动态(12-29)：中海物业突破60日新高，市盈率7.54倍股息率5.8"
+      "text": "新重点动态(12-31)：中海物业突破60日新高，出售海口物业溢价480万叠加"
     },
     {
       "id": "a_603596",
@@ -130,8 +130,8 @@
         "sell_pe_pct": 85
       },
       "note": "重点跟踪：机组投产节奏与利用小时、核电电价政策、广核转债提前赎回/转股进展、A/H溢价率及股息率安全边际",
-      "is_delayed": false,
-      "delay_reason": "",
+      "is_delayed": true,
+      "delay_reason": "腾讯 K 线数据不足: sz003816 (0 条)",
       "quote": {
         "code": "003816",
         "market": "a",
@@ -3481,83 +3481,72 @@
         "currency": "HK$",
         "unit_yi": "亿港元",
         "name": "中国民航信息网络",
-        "price": 9.17,
-        "last_close": 9.1,
-        "open": 9.105,
-        "change_amt": 0.07,
-        "change_pct": 0.77,
-        "high": 9.28,
-        "low": 9.065,
-        "amount_yi": 0.69,
-        "turnover_pct": 0.81,
-        "pe_ttm": 10.35,
-        "amplitude_pct": 2.36,
-        "float_mcap_yi": 85.5159,
-        "total_mcap_yi": 268.3334,
-        "pb": 0.93,
-        "vol_ratio": 2.48,
+        "price": 9.35,
+        "last_close": 9.17,
+        "open": 9.19,
+        "change_amt": 0.18,
+        "change_pct": 1.96,
+        "high": 9.37,
+        "low": 9.1,
+        "amount_yi": 0.36,
+        "turnover_pct": 0.42,
+        "pe_ttm": 10.55,
+        "amplitude_pct": 2.94,
+        "float_mcap_yi": 87.1945,
+        "total_mcap_yi": 273.6006,
+        "pb": 0.95,
+        "vol_ratio": 1.04,
         "pe_static": null,
-        "dividend_yield_pct": 3.46,
+        "dividend_yield_pct": 3.39,
         "high_52w": 10.923,
         "low_52w": 7.713,
-        "quote_date": "2026-12-30",
-        "quote_time": "16:08:53",
+        "quote_date": "2026-12-31",
+        "quote_time": "11:59:59",
         "is_stale": false,
         "ah_info": null
       },
       "tech": {
-        "kline_last_date": "2026-12-30",
-        "ret_5d_pct": 0.11,
-        "ret_10d_pct": -2.19,
-        "ret_20d_pct": -1.61,
-        "ret_60d_pct": 3.38,
-        "ret_ytd_pct": -7.96,
+        "kline_last_date": "2026-12-31",
+        "ret_5d_pct": 1.74,
+        "ret_10d_pct": 0.0,
+        "ret_20d_pct": 1.52,
+        "ret_60d_pct": 4.88,
+        "ret_ytd_pct": -6.15,
         "high_52w": 10.923,
         "low_52w": 7.713,
-        "pos_52w_pct": 45.4,
-        "ma5": 9.149,
-        "ma10": 9.187,
-        "ma20": 9.211,
-        "ma60": 9.221,
-        "ma120": 8.914,
-        "ma250": 9.282,
-        "bias_ma5": 0.23,
-        "bias_ma20": -0.45,
-        "bias_ma60": -0.56,
+        "pos_52w_pct": 51.0,
+        "ma5": 9.181,
+        "ma10": 9.186,
+        "ma20": 9.218,
+        "ma60": 9.229,
+        "ma120": 8.924,
+        "ma250": 9.279,
+        "bias_ma5": 1.84,
+        "bias_ma20": 1.43,
+        "bias_ma60": 1.31,
         "ma_align": "空头排列",
         "ma_align_key": "bear",
-        "dif": -0.0262,
-        "dea": -0.0117,
-        "macd": -0.0289,
-        "macd_signal": "水下空头",
-        "rsi14": 47.91,
-        "kdj_k": 28.09,
-        "kdj_d": 30.17,
-        "kdj_j": 23.93,
-        "boll_up": 9.414,
-        "boll_mid": 9.211,
-        "boll_low": 9.009,
-        "boll_pct_b": 39.8,
-        "atr14": 0.169,
+        "dif": -0.0111,
+        "dea": -0.0116,
+        "macd": 0.0011,
+        "macd_signal": "刚刚金叉",
+        "rsi14": 56.0,
+        "kdj_k": 47.67,
+        "kdj_d": 36.0,
+        "kdj_j": 71.01,
+        "boll_up": 9.43,
+        "boll_mid": 9.218,
+        "boll_low": 9.007,
+        "boll_pct_b": 81.0,
+        "atr14": 0.17,
         "support_20d": 9.0,
         "resistance_20d": 9.49,
         "support_60d": 8.665,
         "resistance_60d": 9.72,
-        "vol_5v20_ratio": 1.2,
+        "vol_5v20_ratio": 1.24,
         "vol_unit": "股"
       },
       "chart_bars": [
-        {
-          "d": "2026-07-13",
-          "o": 8.15,
-          "h": 8.25,
-          "l": 8.08,
-          "c": 8.15,
-          "v": 2784100.0,
-          "m5": 8.256,
-          "m20": 8.215,
-          "m60": 8.922
-        },
         {
           "d": "2026-07-14",
           "o": 8.13,
@@ -3808,7 +3797,7 @@
           "c": 8.46,
           "v": 2222371.0,
           "m5": 8.426,
-          "m20": 8.513,
+          "m20": 8.512,
           "m60": 8.508
         },
         {
@@ -3819,7 +3808,7 @@
           "c": 8.47,
           "v": 2960055.0,
           "m5": 8.452,
-          "m20": 8.507,
+          "m20": 8.506,
           "m60": 8.496
         },
         {
@@ -4061,7 +4050,7 @@
           "c": 8.625,
           "v": 4220198.0,
           "m5": 8.696,
-          "m20": 8.673,
+          "m20": 8.672,
           "m60": 8.457
         },
         {
@@ -4809,7 +4798,7 @@
           "c": 9.16,
           "v": 4509000.0,
           "m5": 9.224,
-          "m20": 9.212,
+          "m20": 9.211,
           "m60": 9.2
         },
         {
@@ -4866,23 +4855,34 @@
           "m5": 9.149,
           "m20": 9.211,
           "m60": 9.221
+        },
+        {
+          "d": "2026-12-31",
+          "o": 9.19,
+          "h": 9.37,
+          "l": 9.1,
+          "c": 9.35,
+          "v": 3874045.0,
+          "m5": 9.181,
+          "m20": 9.218,
+          "m60": 9.229
         }
       ],
       "chip": {
-        "profit_ratio_pct": 63.9,
-        "avg_cost": 9.048,
-        "cost_diff_pct": 1.35,
+        "profit_ratio_pct": 83.8,
+        "avg_cost": 9.055,
+        "cost_diff_pct": 3.26,
         "peak_price": 9.158,
         "range_90": [
-          8.446,
+          8.458,
           9.548
         ],
         "range_70": [
-          8.687,
+          8.699,
           9.364
         ],
-        "concentration_90_pct": 6.12,
-        "concentration_70_pct": 3.75
+        "concentration_90_pct": 6.06,
+        "concentration_70_pct": 3.69
       },
       "fund_flow": {
         "available": false,
@@ -4892,7 +4892,7 @@
         "industries": [
           {
             "name": "数码解决方案服务",
-            "chg_pct": 1.26
+            "chg_pct": -0.98
           }
         ],
         "concepts": [],
@@ -4932,8 +4932,8 @@
       "sw_date": "2026-12-25",
       "valuation": {
         "pe": {
-          "current": 10.35,
-          "pct": 11.5,
+          "current": 10.55,
+          "pct": 12.1,
           "status_label": "低估",
           "status_key": "low",
           "p20": 13.08,
@@ -4942,8 +4942,8 @@
           "min": 9.0,
           "max": 66.74,
           "start_date": "2021-12-21",
-          "end_date": "2026-12-30",
-          "samples": 1836,
+          "end_date": "2026-12-31",
+          "samples": 1837,
           "series": [
             {
               "d": "2021-12-21",
@@ -5438,14 +5438,14 @@
               "v": 9.6
             },
             {
-              "d": "2026-12-30",
-              "v": 10.35
+              "d": "2026-12-31",
+              "v": 10.55
             }
           ]
         },
         "pb": {
-          "current": 0.93,
-          "pct": 7.0,
+          "current": 0.95,
+          "pct": 9.1,
           "status_label": "低估",
           "status_key": "low",
           "p20": 1.17,
@@ -5454,8 +5454,8 @@
           "min": 0.88,
           "max": 2.37,
           "start_date": "2021-12-21",
-          "end_date": "2026-12-30",
-          "samples": 1836,
+          "end_date": "2026-12-31",
+          "samples": 1837,
           "series": [
             {
               "d": "2021-12-21",
@@ -5950,8 +5950,8 @@
               "v": 0.93
             },
             {
-              "d": "2026-12-30",
-              "v": 0.93
+              "d": "2026-12-31",
+              "v": 0.95
             }
           ]
         }
@@ -6191,6 +6191,20 @@
       ],
       "announcements": [
         {
+          "title": "每日卖空追踪 | 中国民航信息网络 12月31日卖空量成交7.3万股，卖空比例为1.88%",
+          "date": "2026-12-31",
+          "inst": "市场透视",
+          "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261231163137a6a8ea67&s=b",
+          "is_key": false
+        },
+        {
+          "title": "中国民航信息网络12月31日主力净流入44.8万元 散户资金抛售",
+          "date": "2026-12-31",
+          "inst": "市场透视",
+          "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN202612311615199516fd27&s=b",
+          "is_key": false
+        },
+        {
           "title": "每日卖空追踪 | 中国民航信息网络 12月30日卖空量成交18.2万股，卖空比例为2.42%",
           "date": "2026-12-30",
           "inst": "市场透视",
@@ -6231,25 +6245,11 @@
           "inst": "市场透视",
           "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN2026122816154498625129&s=b",
           "is_key": false
-        },
-        {
-          "title": "中国航信预算180万元采购数据中心DNS服务器",
-          "date": "2026-12-25",
-          "inst": "DoNews",
-          "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261225164923b62d3dd0&s=b",
-          "is_key": false
-        },
-        {
-          "title": "每日卖空追踪 | 中国民航信息网络 12月24日卖空量成交8.5万股，卖空比例为5.51%",
-          "date": "2026-12-24",
-          "inst": "市场透视",
-          "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261224163127a69eeef6&s=b",
-          "is_key": false
         }
       ],
       "score": {
-        "total": 75.3,
-        "raw_total": 66.3,
+        "total": 77.5,
+        "raw_total": 68.2,
         "raw_max": 88.0,
         "normalized": true,
         "style": "dividend",
@@ -6259,13 +6259,13 @@
         "breakdown": [
           {
             "label": "估值安全垫",
-            "score": 30.6,
+            "score": 30.0,
             "max": 36.0,
             "available": true
           },
           {
             "label": "趋势与技术",
-            "score": 9.0,
+            "score": 11.5,
             "max": 18.0,
             "available": true
           },
@@ -6289,32 +6289,52 @@
           }
         ],
         "highlights": [
-          "股价站上120日筹码平均成本 (HK$9.048)，获利盘 63.9%",
-          "股息率 3.46%，具备较厚红利安全垫",
-          "近5年估值综合分位处于底部区（约 9%）"
+          "股价站上120日筹码平均成本 (HK$9.055)，获利盘 83.8%",
+          "股息率 3.39%，具备较厚红利安全垫",
+          "近5年估值综合分位处于底部区（约 10%）"
         ],
         "risks": [
           "均线呈「空头排列」，短期上方均线压制明显"
         ]
       },
       "delta": {
-        "score_delta": 3.5,
-        "pe_pct_delta": 0.1,
-        "prev_ma_align": "偏弱调整",
+        "score_delta": 2.2,
+        "pe_pct_delta": 0.6,
+        "prev_ma_align": "空头排列",
         "anomalies": [
           {
-            "kind": "ma_flip",
-            "level": "warn",
-            "text": "均线形态切换：偏弱调整 → 空头排列"
+            "kind": "macd_cross",
+            "level": "ok",
+            "text": "技术信号：MACD 刚刚金叉"
           },
           {
             "kind": "val_low",
             "level": "ok",
-            "text": "5年PE低估预警：11.5% ≤ 20%"
+            "text": "5年PE低估预警：12.1% ≤ 20%"
           }
         ]
       },
       "history_snapshots": [
+        {
+          "date": "2026-12-31",
+          "code": "00696",
+          "name": "中国民航信息网络",
+          "close": 9.35,
+          "change_pct": 1.96,
+          "turnover_pct": 0.42,
+          "pe_ttm": 10.55,
+          "pe_5y_pct": 12.1,
+          "pb": 0.95,
+          "pb_5y_pct": 9.1,
+          "dy_pct": 3.39,
+          "main_net_wan": null,
+          "sum_5d_wan": null,
+          "profit_ratio_pct": 83.8,
+          "ma_align": "空头排列",
+          "score": 77.5,
+          "verdict": "偏强关注",
+          "market": "hk"
+        },
         {
           "date": "2026-12-30",
           "code": "00696",
@@ -6503,83 +6523,72 @@
         "currency": "HK$",
         "unit_yi": "亿港元",
         "name": "中海物业",
-        "price": 3.535,
-        "last_close": 3.41,
-        "open": 3.44,
-        "change_amt": 0.125,
-        "change_pct": 3.67,
-        "high": 3.535,
-        "low": 3.44,
-        "amount_yi": 0.31,
-        "turnover_pct": 0.27,
-        "pe_ttm": 7.67,
-        "amplitude_pct": 2.79,
-        "float_mcap_yi": 116.088,
-        "total_mcap_yi": 116.088,
+        "price": 3.55,
+        "last_close": 3.535,
+        "open": 3.535,
+        "change_amt": 0.015,
+        "change_pct": 0.42,
+        "high": 3.56,
+        "low": 3.505,
+        "amount_yi": 0.15,
+        "turnover_pct": 0.13,
+        "pe_ttm": 7.7,
+        "amplitude_pct": 1.56,
+        "float_mcap_yi": 116.5806,
+        "total_mcap_yi": 116.5806,
         "pb": 1.62,
-        "vol_ratio": 2.27,
+        "vol_ratio": 0.82,
         "pe_static": null,
-        "dividend_yield_pct": 5.66,
+        "dividend_yield_pct": 5.63,
         "high_52w": 4.75,
         "low_52w": 3.05,
-        "quote_date": "2026-12-30",
-        "quote_time": "16:08:53",
+        "quote_date": "2026-12-31",
+        "quote_time": "11:59:59",
         "is_stale": false,
         "ah_info": null
       },
       "tech": {
-        "kline_last_date": "2026-12-30",
-        "ret_5d_pct": 6.64,
-        "ret_10d_pct": 3.36,
-        "ret_20d_pct": 8.77,
-        "ret_60d_pct": 9.44,
-        "ret_ytd_pct": -18.17,
+        "kline_last_date": "2026-12-31",
+        "ret_5d_pct": 4.11,
+        "ret_10d_pct": 5.34,
+        "ret_20d_pct": 8.9,
+        "ret_60d_pct": 9.74,
+        "ret_ytd_pct": -17.82,
         "high_52w": 4.75,
         "low_52w": 3.05,
-        "pos_52w_pct": 28.5,
-        "ma5": 3.431,
-        "ma10": 3.377,
-        "ma20": 3.339,
-        "ma60": 3.286,
-        "ma120": 3.322,
-        "ma250": 3.631,
-        "bias_ma5": 3.03,
-        "bias_ma20": 5.86,
-        "bias_ma60": 7.59,
+        "pos_52w_pct": 29.4,
+        "ma5": 3.459,
+        "ma10": 3.395,
+        "ma20": 3.354,
+        "ma60": 3.291,
+        "ma120": 3.325,
+        "ma250": 3.628,
+        "bias_ma5": 2.63,
+        "bias_ma20": 5.85,
+        "bias_ma60": 7.88,
         "ma_align": "多头排列",
         "ma_align_key": "bull",
-        "dif": 0.048,
-        "dea": 0.0324,
-        "macd": 0.0311,
+        "dif": 0.0574,
+        "dea": 0.0374,
+        "macd": 0.04,
         "macd_signal": "水上多头",
-        "rsi14": 68.62,
-        "kdj_k": 80.36,
-        "kdj_d": 71.01,
-        "kdj_j": 99.07,
-        "boll_up": 3.506,
-        "boll_mid": 3.339,
-        "boll_low": 3.173,
-        "boll_pct_b": 108.7,
-        "atr14": 0.081,
+        "rsi14": 69.48,
+        "kdj_k": 85.8,
+        "kdj_d": 75.94,
+        "kdj_j": 105.51,
+        "boll_up": 3.541,
+        "boll_mid": 3.354,
+        "boll_low": 3.167,
+        "boll_pct_b": 102.5,
+        "atr14": 0.08,
         "support_20d": 3.165,
-        "resistance_20d": 3.535,
+        "resistance_20d": 3.56,
         "support_60d": 3.125,
-        "resistance_60d": 3.535,
-        "vol_5v20_ratio": 1.13,
+        "resistance_60d": 3.56,
+        "vol_5v20_ratio": 1.04,
         "vol_unit": "股"
       },
       "chart_bars": [
-        {
-          "d": "2026-07-13",
-          "o": 3.25,
-          "h": 3.25,
-          "l": 3.2,
-          "c": 3.24,
-          "v": 3075354.0,
-          "m5": 3.232,
-          "m20": 3.297,
-          "m60": 3.595
-        },
         {
           "d": "2026-07-14",
           "o": 3.24,
@@ -6599,7 +6608,7 @@
           "c": 3.35,
           "v": 6337766.0,
           "m5": 3.268,
-          "m20": 3.252,
+          "m20": 3.253,
           "m60": 3.575
         },
         {
@@ -6676,7 +6685,7 @@
           "c": 3.34,
           "v": 9040999.0,
           "m5": 3.448,
-          "m20": 3.304,
+          "m20": 3.303,
           "m60": 3.532
         },
         {
@@ -6754,7 +6763,7 @@
           "v": 5533100.0,
           "m5": 3.38,
           "m20": 3.37,
-          "m60": 3.482
+          "m60": 3.483
         },
         {
           "d": "2026-08-05",
@@ -6775,7 +6784,7 @@
           "c": 3.28,
           "v": 3965799.0,
           "m5": 3.34,
-          "m20": 3.378,
+          "m20": 3.379,
           "m60": 3.46
         },
         {
@@ -6853,7 +6862,7 @@
           "v": 2931408.0,
           "m5": 3.33,
           "m20": 3.365,
-          "m60": 3.403
+          "m60": 3.402
         },
         {
           "d": "2026-08-18",
@@ -6896,7 +6905,7 @@
           "c": 3.52,
           "v": 20011167.0,
           "m5": 3.318,
-          "m20": 3.344,
+          "m20": 3.343,
           "m60": 3.386
         },
         {
@@ -7105,7 +7114,7 @@
           "c": 3.275,
           "v": 5060786.0,
           "m5": 3.305,
-          "m20": 3.404,
+          "m20": 3.405,
           "m60": 3.345
         },
         {
@@ -7205,7 +7214,7 @@
           "v": 5187773.0,
           "m5": 3.27,
           "m20": 3.333,
-          "m60": 3.359
+          "m60": 3.358
         },
         {
           "d": "2026-10-02",
@@ -7226,7 +7235,7 @@
           "c": 3.23,
           "v": 1666537.0,
           "m5": 3.281,
-          "m20": 3.311,
+          "m20": 3.31,
           "m60": 3.359
         },
         {
@@ -7534,7 +7543,7 @@
           "c": 3.2,
           "v": 3955800.0,
           "m5": 3.283,
-          "m20": 3.267,
+          "m20": 3.268,
           "m60": 3.32
         },
         {
@@ -7842,7 +7851,7 @@
           "c": 3.41,
           "v": 5475000.0,
           "m5": 3.332,
-          "m20": 3.301,
+          "m20": 3.3,
           "m60": 3.275
         },
         {
@@ -7876,7 +7885,7 @@
           "v": 3065934.0,
           "m5": 3.387,
           "m20": 3.325,
-          "m60": 3.281
+          "m60": 3.28
         },
         {
           "d": "2026-12-30",
@@ -7888,23 +7897,34 @@
           "m5": 3.431,
           "m20": 3.339,
           "m60": 3.286
+        },
+        {
+          "d": "2026-12-31",
+          "o": 3.535,
+          "h": 3.56,
+          "l": 3.505,
+          "c": 3.55,
+          "v": 4220000.0,
+          "m5": 3.459,
+          "m20": 3.354,
+          "m60": 3.291
         }
       ],
       "chip": {
-        "profit_ratio_pct": 98.7,
-        "avg_cost": 3.328,
-        "cost_diff_pct": 6.22,
+        "profit_ratio_pct": 99.3,
+        "avg_cost": 3.331,
+        "cost_diff_pct": 6.57,
         "peak_price": 3.304,
         "range_90": [
           3.18,
-          3.499
+          3.506
         ],
         "range_70": [
           3.229,
-          3.428
+          3.434
         ],
-        "concentration_90_pct": 4.78,
-        "concentration_70_pct": 2.98
+        "concentration_90_pct": 4.87,
+        "concentration_70_pct": 3.08
       },
       "fund_flow": {
         "available": false,
@@ -7914,7 +7934,7 @@
         "industries": [
           {
             "name": "物业服务及管理",
-            "chg_pct": 1.28
+            "chg_pct": 1.02
           }
         ],
         "concepts": [],
@@ -7954,18 +7974,18 @@
       "sw_date": "2026-12-25",
       "valuation": {
         "pe": {
-          "current": 7.67,
-          "pct": 9.3,
+          "current": 7.7,
+          "pct": 9.4,
           "status_label": "低估",
           "status_key": "low",
           "p20": 9.16,
-          "p50": 11.54,
-          "p80": 24.61,
+          "p50": 11.53,
+          "p80": 24.6,
           "min": 6.88,
           "max": 37.56,
           "start_date": "2021-12-21",
-          "end_date": "2026-12-30",
-          "samples": 1836,
+          "end_date": "2026-12-31",
+          "samples": 1837,
           "series": [
             {
               "d": "2021-12-21",
@@ -8460,8 +8480,8 @@
               "v": 7.47
             },
             {
-              "d": "2026-12-30",
-              "v": 7.67
+              "d": "2026-12-31",
+              "v": 7.7
             }
           ]
         },
@@ -8470,14 +8490,14 @@
           "pct": 6.8,
           "status_label": "低估",
           "status_key": "low",
-          "p20": 2.55,
-          "p50": 3.72,
+          "p20": 2.54,
+          "p50": 3.7,
           "p80": 8.55,
           "min": 1.43,
           "max": 12.52,
           "start_date": "2021-12-21",
-          "end_date": "2026-12-30",
-          "samples": 1836,
+          "end_date": "2026-12-31",
+          "samples": 1837,
           "series": [
             {
               "d": "2021-12-21",
@@ -8972,7 +8992,7 @@
               "v": 1.55
             },
             {
-              "d": "2026-12-30",
+              "d": "2026-12-31",
               "v": 1.62
             }
           ]
@@ -9213,6 +9233,27 @@
       ],
       "announcements": [
         {
+          "title": "每日卖空追踪 | 中海物业 12月31日卖空量成交43万股，卖空比例为10.19%",
+          "date": "2026-12-31",
+          "inst": "市场透视",
+          "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN2026123116352498674c36&s=b",
+          "is_key": false
+        },
+        {
+          "title": "中海物业12月31日获主力加仓48.1万元",
+          "date": "2026-12-31",
+          "inst": "市场透视",
+          "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261231161819a6a8e532&s=b",
+          "is_key": false
+        },
+        {
+          "title": "中海物业突破60日新高，出售海口物业溢价480万叠加5.65%股息",
+          "date": "2026-12-31",
+          "inst": "智选洞察",
+          "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261231093936a4530293&s=b",
+          "is_key": true
+        },
+        {
           "title": "每日卖空追踪 | 中海物业 12月30日卖空量成交59万股，卖空比例为6.66%",
           "date": "2026-12-30",
           "inst": "市场透视",
@@ -9246,27 +9287,6 @@
           "inst": "市场透视",
           "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261229163903a4504937&s=b",
           "is_key": false
-        },
-        {
-          "title": "中海物业，卖了个高价",
-          "date": "2026-12-29",
-          "inst": "物业K线",
-          "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN202612291551169863f7a5&s=b",
-          "is_key": false
-        },
-        {
-          "title": "中海物业：拟950万元出售海口海越物业管理60%股权",
-          "date": "2026-12-29",
-          "inst": "格隆汇",
-          "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN20261229121841a44ff6c9&s=b",
-          "is_key": false
-        },
-        {
-          "title": "中海物业突破60日新高，市盈率7.54倍股息率5.83%",
-          "date": "2026-12-29",
-          "inst": "智选洞察",
-          "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html#/index?id=nesSN202612290935299513321a&s=b",
-          "is_key": true
         }
       ],
       "score": {
@@ -9312,32 +9332,52 @@
         ],
         "highlights": [
           "均线呈「多头排列」，中期趋势保持向上",
-          "股价站上120日筹码平均成本 (HK$3.328)，获利盘 98.7%",
-          "股息率 5.66%，具备较厚红利安全垫",
+          "股价站上120日筹码平均成本 (HK$3.331)，获利盘 99.3%",
+          "股息率 5.63%，具备较厚红利安全垫",
           "近5年估值综合分位处于底部区（约 8%）"
         ],
         "risks": [
-          "重点动态/公告：《中海物业突破60日新高，市盈率7.54倍股息率5.83%》(2026-12-29)"
+          "重点动态/公告：《中海物业突破60日新高，出售海口物业溢价480万叠加5.65%股息》(2026-12-31)"
         ]
       },
       "delta": {
-        "score_delta": 2.1,
-        "pe_pct_delta": 1.9,
+        "score_delta": 0.0,
+        "pe_pct_delta": 0.1,
         "prev_ma_align": "多头排列",
         "anomalies": [
           {
             "kind": "val_low",
             "level": "ok",
-            "text": "5年PE低估预警：9.3% ≤ 20%"
+            "text": "5年PE低估预警：9.4% ≤ 20%"
           },
           {
             "kind": "new_ann",
             "level": "warn",
-            "text": "新重点动态(12-29)：中海物业突破60日新高，市盈率7.54倍股息率5.8"
+            "text": "新重点动态(12-31)：中海物业突破60日新高，出售海口物业溢价480万叠加"
           }
         ]
       },
       "history_snapshots": [
+        {
+          "date": "2026-12-31",
+          "code": "02669",
+          "name": "中海物业",
+          "close": 3.55,
+          "change_pct": 0.42,
+          "turnover_pct": 0.13,
+          "pe_ttm": 7.7,
+          "pe_5y_pct": 9.4,
+          "pb": 1.62,
+          "pb_5y_pct": 6.8,
+          "dy_pct": 5.63,
+          "main_net_wan": null,
+          "sum_5d_wan": null,
+          "profit_ratio_pct": 99.3,
+          "ma_align": "多头排列",
+          "score": 84.0,
+          "verdict": "偏强关注",
+          "market": "hk"
+        },
         {
           "date": "2026-12-30",
           "code": "02669",
@@ -9517,8 +9557,8 @@
         "sell_pe_pct": 80
       },
       "note": "重点跟踪：WCBS线控制动与轻量化订单放量、海外墨西哥基地产能爬坡、下游整车降价对毛利率的传导",
-      "is_delayed": false,
-      "delay_reason": "",
+      "is_delayed": true,
+      "delay_reason": "腾讯 K 线数据不足: sh603596 (0 条)",
       "quote": {
         "code": "603596",
         "market": "a",
@@ -12848,8 +12888,8 @@
         "sell_pe_pct": 80
       },
       "note": "重点跟踪：改性塑料单吨盈利与原材料价格差、绿色石化项目减亏进度、特种工程塑料及人形机器人材料应用",
-      "is_delayed": false,
-      "delay_reason": "",
+      "is_delayed": true,
+      "delay_reason": "腾讯 K 线数据不足: sh600143 (0 条)",
       "quote": {
         "code": "600143",
         "market": "a",
@@ -16179,8 +16219,8 @@
         "sell_pe_pct": 80
       },
       "note": "重点跟踪：新增订单与在手订单结构（核电/水电/抽蓄/燃气轮机）、毛利率修复节奏及A/H溢价变化",
-      "is_delayed": false,
-      "delay_reason": "",
+      "is_delayed": true,
+      "delay_reason": "腾讯 K 线数据不足: sh600875 (0 条)",
       "quote": {
         "code": "600875",
         "market": "a",
@@ -19501,8 +19541,8 @@
         "sell_pe_pct": 80
       },
       "note": "重点跟踪：充电/储能/智能安防三大品类增速、关税与海运成本扰动、亚马逊及独立站渠道费率与毛利率变化",
-      "is_delayed": false,
-      "delay_reason": "",
+      "is_delayed": true,
+      "delay_reason": "腾讯 K 线数据不足: sz300866 (0 条)",
       "quote": {
         "code": "300866",
         "market": "a",
